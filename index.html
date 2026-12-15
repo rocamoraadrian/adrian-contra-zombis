@@ -212,6 +212,46 @@ body.tactil .tecla{display:none}
   padding:3px 11px 3px 7px;font-size:13px;box-shadow:0 3px 0 #000}
 .mp-chip i{width:12px;height:12px;border-radius:50%;border:2px solid #000;flex:none}
 
+/* ---------- Mi avatar ---------- */
+.btn.avatar{background:linear-gradient(#ffd94a,#ff8ad8);color:#000}
+.avatar-fila{display:flex;align-items:center;gap:12px;background:#0f0b26;border:2.5px solid #000;border-radius:16px;
+  padding:8px 12px;margin:10px 0 2px;text-align:left}
+.avatar-fila canvas{width:48px;height:69px;flex:none}
+.avatar-fila .quien{flex:1;min-width:0}
+.avatar-fila .quien b{display:block;font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;font-size:20px;color:var(--yellow);
+  letter-spacing:.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.avatar-fila .quien span{display:block;font-size:12.5px;font-weight:500;opacity:.85;line-height:1.3}
+.avatar-grid{display:grid;grid-template-columns:300px 1fr;gap:16px;text-align:left;align-items:start}
+.avatar-previa{position:sticky;top:0;text-align:center}
+.avatar-previa canvas{width:min(300px,82vw);height:auto;aspect-ratio:360/520;display:block;margin:0 auto}
+.avatar-nombre-previa{font-family:"Luckiest Guy",Impact,sans-serif;font-size:26px;color:var(--yellow);
+  -webkit-text-stroke:1px #000;text-shadow:0 3px 0 #000;margin-top:2px;word-break:break-word}
+.avatar-seccion{margin:14px 0 6px;font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;font-size:19px;color:var(--lime);letter-spacing:.6px}
+.avatar-opciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px}
+.opcion{display:flex;align-items:center;gap:6px;min-height:50px;border:2.5px solid #000;border-radius:13px;background:#3a2d6e;color:#fff;
+  padding:7px 7px;box-shadow:0 3px 0 #000;font-size:12.5px;text-align:left;line-height:1.15;overflow-wrap:anywhere}
+.opcion i{width:15px;height:15px;border-radius:50%;border:2px solid #000;flex:none}
+.opcion.activa{background:linear-gradient(#ffe66e,#ffc400);color:#000;outline:3px solid #fff}
+.avatar-ajustes{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:8px}
+.avatar-ajustes button{min-height:52px;border:2.5px solid #000;border-radius:13px;background:#0f0b26;color:#fff;
+  box-shadow:0 3px 0 #000;font-size:13px;line-height:1.15;padding:6px 2px}
+.avatar-ajustes button:active{transform:translateY(3px);box-shadow:none}
+.avatar-privacidad{background:#0f0b26;border:2px solid #000;border-radius:14px;padding:10px 12px;margin-top:12px;
+  font-size:13px;font-weight:500;line-height:1.45;text-align:left}
+.avatar-privacidad b{color:var(--lime)}
+#avatarEstado{min-height:22px;margin:10px 0 2px;font-size:14px;font-weight:500;line-height:1.35}
+#avatarEstado.ok{color:var(--lime)}#avatarEstado.error{color:#ff9a8a}
+.jugador-avatar{width:46px;height:66px;flex:none}
+.jugador-datos{flex:1;min-width:0}
+.jugador-ropa{display:block;font-size:11.5px;font-weight:500;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mp-chip canvas{width:24px;height:35px;flex:none}
+@media (max-width:640px){
+  .avatar-grid{grid-template-columns:1fr;gap:6px}
+  .avatar-previa{position:static}
+  .avatar-previa canvas{width:min(240px,72vw)}
+  .avatar-opciones{grid-template-columns:repeat(auto-fill,minmax(96px,1fr))}
+}
+
 @media (max-width:520px){
   .chip{padding:3px 7px 3px 4px;min-height:34px;gap:4px;border-radius:12px}
   .chip .val{font-size:16px}#chipMonedas .val{font-size:13px}.ico{width:19px;height:19px}
@@ -284,6 +324,11 @@ body.tactil .tecla{display:none}
       <p id="guardadoInfo" class="oculto" style="font-size:12px;margin:6px 0 0;opacity:.85"></p>
       <button class="btn prim" id="btnJugar" type="button">¡A JUGAR!</button>
       <button class="btn multi" id="btnMulti" type="button">👥 MULTIJUGADOR</button>
+      <div class="avatar-fila">
+        <canvas id="avatarMenu" width="144" height="208" role="img" aria-label="Tu avatar"></canvas>
+        <div class="quien"><b id="avatarMenuNombre">TU AVATAR</b><span id="avatarMenuRopa">Crea tu avatar con tu foto y tu ropa de lujo</span></div>
+      </div>
+      <button class="btn avatar" id="btnAvatar" type="button">🧑 MI AVATAR</button>
       <div class="fila-btn">
         <button class="btn ama" data-tienda="armas" type="button">TIENDA</button>
         <button class="btn lim" data-tienda="mejoras" type="button">MEJORAS</button>
@@ -310,6 +355,7 @@ body.tactil .tecla{display:none}
         <b>Q / E / F / H:</b> habilidades especiales<br />
         <b>P o Esc:</b> pausa · <b>M:</b> música · <b>N:</b> efectos<br />
         <b>Multijugador:</b> en el menú, <b>MULTIJUGADOR</b> → crea una sala y comparte el código de 6 caracteres, o únete con el código de un amigo. Hasta 4 jugadores en equipo contra las mismas oleadas; todos ganáis los mismos euros y cada uno conserva su saldo y sus mejoras.<br />
+        <b>Mi avatar:</b> en el menú, <b>MI AVATAR</b> → escribe tu nombre, sube tu foto (se recorta sola a medio cuerpo en tu dispositivo, sin subirla a ningún servidor) y elige ropa Gucci, Chanel o Louis Vuitton, zapatos, gorra, gafas y peluca. Tu avatar se ve en el menú, en la partida y en la sala con tus amigos.<br />
         <b>Móvil:</b> toca donde quieras disparar (mantén el dedo para ráfagas), el botón de mira para apuntar, las flechas para moverte y los botones de abajo para armas y habilidades.
       </div>
       <div class="ayuda">Defiende la barricada. Cada oleada cambia el escenario y cada <b>5 oleadas</b> llega un <b>JEFE</b>. Empiezas con <b>50.000.000 €</b> y <b>balas ilimitadas</b> en las 10 armas: mata zombis para ganar más euros, compra mejoras de armas, mejoras de Adrián y habilidades (cada compra se descuenta y queda guardada), guarda cuando quieras y bate tu récord.</div>
@@ -401,6 +447,11 @@ body.tactil .tecla{display:none}
       <h2>MULTIJUGADOR</h2>
       <p>Juega <b>en equipo</b> contra las mismas oleadas: mismos zombis, misma barricada y puntos de equipo. Una persona crea la sala y comparte el código; los demás se unen con ese código. Máximo <b>4 jugadores</b>, sin cuentas ni contraseñas. Cada jugador conserva su saldo y sus mejoras, y <b>todos ganáis los mismos euros</b> por zombi.</p>
       <div id="mpEntrada">
+        <div class="avatar-fila">
+          <canvas id="mpAvatarMini" width="144" height="208" role="img" aria-label="Tu avatar"></canvas>
+          <div class="quien"><b id="mpAvatarNombre">TU AVATAR</b><span id="mpAvatarRopa">Crea tu avatar antes de entrar en la sala</span></div>
+        </div>
+        <button class="btn avatar" id="btnMpAvatar" type="button">🧑 MI AVATAR</button>
         <label class="mp-etiqueta" for="mpNombre">TU NOMBRE EN LA SALA</label>
         <input class="mp-input" id="mpNombre" type="text" maxlength="14" placeholder="Escribe tu nombre" autocomplete="off" />
         <button class="btn prim" id="btnMpCrear" type="button">CREAR SALA</button>
@@ -408,6 +459,7 @@ body.tactil .tecla{display:none}
         <label class="mp-etiqueta" for="mpCodigoInput">CÓDIGO DE LA SALA</label>
         <input class="mp-input codigo" id="mpCodigoInput" type="text" maxlength="6" placeholder="ABC123" autocomplete="off" autocapitalize="characters" />
         <button class="btn cel" id="btnMpUnirme" type="button">UNIRME CON CÓDIGO</button>
+        <p style="font-size:12.5px;font-weight:500;opacity:.85;line-height:1.4;margin:12px 0 0">Tu foto se procesa en tu dispositivo y no se sube a ningún servidor. Solo se comparte una miniatura de tu avatar con las personas de tu sala cuando entras en multijugador. Sin registro ni contraseña.</p>
       </div>
       <div id="mpSala" class="oculto">
         <p id="mpSalaTitulo" style="font-family:'Luckiest Guy',Impact,sans-serif;font-size:20px;color:var(--lime);margin:4px 0 0"></p>
@@ -420,6 +472,39 @@ body.tactil .tecla{display:none}
       </div>
       <p class="mp-estado" id="mpEstado" role="status"></p>
       <button class="btn osc" id="btnMpVolver" type="button">VOLVER</button>
+    </div>
+  </div>
+
+  <!-- Creador de avatar -->
+  <div class="overlay oculto" id="ovAvatar">
+    <div class="card ancha">
+      <h2>MI AVATAR</h2>
+      <p>Crea tu avatar como el de Adrián: tu nombre, tu foto recortada a medio cuerpo y ropa de lujo. Toca las opciones y mira cómo cambia al momento.</p>
+      <div class="avatar-grid">
+        <div class="avatar-previa">
+          <canvas id="avatarPrevia" width="360" height="520" role="img" aria-label="Vista previa de tu avatar"></canvas>
+          <div class="avatar-nombre-previa" id="avatarPreviaNombre">TU NOMBRE</div>
+        </div>
+        <div>
+          <label class="mp-etiqueta" for="avatarNombre">TU NOMBRE</label>
+          <input class="mp-input" id="avatarNombre" type="text" maxlength="14" placeholder="Escribe tu nombre" autocomplete="off" />
+          <div class="avatar-seccion">TU FOTO</div>
+          <input id="avatarFotoInput" type="file" accept="image/*" class="oculto" />
+          <button class="btn cel" id="btnAvatarFoto" type="button">📷 SUBIR MI FOTO</button>
+          <button class="btn osc oculto" id="btnAvatarQuitarFoto" type="button" style="font-size:16px;min-height:46px">QUITAR MI FOTO</button>
+          <div class="avatar-ajustes oculto" id="avatarAjustes">
+            <button type="button" id="btnAvatarAcercar">🔍＋<br />ACERCAR</button>
+            <button type="button" id="btnAvatarAlejar">🔍−<br />ALEJAR</button>
+            <button type="button" id="btnAvatarSubir">⬆<br />FOTO ARRIBA</button>
+            <button type="button" id="btnAvatarBajar">⬇<br />FOTO ABAJO</button>
+          </div>
+          <div class="avatar-privacidad">🔒 <b>Tu foto no sale de tu dispositivo:</b> el recorte a medio cuerpo se hace aquí mismo, en tu móvil u ordenador, sin subirla a ningún servidor. Solo si entras en una sala multijugador se comparte una miniatura de tu avatar con las personas de esa sala.</div>
+          <div id="avatarGrupos"></div>
+        </div>
+      </div>
+      <p id="avatarEstado" role="status"></p>
+      <button class="btn prim" id="btnAvatarGuardar" type="button">💾 GUARDAR AVATAR</button>
+      <button class="btn osc" id="btnAvatarVolver" type="button">VOLVER</button>
     </div>
   </div>
 
@@ -4322,7 +4407,8 @@ function dibujarDanoPantalla() {
 
 /* ---------- Retrato de Adrián y radar ---------- */
 function dibujarRetrato() {
-  if (!caraSprite) return;
+  var conAvatar = !!(avatarGuardado && (avatarGuardado.nombre || avatarGuardado.foto));
+  if (!caraSprite && !conAvatar) return;
   var s = clamp(Math.min(W, H) * 0.13, 58, 96), x = 10, y = GEO.hudArriba + 8;
   var herido = J.A.hurtT > 0, vida = clamp(J.vida / J.vidaMax, 0, 1);
   g.save();
@@ -4330,16 +4416,23 @@ function dibujarRetrato() {
   g.fillStyle = patronLV || "#5a3519"; g.fill();
   g.lineWidth = 3; g.strokeStyle = "#000"; g.stroke();
   g.lineWidth = 1.6; g.strokeStyle = "#e2b13c"; rrect(x + 3, y + 3, s - 6, s * 1.12 - 6, s * 0.13); g.stroke();
-  var cw = s * 0.82, chh = cw * caraSprite.height / caraSprite.width;
   var sac = herido ? Math.sin(tiempo * 80) * 2 : 0;
-  g.drawImage(herido && caraRoja ? caraRoja : caraSprite, x + (s - cw) / 2 + sac, y + 4, cw, Math.min(chh, s * 1.12 - 8));
+  if (conAvatar) {
+    /* Tu avatar guardado (foto, ropa y accesorios) en la zona del jugador */
+    var altoAv = s * 1.12 - 6, anchoAv = altoAv * 360 / 520;
+    g.drawImage(avatarLienzoPropio(144, 208), x + (s - anchoAv) / 2 + sac, y + 3, anchoAv, altoAv);
+  } else {
+    var cw = s * 0.82, chh = cw * caraSprite.height / caraSprite.width;
+    g.drawImage(herido && caraRoja ? caraRoja : caraSprite, x + (s - cw) / 2 + sac, y + 4, cw, Math.min(chh, s * 1.12 - 8));
+  }
   if (vida < 0.3) { g.globalAlpha = 0.25 + Math.sin(tiempo * 6) * 0.15; g.fillStyle = "#c00"; rrect(x, y, s, s * 1.12, s * 0.16); g.fill(); g.globalAlpha = 1; }
   // Barra de vida bajo el retrato
   var by = y + s * 1.12 + 4;
   rrect(x, by, s, 8, 4); g.fillStyle = "rgba(0,0,0,0.65)"; g.fill();
   rrect(x + 1.5, by + 1.5, (s - 3) * vida, 5, 2.5); g.fillStyle = vida > 0.5 ? "#5cff6a" : vida > 0.25 ? "#ffd35a" : "#ff3b30"; g.fill();
   g.font = "12px 'Luckiest Guy', Impact, sans-serif"; g.textAlign = "center"; g.lineWidth = 3; g.strokeStyle = "#000";
-  g.strokeText("ADRIÁN", x + s / 2, by + 22); g.fillStyle = "#ffe28a"; g.fillText("ADRIÁN", x + s / 2, by + 22);
+  var nombreRetrato = conAvatar && avatarGuardado.nombre ? avatarGuardado.nombre.toUpperCase() : "ADRIÁN";
+  g.strokeText(nombreRetrato, x + s / 2, by + 22); g.fillStyle = "#ffe28a"; g.fillText(nombreRetrato, x + s / 2, by + 22);
   g.textAlign = "start";
   g.restore();
 }
@@ -4386,7 +4479,7 @@ function dibujarEfectosPantalla(dt) {
    ===================================================================== */
 function $(id) { return document.getElementById(id); }
 var hudTop = $("hudTop"), hudBottom = $("hudBottom"), bossBar = $("bossBar");
-var OVERLAYS = ["ovInicio", "ovAyuda", "ovStats", "ovTienda", "ovPausa", "ovVictoria", "ovDerrota", "ovMulti"];
+var OVERLAYS = ["ovInicio", "ovAyuda", "ovStats", "ovTienda", "ovPausa", "ovVictoria", "ovDerrota", "ovMulti", "ovAvatar"];
 var overlayPrevio = "ovInicio";
 var cacheHud = {};
 
@@ -4538,6 +4631,7 @@ function dibujarAdrianMenu() {
   } finally { g = prevG; GEO.u = prevU; GEO.feetY = prevFeetY; }
 }
 function refrescarMenu() {
+  avatarRefrescarMenu();
   document.querySelectorAll(".monedasTxt").forEach(function (e) { e.textContent = euros(SAVE.monedas); });
   $("recordInicio").textContent = formato(SAVE.record);
   $("oleadaInicio").textContent = SAVE.mejorOleada;
@@ -4995,6 +5089,808 @@ $("btnBorrar").addEventListener("click", clicUI(function () {
   SAVE = saveVacio(); SAVE.musica = m; SAVE.efectos = ef; guardar(); mostrarStats(); refrescarMenu(); toast("Progreso borrado · Saldo " + euros(SAVE.monedas));
 }));
 
+
+/* =====================================================================
+   MI AVATAR · cada persona crea el suyo, como el de Adrián
+   - Nombre, foto recortada automáticamente a medio cuerpo (detección de
+     cara del navegador si está disponible; si no, recorte inteligente
+     de la zona superior del cuerpo) y vestuario de lujo elegible:
+     ropa Gucci / Chanel / Louis Vuitton / deportiva / de guerra,
+     zapatos, gorra, gafas de sol y peluca.
+   - Todo el procesado de la foto es local: no se sube a ningún servidor.
+     Solo viaja una miniatura comprimida a las personas de la sala
+     cuando se entra en multijugador.
+   - Se guarda en el almacenamiento local del dispositivo.
+   ===================================================================== */
+var AVATAR_CLAVE = "adrian-zombis-avatar-v1";
+var AVATAR_OPCIONES = [
+  { grupo: "ropa", titulo: "ROPA", opciones: [
+    { id: "gucci", nombre: "Gucci", color: "#c8a165" },
+    { id: "chanel", nombre: "Chanel", color: "#1a1a22" },
+    { id: "louis", nombre: "Louis Vuitton", color: "#5a3519" },
+    { id: "deportiva", nombre: "Deportiva", color: "#2e7fc2" },
+    { id: "guerra", nombre: "De guerra", color: "#4a5a34" }
+  ]},
+  { grupo: "zapatos", titulo: "ZAPATOS", opciones: [
+    { id: "gucci", nombre: "Gucci", color: "#f2ede2" },
+    { id: "chanel", nombre: "Chanel", color: "#1a1a22" },
+    { id: "deportivos", nombre: "Deportivos", color: "#ff5a3d" },
+    { id: "botas", nombre: "Botas", color: "#4a2c17" }
+  ]},
+  { grupo: "gorra", titulo: "GORRA", opciones: [
+    { id: "sin", nombre: "Sin gorra", color: "#7d7891" },
+    { id: "gucci", nombre: "Gucci", color: "#c8a165" },
+    { id: "chanel", nombre: "Chanel", color: "#1a1a22" },
+    { id: "louis", nombre: "Louis Vuitton", color: "#5a3519" },
+    { id: "deportiva", nombre: "Deportiva", color: "#e93323" }
+  ]},
+  { grupo: "gafas", titulo: "GAFAS DE SOL", opciones: [
+    { id: "sin", nombre: "Sin gafas", color: "#7d7891" },
+    { id: "negras", nombre: "Negras", color: "#111116" },
+    { id: "doradas", nombre: "Doradas", color: "#ffc400" },
+    { id: "deportivas", nombre: "Deportivas", color: "#53b5f9" }
+  ]},
+  { grupo: "peluca", titulo: "PELUCA", opciones: [
+    { id: "sin", nombre: "Sin peluca", color: "#7d7891" },
+    { id: "rubia", nombre: "Rubia", color: "#f2c94c" },
+    { id: "morena", nombre: "Morena", color: "#3a2415" },
+    { id: "rosa", nombre: "Rosa", color: "#ff7ac2" },
+    { id: "afro", nombre: "Afro", color: "#241612" }
+  ]}
+];
+function avatarDefecto() {
+  return { nombre: "", ropa: "louis", zapatos: "gucci", gorra: "louis", gafas: "sin", peluca: "sin", foto: null, fotoMini: null };
+}
+function avatarOpcionValida(grupo, id) {
+  for (var i = 0; i < AVATAR_OPCIONES.length; i++) {
+    if (AVATAR_OPCIONES[i].grupo !== grupo) continue;
+    return AVATAR_OPCIONES[i].opciones.some(function (o) { return o.id === id; });
+  }
+  return false;
+}
+function avatarFotoValida(f, max) {
+  return typeof f === "string" && f.length > 100 && f.length <= (max || 400000) &&
+    /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(f);
+}
+function avatarSanear(p, publico) {
+  var d = avatarDefecto();
+  if (!p || typeof p !== "object") return d;
+  d.nombre = String(p.nombre || "").replace(/[<>&"']/g, "").trim().slice(0, 14);
+  ["ropa", "zapatos", "gorra", "gafas", "peluca"].forEach(function (grupo) {
+    if (avatarOpcionValida(grupo, p[grupo])) d[grupo] = p[grupo];
+  });
+  if (!publico && avatarFotoValida(p.foto)) d.foto = p.foto;
+  if (avatarFotoValida(p.fotoMini, 70000)) d.fotoMini = p.fotoMini;
+  else if (publico && avatarFotoValida(p.foto, 70000)) d.fotoMini = p.foto;
+  return d;
+}
+var avatarGuardado = null;
+function avatarCargar() {
+  try {
+    var txt = window.localStorage.getItem(AVATAR_CLAVE);
+    if (txt) avatarGuardado = avatarSanear(JSON.parse(txt));
+  } catch (e) { avatarGuardado = null; }
+  return avatarGuardado;
+}
+function avatarPersistir(perfil) {
+  try {
+    window.localStorage.setItem(AVATAR_CLAVE, JSON.stringify(perfil));
+    avatarGuardado = perfil;
+    return true;
+  } catch (e) { return false; }
+}
+avatarCargar();
+function avatarActual() { return avatarGuardado || avatarDefecto(); }
+function avatarEtiqueta(grupo, id) {
+  for (var i = 0; i < AVATAR_OPCIONES.length; i++) {
+    if (AVATAR_OPCIONES[i].grupo !== grupo) continue;
+    var o = AVATAR_OPCIONES[i].opciones.filter(function (x) { return x.id === id; })[0];
+    return o ? o.nombre : id;
+  }
+  return id;
+}
+function avatarResumenRopa(p) {
+  p = avatarSanear(p, true);
+  var partes = ["Ropa " + avatarEtiqueta("ropa", p.ropa), "zapatos " + avatarEtiqueta("zapatos", p.zapatos).toLowerCase()];
+  if (p.gorra !== "sin") partes.push("gorra " + avatarEtiqueta("gorra", p.gorra).toLowerCase());
+  if (p.gafas !== "sin") partes.push("gafas " + avatarEtiqueta("gafas", p.gafas).toLowerCase());
+  if (p.peluca !== "sin") partes.push("peluca " + avatarEtiqueta("peluca", p.peluca).toLowerCase());
+  return partes.join(" · ");
+}
+/* Perfil que viaja a la sala: nombre, vestuario y miniatura pequeña */
+function avatarPerfilPublico() {
+  var p = avatarSanear(avatarActual(), true);
+  return { nombre: p.nombre, ropa: p.ropa, zapatos: p.zapatos, gorra: p.gorra,
+    gafas: p.gafas, peluca: p.peluca, fotoMini: p.fotoMini || null };
+}
+function avatarSincronizarNombre(nombre) {
+  nombre = String(nombre || "").replace(/[<>&"']/g, "").trim().slice(0, 14);
+  if (!nombre) return;
+  var p = avatarSanear(avatarActual());
+  if (p.nombre === nombre && avatarGuardado) return;
+  p.nombre = nombre;
+  avatarPersistir(p);
+  avatarLimpiarCache();
+}
+
+/* ---------- Dibujo del avatar (lienzo 360 x 520) ---------- */
+var AVATAR_TELAS = {
+  gucci:    { base: "#d9c39a", oscuro: "#8a6a3d", acento: "#a6192e", acento2: "#046a38", etiqueta: "GUCCI", pantalon: "#cbb489" },
+  chanel:   { base: "#1d1d26", oscuro: "#000000", acento: "#ffffff", acento2: "#c9a86a", etiqueta: "CHANEL", pantalon: "#14141c" },
+  louis:    { base: "#5a3519", oscuro: "#3b2210", acento: "#e2b65c", acento2: "#ffc400", etiqueta: "LOUIS VUITTON", pantalon: "#3b2210" },
+  deportiva:{ base: "#2e7fc2", oscuro: "#174a78", acento: "#ffffff", acento2: "#e93323", etiqueta: "SPORT", pantalon: "#1c3f66" },
+  guerra:   { base: "#55663c", oscuro: "#33401f", acento: "#8a9a5b", acento2: "#22291a", etiqueta: "COMANDO", pantalon: "#46543" + "0" }
+};
+function avatarAzar(semilla) {
+  var s = semilla >>> 0;
+  return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
+}
+function avatarMotivos(ropa, x, y, w, h) {
+  var tela = AVATAR_TELAS[ropa] || AVATAR_TELAS.louis;
+  g.save();
+  g.beginPath(); g.rect(x, y, w, h); g.clip();
+  if (ropa === "gucci") {
+    g.fillStyle = "rgba(122,84,40,0.55)";
+    g.font = "900 17px 'Space Grotesk', Arial, sans-serif"; g.textAlign = "center";
+    for (var gy = y + 16; gy < y + h; gy += 30)
+      for (var gx = x + 14; gx < x + w; gx += 34) g.fillText("GG", gx + ((gy / 30 | 0) % 2) * 15, gy);
+    g.fillStyle = tela.acento; g.fillRect(x, y + h * 0.52, w, 7);
+    g.fillStyle = tela.acento2; g.fillRect(x, y + h * 0.52 + 7, w, 7);
+  } else if (ropa === "chanel") {
+    g.strokeStyle = "rgba(255,255,255,0.20)"; g.lineWidth = 2;
+    for (var cx = x - h; cx < x + w; cx += 13) {
+      g.beginPath(); g.moveTo(cx, y + h); g.lineTo(cx + h, y); g.stroke();
+      g.beginPath(); g.moveTo(cx, y); g.lineTo(cx + h, y + h); g.stroke();
+    }
+    g.fillStyle = "rgba(255,255,255,0.9)";
+    g.font = "900 16px Georgia, serif"; g.textAlign = "center";
+    for (var cy = y + 22; cy < y + h; cy += 44)
+      for (var cx2 = x + 22; cx2 < x + w; cx2 += 52) g.fillText("CC", cx2 + ((cy / 44 | 0) % 2) * 24, cy);
+  } else if (ropa === "louis") {
+    for (var ly = y + 14; ly < y + h; ly += 34)
+      for (var lx = x + 16; lx < x + w; lx += 38) {
+        if (((lx + ly) / 34 | 0) % 2) flor(g, lx, ly, 7, "rgba(226,182,92,0.95)");
+        else rombo(g, lx, ly, 8, "rgba(226,182,92,0.95)");
+      }
+  } else if (ropa === "deportiva") {
+    g.fillStyle = "rgba(255,255,255,0.85)";
+    g.fillRect(x, y + h * 0.30, w, 8); g.fillRect(x, y + h * 0.30 + 12, w, 4);
+    g.fillStyle = tela.acento2; g.fillRect(x, y + h * 0.78, w, 10);
+  } else if (ropa === "guerra") {
+    var rnd = avatarAzar(1234567);
+    var cols = ["#6b7f4a", "#3d4c28", "#7d8f57", "#2c371d", "#8a7a4a"];
+    for (var i = 0; i < 90; i++) {
+      g.fillStyle = cols[i % cols.length];
+      g.beginPath();
+      g.ellipse(x + rnd() * w, y + rnd() * h, 12 + rnd() * 26, 7 + rnd() * 14, rnd() * 3, 0, TAU);
+      g.fill();
+    }
+  }
+  g.restore();
+}
+function avatarTelaRelleno(ropa, trazar, caja) {
+  var tela = AVATAR_TELAS[ropa] || AVATAR_TELAS.louis;
+  trazar();
+  g.fillStyle = gradLin(caja[0], caja[1], caja[0] + caja[2], caja[1] + caja[3],
+    [0, tela.base, 1, tela.oscuro]);
+  g.fill();
+  g.save(); trazar(); g.clip();
+  avatarMotivos(ropa, caja[0], caja[1], caja[2], caja[3]);
+  g.fillStyle = gradLin(caja[0], 0, caja[0] + caja[2], 0,
+    [0, "rgba(255,255,255,0.16)", 0.45, "rgba(255,255,255,0)", 1, "rgba(0,0,0,0.30)"]);
+  g.fillRect(caja[0], caja[1], caja[2], caja[3]);
+  g.restore();
+  trazar(); g.lineWidth = 4; g.strokeStyle = "#000"; g.stroke();
+}
+function avatarDibujarZapato(cx, tipo) {
+  var y = 486;
+  if (tipo === "botas") {
+    rrect(cx - 24, 438, 48, 52, 8);
+    g.fillStyle = gradLin(cx - 24, 0, cx + 24, 0, [0, "#6a4326", 1, "#33200f"]); g.fill();
+    g.lineWidth = 3.5; g.strokeStyle = "#000"; g.stroke();
+    g.strokeStyle = "#1c1108"; g.lineWidth = 3;
+    for (var i = 0; i < 3; i++) {
+      g.beginPath(); g.moveTo(cx - 13, 452 + i * 11); g.lineTo(cx + 13, 458 + i * 11);
+      g.moveTo(cx + 13, 452 + i * 11); g.lineTo(cx - 13, 458 + i * 11); g.stroke();
+    }
+  }
+  g.beginPath();
+  g.moveTo(cx - 34, y + 24);
+  g.quadraticCurveTo(cx - 36, y - 4, cx - 16, y - 8);
+  g.lineTo(cx + 12, y - 8);
+  g.quadraticCurveTo(cx + 38, y - 2, cx + 38, y + 14);
+  g.quadraticCurveTo(cx + 38, y + 24, cx + 28, y + 24);
+  g.closePath();
+  var col = tipo === "chanel" ? ["#2a2a34", "#050508"] :
+    tipo === "deportivos" ? ["#ff7a4a", "#d92a1c"] :
+    tipo === "botas" ? ["#5a3a20", "#2c1a0c"] : ["#ffffff", "#d9d4cc"];
+  g.fillStyle = gradLin(0, y - 10, 0, y + 26, [0, col[0], 1, col[1]]); g.fill();
+  g.lineWidth = 3.5; g.strokeStyle = "#000"; g.stroke();
+  rrect(cx - 36, y + 17, 74, 9, 4);
+  g.fillStyle = tipo === "deportivos" ? "#ffffff" : tipo === "gucci" ? "#a6192e" : "#111116";
+  g.fill(); g.lineWidth = 2.5; g.stroke();
+  g.textAlign = "center"; g.textBaseline = "middle";
+  if (tipo === "gucci") {
+    g.fillStyle = "#046a38"; g.fillRect(cx - 20, y + 2, 40, 5);
+    g.fillStyle = "#a6192e"; g.fillRect(cx - 20, y + 7, 40, 5);
+    g.fillStyle = "#7a5428"; g.font = "900 13px 'Space Grotesk', Arial, sans-serif";
+    g.fillText("GG", cx, y - 1);
+  } else if (tipo === "chanel") {
+    g.fillStyle = "#ffffff"; g.font = "900 15px Georgia, serif";
+    g.fillText("CC", cx, y + 5);
+    g.fillStyle = "#ffffff"; g.fillRect(cx + 18, y - 8, 16, 14);
+  } else if (tipo === "deportivos") {
+    g.strokeStyle = "#ffffff"; g.lineWidth = 5; g.lineCap = "round";
+    g.beginPath(); g.moveTo(cx - 22, y + 14); g.quadraticCurveTo(cx, y - 4, cx + 26, y + 8); g.stroke();
+  }
+  g.textBaseline = "alphabetic";
+}
+function avatarDibujarPeluca(tipo) {
+  if (tipo === "sin") return;
+  var col = tipo === "rubia" ? ["#f7d774", "#c9932a"] :
+    tipo === "rosa" ? ["#ffa8d8", "#e04a9a"] :
+    tipo === "afro" ? ["#3a241a", "#140b06"] : ["#54341e", "#241207"];
+  g.save();
+  if (tipo === "afro") {
+    for (var i = 0; i < 26; i++) {
+      var a = Math.PI * (0.95 + i / 25 * 1.1);
+      var ax = 180 + Math.cos(a) * 62, ay = 96 + Math.sin(a) * 58;
+      circulo(ax, ay, 24 - Math.abs(i - 12.5) * 0.5);
+      g.fillStyle = gradRad(ax - 6, ay - 6, 3, 26, [0, col[0], 1, col[1]]); g.fill();
+      g.lineWidth = 2.5; g.strokeStyle = "#000"; g.stroke();
+    }
+  } else {
+    var largo = tipo === "morena" ? 196 : 258;
+    [-1, 1].forEach(function (lado) {
+      g.beginPath();
+      g.moveTo(180 + lado * 38, 44);
+      g.quadraticCurveTo(180 + lado * 76, 70, 180 + lado * 70, 140);
+      g.quadraticCurveTo(180 + lado * 66, largo - 30, 180 + lado * 52, largo);
+      g.quadraticCurveTo(180 + lado * 38, largo - 44, 180 + lado * 42, 130);
+      g.quadraticCurveTo(180 + lado * 44, 76, 180 + lado * 30, 52);
+      g.closePath();
+      g.fillStyle = gradLin(180, 40, 180 + lado * 80, 40, [0, col[0], 1, col[1]]); g.fill();
+      g.lineWidth = 3.5; g.strokeStyle = "#000"; g.stroke();
+      g.strokeStyle = "rgba(0,0,0,0.25)"; g.lineWidth = 2.5;
+      for (var m = 0; m < 3; m++) {
+        g.beginPath();
+        g.moveTo(180 + lado * (48 + m * 7), 70);
+        g.quadraticCurveTo(180 + lado * (58 + m * 5), 150, 180 + lado * (50 + m * 4), largo - 26);
+        g.stroke();
+      }
+    });
+    g.beginPath();
+    g.moveTo(112, 92);
+    g.bezierCurveTo(112, 30, 248, 30, 248, 92);
+    g.quadraticCurveTo(214, 58, 180, 62);
+    g.quadraticCurveTo(146, 58, 112, 92);
+    g.closePath();
+    g.fillStyle = gradLin(112, 0, 248, 0, [0, col[1], 0.5, col[0], 1, col[1]]); g.fill();
+    g.lineWidth = 3.5; g.strokeStyle = "#000"; g.stroke();
+  }
+  g.restore();
+}
+function avatarDibujarGorra(tipo) {
+  if (tipo === "sin") return;
+  var mapa = { gucci: "gucci", chanel: "chanel", louis: "louis", deportiva: "deportiva" };
+  var ropa = mapa[tipo] || "louis";
+  function copa() {
+    g.beginPath();
+    g.moveTo(104, 96);
+    g.bezierCurveTo(104, 34, 256, 34, 256, 96);
+    g.quadraticCurveTo(180, 76, 104, 96);
+    g.closePath();
+  }
+  avatarTelaRelleno(ropa, copa, [104, 30, 152, 70]);
+  g.strokeStyle = "rgba(0,0,0,0.35)"; g.lineWidth = 2.5;
+  [-38, 0, 38].forEach(function (dx) {
+    g.beginPath(); g.moveTo(180 + dx, 44); g.quadraticCurveTo(180 + dx * 1.5, 70, 180 + dx * 1.7, 92); g.stroke();
+  });
+  circulo(180, 42, 7); g.fillStyle = "#ffc400"; g.fill(); g.lineWidth = 2.5; g.strokeStyle = "#000"; g.stroke();
+  g.beginPath(); g.ellipse(180, 100, 92, 15, 0, 0, TAU);
+  g.fillStyle = gradLin(88, 0, 272, 0, [0, "#2c1a0c", 0.5, "#5a3a20", 1, "#1c1108"]);
+  if (tipo === "deportiva") g.fillStyle = gradLin(88, 0, 272, 0, [0, "#8f1408", 0.5, "#e93323", 1, "#8f1408"]);
+  g.fill(); g.lineWidth = 3.5; g.stroke();
+  g.textAlign = "center";
+  g.font = "900 19px 'Space Grotesk', Arial, sans-serif";
+  var txt = tipo === "gucci" ? "GG" : tipo === "chanel" ? "CC" : tipo === "louis" ? "LV" : "★";
+  g.lineWidth = 4; g.strokeStyle = "#000"; g.strokeText(txt, 180, 76);
+  g.fillStyle = tipo === "chanel" ? "#ffffff" : "#ffd94a"; g.fillText(txt, 180, 76);
+}
+function avatarDibujarGafas(tipo) {
+  if (tipo === "sin") return;
+  var marco = tipo === "doradas" ? "#ffc400" : tipo === "deportivas" ? "#1c6fb8" : "#111116";
+  var lente = tipo === "deportivas" ? "rgba(83,181,249,0.75)" : "rgba(10,10,18,0.92)";
+  g.save();
+  g.strokeStyle = marco; g.lineWidth = 7; g.lineCap = "round";
+  g.beginPath(); g.moveTo(116, 118); g.lineTo(88, 106); g.moveTo(244, 118); g.lineTo(272, 106); g.stroke();
+  [118, 190].forEach(function (x) {
+    rrect(x, 104, 52, 36, 13);
+    g.fillStyle = gradLin(x, 104, x + 52, 140, [0, lente, 1, "rgba(0,0,0,0.95)"]); g.fill();
+    g.lineWidth = 5; g.strokeStyle = marco; g.stroke();
+    g.strokeStyle = "rgba(255,255,255,0.75)"; g.lineWidth = 5;
+    g.beginPath(); g.moveTo(x + 10, 132); g.lineTo(x + 26, 110); g.stroke();
+  });
+  g.strokeStyle = marco; g.lineWidth = 7;
+  g.beginPath(); g.moveTo(170, 116); g.quadraticCurveTo(180, 108, 190, 116); g.stroke();
+  g.restore();
+}
+/* Dibuja el avatar completo en un contexto dado (360 x 520 lógicos).
+   fotoImg + fotoRect: foto ya recortada a medio cuerpo (o null). */
+function avatarDibujar(ctx, perfil, fotoImg, fotoRect) {
+  perfil = avatarSanear(perfil, true);
+  var prevG = g;
+  g = ctx;
+  try {
+    var fondo = g.createRadialGradient(180, 210, 30, 180, 250, 300);
+    fondo.addColorStop(0, "rgba(255,221,70,0.34)");
+    fondo.addColorStop(0.65, "rgba(122,70,200,0.20)");
+    fondo.addColorStop(1, "rgba(20,12,50,0.05)");
+    g.fillStyle = fondo;
+    rrect(4, 4, 352, 512, 34); g.fill();
+    g.lineWidth = 3; g.strokeStyle = "rgba(255,221,70,0.55)"; g.stroke();
+    g.fillStyle = "rgba(0,0,0,0.35)";
+    g.beginPath(); g.ellipse(180, 510, 118, 12, 0, 0, TAU); g.fill();
+
+    /* Foto de medio cuerpo o cabeza dibujada con su inicial */
+    if (fotoImg && fotoRect) {
+      g.save();
+      rrect(75, 18, 210, 305, 42); g.clip();
+      g.drawImage(fotoImg, fotoRect.x, fotoRect.y, fotoRect.w, fotoRect.h, 75, 18, 210, 305);
+      g.fillStyle = gradLin(75, 0, 285, 0, [0, "rgba(255,255,255,0.10)", 0.5, "rgba(255,255,255,0)", 1, "rgba(0,0,0,0.18)"]);
+      g.fillRect(75, 18, 210, 305);
+      g.restore();
+      rrect(75, 18, 210, 305, 42); g.lineWidth = 3.5; g.strokeStyle = "#000"; g.stroke();
+    } else {
+      circulo(180, 118, 86);
+      g.fillStyle = gradRad(150, 80, 10, 110, [0, "#8fd4ff", 1, "#3a2d6e"]); g.fill();
+      g.lineWidth = 3.5; g.strokeStyle = "#000"; g.stroke();
+      rrect(158, 168, 44, 52, 14);
+      g.fillStyle = gradLin(158, 0, 202, 0, [0, "#ffd9b5", 1, "#c98f62"]); g.fill();
+      g.lineWidth = 3; g.stroke();
+      g.beginPath();
+      g.moveTo(118, 262); g.quadraticCurveTo(132, 208, 180, 204);
+      g.quadraticCurveTo(228, 208, 242, 262); g.closePath();
+      g.fillStyle = gradLin(118, 0, 242, 0, [0, "#ffffff", 1, "#cfd4e2"]); g.fill();
+      g.lineWidth = 3; g.stroke();
+      [-52, 52].forEach(function (dx) {
+        g.beginPath(); g.ellipse(180 + dx, 122, 11, 17, 0, 0, TAU);
+        g.fillStyle = "#f0c49a"; g.fill(); g.lineWidth = 3; g.stroke();
+      });
+      g.beginPath(); g.ellipse(180, 116, 52, 62, 0, 0, TAU);
+      g.fillStyle = gradRad(158, 82, 8, 90, [0, "#ffd9b5", 1, "#e0a878"]); g.fill();
+      g.lineWidth = 3.5; g.stroke();
+      if (perfil.peluca === "sin" && perfil.gorra === "sin") {
+        g.beginPath();
+        g.moveTo(128, 104);
+        g.bezierCurveTo(126, 44, 234, 44, 232, 104);
+        g.quadraticCurveTo(204, 72, 180, 76);
+        g.quadraticCurveTo(156, 72, 128, 104);
+        g.closePath();
+        g.fillStyle = gradLin(128, 0, 232, 0, [0, "#3a2415", 0.5, "#54341e", 1, "#241207"]); g.fill();
+        g.lineWidth = 3; g.stroke();
+      }
+      [-20, 20].forEach(function (dx) {
+        g.beginPath(); g.ellipse(180 + dx, 118, 8, 10, 0, 0, TAU);
+        g.fillStyle = "#ffffff"; g.fill(); g.lineWidth = 2.5; g.stroke();
+        circulo(180 + dx, 119, 4.2); g.fillStyle = "#2a1a10"; g.fill();
+        circulo(180 + dx - 1.5, 117, 1.4); g.fillStyle = "#ffffff"; g.fill();
+      });
+      g.strokeStyle = "#8a5a34"; g.lineWidth = 3.5; g.lineCap = "round";
+      g.beginPath(); g.moveTo(180, 124); g.quadraticCurveTo(186, 140, 178, 144); g.stroke();
+      g.beginPath(); g.arc(180, 146, 17, 0.25, Math.PI - 0.25);
+      g.strokeStyle = "#7a3a24"; g.lineWidth = 4.5; g.stroke();
+      g.fillStyle = "rgba(255,130,130,0.45)";
+      [-36, 36].forEach(function (dx) {
+        g.beginPath(); g.ellipse(180 + dx, 142, 10, 6, 0, 0, TAU); g.fill();
+      });
+    }
+
+    /* Pantalón y zapatos */
+    var tela = AVATAR_TELAS[perfil.ropa] || AVATAR_TELAS.louis;
+    [-1, 1].forEach(function (lado) {
+      var cx = 180 + lado * 46;
+      function pierna() {
+        g.beginPath();
+        g.moveTo(cx - 38, 368); g.lineTo(cx + 38, 368);
+        g.lineTo(cx + 27, 492); g.lineTo(cx - 27, 492);
+        g.closePath();
+      }
+      pierna();
+      g.fillStyle = gradLin(cx - 38, 0, cx + 38, 0, [0, tela.pantalon, 1, "#120c06"]);
+      if (perfil.ropa === "chanel") g.fillStyle = gradLin(cx - 38, 0, cx + 38, 0, [0, "#2a2a34", 1, "#050508"]);
+      if (perfil.ropa === "deportiva") g.fillStyle = gradLin(cx - 38, 0, cx + 38, 0, [0, "#2e5f96", 1, "#122c4c"]);
+      g.fill();
+      g.save(); pierna(); g.clip();
+      if (perfil.ropa === "louis" || perfil.ropa === "guerra") avatarMotivos(perfil.ropa, cx - 40, 366, 80, 128);
+      if (perfil.ropa === "deportiva") { g.fillStyle = "#ffffff"; g.fillRect(cx + lado * 24 - 3, 368, 6, 124); }
+      if (perfil.ropa === "gucci") { g.fillStyle = "#a6192e"; g.fillRect(cx + lado * 24 - 3, 368, 6, 124); }
+      g.restore();
+      pierna(); g.lineWidth = 3.5; g.strokeStyle = "#000"; g.stroke();
+    });
+    avatarDibujarZapato(134, perfil.zapatos);
+    avatarDibujarZapato(226, perfil.zapatos);
+
+    /* Chaqueta / ropa elegida sobre el torso */
+    g.lineCap = "round";
+    [[76, 272, 56, 392], [284, 272, 304, 392]].forEach(function (brazo) {
+      g.beginPath(); g.moveTo(brazo[0], brazo[1]); g.lineTo(brazo[2], brazo[3]);
+      g.lineWidth = 50; g.strokeStyle = "#000"; g.stroke();
+      g.lineWidth = 42; g.strokeStyle = tela.base; g.stroke();
+      g.save();
+      var angBrazo = Math.atan2(brazo[3] - brazo[1], brazo[2] - brazo[0]);
+      var largoBrazo = Math.hypot(brazo[2] - brazo[0], brazo[3] - brazo[1]);
+      g.translate(brazo[0], brazo[1]); g.rotate(angBrazo);
+      g.beginPath(); g.rect(-6, -21, largoBrazo + 12, 42); g.clip();
+      g.rotate(-angBrazo); g.translate(-brazo[0], -brazo[1]);
+      avatarMotivos(perfil.ropa, Math.min(brazo[0], brazo[2]) - 26, 246, 78, 172);
+      g.restore();
+      circulo(brazo[2], brazo[3] + 8, 17);
+      g.fillStyle = gradRad(brazo[2] - 5, brazo[3] + 2, 3, 18, [0, "#ffd9b5", 1, "#c98f62"]); g.fill();
+      g.lineWidth = 3; g.strokeStyle = "#000"; g.stroke();
+    });
+    function torso() {
+      g.beginPath();
+      g.moveTo(102, 248);
+      g.quadraticCurveTo(180, 228, 258, 248);
+      g.lineTo(272, 382);
+      g.quadraticCurveTo(180, 398, 88, 382);
+      g.closePath();
+    }
+    avatarTelaRelleno(perfil.ropa, torso, [84, 226, 192, 176]);
+    /* Escote en V y cremallera */
+    g.beginPath();
+    g.moveTo(146, 240); g.lineTo(214, 240); g.lineTo(180, 306); g.closePath();
+    g.fillStyle = fotoImg ? "rgba(255,255,255,0.92)" : gradLin(146, 0, 214, 0, [0, "#ffffff", 1, "#d8d8e0"]);
+    g.fill(); g.lineWidth = 3; g.strokeStyle = "#000"; g.stroke();
+    g.strokeStyle = tela.acento2; g.lineWidth = 4;
+    g.beginPath(); g.moveTo(180, 306); g.lineTo(180, 386); g.stroke();
+    /* Cadena de oro */
+    g.strokeStyle = "#ffd34a"; g.lineWidth = 4;
+    g.beginPath(); g.arc(180, 244, 27, 0.35, Math.PI - 0.35); g.stroke();
+    circulo(180, 274, 8); g.fillStyle = "#ffc400"; g.fill(); g.lineWidth = 2.5; g.strokeStyle = "#000"; g.stroke();
+    /* Etiqueta de marca legible en el pecho */
+    rrect(112, 322, 136, 30, 9);
+    g.fillStyle = perfil.ropa === "chanel" ? "#ffffff" : "#120c06"; g.fill();
+    g.lineWidth = 3; g.strokeStyle = tela.acento2; g.stroke();
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.font = "900 " + (tela.etiqueta.length > 8 ? 16 : 20) + "px 'Space Grotesk', Arial, sans-serif";
+    g.fillStyle = perfil.ropa === "chanel" ? "#111116" : "#ffd94a";
+    g.fillText(tela.etiqueta, 180, 338);
+    g.textBaseline = "alphabetic";
+    /* Cinturón con hebilla */
+    rrect(92, 380, 176, 18, 6);
+    g.fillStyle = "#1c1108"; g.fill(); g.lineWidth = 3; g.strokeStyle = "#000"; g.stroke();
+    rrect(158, 377, 44, 24, 6);
+    g.fillStyle = gradLin(0, 377, 0, 401, [0, "#fff3b0", 0.5, "#ffc400", 1, "#a36d00"]); g.fill(); g.stroke();
+    g.fillStyle = "#3a2008"; g.font = "900 14px 'Space Grotesk', Arial, sans-serif"; g.textAlign = "center";
+    g.fillText(perfil.ropa === "gucci" ? "GG" : perfil.ropa === "chanel" ? "CC" : perfil.ropa === "louis" ? "LV" : "★", 180, 394);
+    /* Inicial si no hay foto */
+    if (!fotoImg) {
+      var inicial = (perfil.nombre || "?").trim().charAt(0).toUpperCase() || "?";
+      circulo(116, 292, 21);
+      g.fillStyle = gradRad(108, 282, 3, 24, [0, "#fff3b0", 1, "#c98a00"]); g.fill();
+      g.lineWidth = 3; g.strokeStyle = "#000"; g.stroke();
+      g.fillStyle = "#3a2008"; g.font = "900 24px 'Space Grotesk', Arial, sans-serif"; g.textAlign = "center";
+      g.fillText(inicial, 116, 301);
+    }
+
+    avatarDibujarPeluca(perfil.peluca);
+    avatarDibujarGorra(perfil.gorra);
+    avatarDibujarGafas(perfil.gafas);
+  } finally { g = prevG; }
+}
+
+/* ---------- Lienzos de avatar con caché (menú, HUD, sala, miras) ---------- */
+var avatarCache = {};
+var avatarImgs = {};
+function avatarLimpiarCache() { avatarCache = {}; }
+function avatarImagenDe(foto) {
+  if (!foto) return null;
+  if (avatarImgs[foto]) return avatarImgs[foto].listo ? avatarImgs[foto].img : null;
+  var entrada = { img: new Image(), listo: false };
+  avatarImgs[foto] = entrada;
+  entrada.img.onload = function () {
+    entrada.listo = true;
+    avatarLimpiarCache();
+    avatarRefrescarMenu();
+    if (MP.activo) { mpPintarSala(); }
+  };
+  entrada.img.src = foto;
+  return null;
+}
+function avatarLienzo(perfil, w, h) {
+  perfil = avatarSanear(perfil, true);
+  var foto = perfil.fotoMini || null;
+  var clave = [perfil.nombre, perfil.ropa, perfil.zapatos, perfil.gorra, perfil.gafas,
+    perfil.peluca, foto ? foto.length + ":" + foto.slice(-24) : "", w, h].join("|");
+  if (avatarCache[clave]) return avatarCache[clave];
+  var img = avatarImagenDe(foto);
+  var c = crearLienzo(w, h), ctx = c.getContext("2d");
+  ctx.scale(w / 360, h / 520);
+  avatarDibujar(ctx, perfil, img,
+    img ? { x: 0, y: 0, w: img.naturalWidth || img.width, h: img.naturalHeight || img.height } : null);
+  if (img || !foto) avatarCache[clave] = c; // si la foto aún carga, no se cachea el sustituto
+  return c;
+}
+function avatarLienzoPropio(w, h) {
+  var p = avatarActual();
+  var publico = avatarPerfilPublico();
+  if (p.foto) publico.fotoMini = p.foto; // en su propio dispositivo se ve la foto grande
+  return avatarLienzo(publico, w, h);
+}
+function avatarPintarEn(canvas, lienzo) {
+  if (!canvas || !lienzo) return;
+  var ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(lienzo, 0, 0, canvas.width, canvas.height);
+}
+function avatarRefrescarMenu() {
+  var p = avatarActual();
+  var lienzo = avatarLienzoPropio(144, 208);
+  avatarPintarEn($("avatarMenu"), lienzo);
+  avatarPintarEn($("mpAvatarMini"), lienzo);
+  var nombre = p.nombre || "TU AVATAR";
+  var resumen = avatarGuardado ? avatarResumenRopa(p) : "Crea tu avatar con tu foto y tu ropa de lujo";
+  if ($("avatarMenuNombre")) $("avatarMenuNombre").textContent = nombre;
+  if ($("avatarMenuRopa")) $("avatarMenuRopa").textContent = resumen;
+  if ($("mpAvatarNombre")) $("mpAvatarNombre").textContent = nombre;
+  if ($("mpAvatarRopa")) $("mpAvatarRopa").textContent = avatarGuardado ? resumen : "Crea tu avatar antes de entrar en la sala";
+  var inp = $("mpNombre");
+  if (inp && p.nombre && !MP.activo) inp.value = p.nombre;
+}
+
+/* ---------- Recorte automático a medio cuerpo ---------- */
+function avatarRectRecorte(fuente, recorte) {
+  var iw = fuente.naturalWidth || fuente.width, ih = fuente.naturalHeight || fuente.height;
+  var aspecto = 210 / 305; // ancho / alto de la zona de foto del avatar
+  var zoom = clamp(recorte.zoom || 1, 0.6, 2), dy = clamp(recorte.dy || 0, -0.4, 0.4);
+  var cw, ch, cx, top;
+  if (recorte.cara) {
+    cw = recorte.cara.w * 2.6 / zoom;
+    ch = cw / aspecto;
+    cx = recorte.cara.x + recorte.cara.w / 2;
+    top = recorte.cara.y - recorte.cara.h * 0.55 + dy * ch;
+  } else if (recorte.guardada) {
+    cw = iw / zoom; ch = ih / zoom;
+    cx = iw / 2; top = (ih - ch) / 2 + dy * ch;
+  } else {
+    /* Sin detección: zona superior del cuerpo, centrada */
+    ch = (ih > iw ? ih * 0.60 : ih * 0.96) / zoom;
+    cw = ch * aspecto;
+    if (cw > iw) { cw = iw; ch = cw / aspecto; }
+    cx = iw / 2;
+    top = ih * 0.015 + dy * ch;
+  }
+  if (cw > iw) { ch *= iw / cw; cw = iw; }
+  if (ch > ih) { cw *= ih / ch; ch = ih; }
+  return {
+    x: clamp(cx - cw / 2, 0, Math.max(0, iw - cw)),
+    y: clamp(top, 0, Math.max(0, ih - ch)),
+    w: cw, h: ch
+  };
+}
+function avatarHornearFoto(fuente, recorte, ancho, alto, calidad) {
+  var rect = avatarRectRecorte(fuente, recorte);
+  var c = crearLienzo(ancho, alto), ctx = c.getContext("2d");
+  ctx.fillStyle = "#241a4a"; ctx.fillRect(0, 0, ancho, alto);
+  ctx.drawImage(fuente, rect.x, rect.y, rect.w, rect.h, 0, 0, ancho, alto);
+  return c.toDataURL("image/jpeg", calidad);
+}
+function avatarMiniatura(fuente, recorte) {
+  var intentos = [[132, 192, 0.72], [110, 160, 0.62], [88, 128, 0.52], [72, 104, 0.45]];
+  for (var i = 0; i < intentos.length; i++) {
+    var mini = avatarHornearFoto(fuente, recorte, intentos[i][0], intentos[i][1], intentos[i][2]);
+    if (mini.length <= 45000) return mini; // límite de tamaño para la sala
+  }
+  return mini;
+}
+
+/* ---------- Editor de avatar ---------- */
+var avatarEdit = null;          // perfil en edición
+var avatarFuente = null;        // imagen original subida (o la foto guardada)
+var avatarRecorte = null;       // { zoom, dy, cara, guardada }
+var avatarVuelta = "ovInicio";  // pantalla a la que volver
+function avatarEstado(txt, tipo) {
+  var e = $("avatarEstado");
+  e.textContent = txt || "";
+  e.className = tipo || "";
+}
+function avatarPintarPrevia() {
+  if (!avatarEdit) return;
+  var c = $("avatarPrevia"), ctx = c.getContext("2d");
+  ctx.clearRect(0, 0, c.width, c.height);
+  var rect = avatarFuente ? avatarRectRecorte(avatarFuente, avatarRecorte) : null;
+  avatarDibujar(ctx, avatarEdit, avatarFuente, rect);
+  $("avatarPreviaNombre").textContent = avatarEdit.nombre || "TU NOMBRE";
+  $("btnAvatarQuitarFoto").classList.toggle("oculto", !avatarFuente);
+  $("avatarAjustes").classList.toggle("oculto", !avatarFuente);
+}
+function avatarPintarOpciones() {
+  var cont = $("avatarGrupos");
+  cont.innerHTML = "";
+  AVATAR_OPCIONES.forEach(function (seccion) {
+    var titulo = document.createElement("div");
+    titulo.className = "avatar-seccion";
+    titulo.textContent = seccion.titulo;
+    cont.appendChild(titulo);
+    var fila = document.createElement("div");
+    fila.className = "avatar-opciones";
+    seccion.opciones.forEach(function (op) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "opcion" + (avatarEdit[seccion.grupo] === op.id ? " activa" : "");
+      b.setAttribute("aria-pressed", avatarEdit[seccion.grupo] === op.id ? "true" : "false");
+      var punto = document.createElement("i");
+      punto.style.background = op.color;
+      b.appendChild(punto);
+      b.appendChild(document.createTextNode(op.nombre));
+      b.addEventListener("click", function () {
+        iniciarAudio(); sfx("clic");
+        avatarEdit[seccion.grupo] = op.id;
+        avatarPintarOpciones();
+        avatarPintarPrevia();
+      });
+      fila.appendChild(b);
+    });
+    cont.appendChild(fila);
+  });
+}
+function avatarAbrir(vuelta) {
+  avatarVuelta = vuelta || "ovInicio";
+  avatarEdit = avatarSanear(avatarActual());
+  avatarFuente = null;
+  avatarRecorte = { zoom: 1, dy: 0, cara: null, guardada: true };
+  $("avatarNombre").value = avatarEdit.nombre || "";
+  $("avatarFotoInput").value = "";
+  avatarEstado(avatarGuardado
+    ? "Este es tu avatar guardado. Cambia lo que quieras y pulsa GUARDAR AVATAR."
+    : "Escribe tu nombre, sube tu foto si quieres y elige tu ropa de lujo.");
+  avatarPintarOpciones();
+  avatarPintarPrevia();
+  mostrarOverlay("ovAvatar");
+  if (avatarEdit.foto) {
+    var img = new Image();
+    img.onload = function () {
+      if (!avatarEdit || $("ovAvatar").classList.contains("oculto")) return;
+      avatarFuente = img;
+      avatarRecorte = { zoom: 1, dy: 0, cara: null, guardada: true };
+      avatarPintarPrevia();
+    };
+    img.src = avatarEdit.foto;
+  }
+}
+function avatarCerrar() {
+  avatarRefrescarMenu();
+  if (avatarVuelta === "ovMulti") { mostrarOverlay("ovMulti"); mpPintarSala(); }
+  else { refrescarMenu(); mostrarOverlay("ovInicio"); }
+}
+function avatarDetectarCara(fuente) {
+  return new Promise(function (resolver) {
+    try {
+      var Detector = window.FaceDetector;
+      if (!Detector) { resolver(null); return; }
+      var detector = new Detector({ fastMode: true, maxDetectedFaces: 1 });
+      detector.detect(fuente).then(function (caras) {
+        if (caras && caras.length && caras[0].boundingBox) {
+          var b = caras[0].boundingBox;
+          resolver({ x: b.x, y: b.y, w: b.width, h: b.height });
+        } else resolver(null);
+      }, function () { resolver(null); });
+    } catch (e) { resolver(null); }
+  });
+}
+function avatarFotoElegida(file) {
+  if (!file) return;
+  if (!/^image\//.test(file.type || "")) {
+    avatarEstado("Ese archivo no es una imagen. Elige una foto de tu galería.", "error");
+    return;
+  }
+  avatarEstado("Recortando tu foto a medio cuerpo en tu dispositivo…");
+  function lista(fuente) {
+    avatarDetectarCara(fuente).then(function (cara) {
+      avatarFuente = fuente;
+      avatarRecorte = { zoom: 1, dy: 0, cara: cara, guardada: false };
+      avatarPintarPrevia();
+      avatarEstado(cara
+        ? "✓ Cara detectada: tu foto ya está recortada a medio cuerpo. Si quieres, ajústala con ACERCAR / ALEJAR y FOTO ARRIBA / ABAJO."
+        : "✓ Foto recortada automáticamente a medio cuerpo. Si quieres, ajústala con ACERCAR / ALEJAR y FOTO ARRIBA / ABAJO.", "ok");
+      sfx("desbloqueo");
+    });
+  }
+  function conImagen() {
+    var url = URL.createObjectURL(file);
+    var img = new Image();
+    img.onload = function () { lista(img); };
+    img.onerror = function () {
+      URL.revokeObjectURL(url);
+      avatarEstado("No se ha podido abrir esa foto. Prueba con otra imagen.", "error");
+    };
+    img.src = url;
+  }
+  if (window.createImageBitmap) {
+    try {
+      createImageBitmap(file, { imageOrientation: "from-image" }).then(lista, conImagen);
+    } catch (e) { conImagen(); }
+  } else conImagen();
+}
+function avatarGuardar() {
+  var nombre = String($("avatarNombre").value || "").replace(/[<>&"']/g, "").trim().slice(0, 14);
+  if (!nombre) {
+    avatarEstado("Escribe primero tu nombre para que tus amigos te reconozcan.", "error");
+    $("avatarNombre").focus();
+    return;
+  }
+  avatarEdit.nombre = nombre;
+  var perfil = avatarSanear(avatarEdit);
+  if (avatarFuente) {
+    try {
+      perfil.foto = avatarHornearFoto(avatarFuente, avatarRecorte, 264, 384, 0.82);
+      perfil.fotoMini = avatarMiniatura(avatarFuente, avatarRecorte);
+    } catch (e) {
+      avatarEstado("No se ha podido procesar la foto. Prueba con otra imagen.", "error");
+      return;
+    }
+  } else {
+    perfil.foto = null;
+    perfil.fotoMini = null;
+  }
+  if (!avatarPersistir(perfil)) {
+    /* Sin espacio: se reintenta con la foto más pequeña */
+    if (avatarFuente) {
+      perfil.foto = avatarHornearFoto(avatarFuente, avatarRecorte, 176, 256, 0.7);
+      perfil.fotoMini = avatarMiniatura(avatarFuente, avatarRecorte);
+    }
+    if (!avatarPersistir(perfil)) {
+      avatarEstado("No hay espacio en este dispositivo para guardar el avatar. Quita la foto o libera espacio y vuelve a intentarlo.", "error");
+      return;
+    }
+  }
+  avatarEdit = avatarSanear(perfil);
+  avatarLimpiarCache();
+  avatarRefrescarMenu();
+  sfx("desbloqueo");
+  toast("✓ Avatar guardado: " + perfil.nombre + " · " + avatarResumenRopa(perfil));
+  avatarCerrar();
+}
+$("btnAvatar").addEventListener("click", clicUI(function () { avatarAbrir("ovInicio"); }));
+$("btnMpAvatar").addEventListener("click", clicUI(function () { avatarAbrir("ovMulti"); }));
+$("btnAvatarVolver").addEventListener("click", clicUI(avatarCerrar));
+$("btnAvatarGuardar").addEventListener("click", clicUI(avatarGuardar));
+$("btnAvatarFoto").addEventListener("click", function () { iniciarAudio(); $("avatarFotoInput").click(); });
+$("avatarFotoInput").addEventListener("change", function (e) {
+  avatarFotoElegida(e.target.files && e.target.files[0]);
+  e.target.value = "";
+});
+$("btnAvatarQuitarFoto").addEventListener("click", clicUI(function () {
+  avatarFuente = null;
+  avatarRecorte = { zoom: 1, dy: 0, cara: null, guardada: true };
+  if (avatarEdit) { avatarEdit.foto = null; avatarEdit.fotoMini = null; }
+  if (avatarGuardado) {
+    var p = avatarSanear(avatarGuardado);
+    p.foto = null; p.fotoMini = null;
+    avatarPersistir(p);
+    avatarLimpiarCache();
+    avatarRefrescarMenu();
+  }
+  avatarPintarPrevia();
+  avatarEstado("Foto quitada. Tu nombre y tu ropa se quedan como están; pulsa GUARDAR AVATAR para confirmar el resto de cambios.", "ok");
+}));
+$("avatarNombre").addEventListener("input", function (e) {
+  if (avatarEdit) { avatarEdit.nombre = e.target.value.trim().slice(0, 14); avatarPintarPrevia(); }
+});
+function avatarAjustar(dZoom, dDy) {
+  if (!avatarFuente || !avatarRecorte) return;
+  avatarRecorte.zoom = clamp((avatarRecorte.zoom || 1) + dZoom, 0.6, 2);
+  avatarRecorte.dy = clamp((avatarRecorte.dy || 0) + dDy, -0.4, 0.4);
+  avatarPintarPrevia();
+}
+$("btnAvatarAcercar").addEventListener("click", clicUI(function () { avatarAjustar(0.12, 0); }));
+$("btnAvatarAlejar").addEventListener("click", clicUI(function () { avatarAjustar(-0.12, 0); }));
+$("btnAvatarSubir").addEventListener("click", clicUI(function () { avatarAjustar(0, 0.05); }));
+$("btnAvatarBajar").addEventListener("click", clicUI(function () { avatarAjustar(0, -0.05); }));
+
+
 /* =====================================================================
    BUCLE PRINCIPAL con control de calidad adaptativo
    ===================================================================== */
@@ -5119,6 +6015,7 @@ function mpSinConexion() {
 /* ---------- Pantalla de sala ---------- */
 function mpAbrirPantalla() {
   mpCargarPeerJS(function () {}); // PeerJS 1.5.4 desde unpkg, solo para el multijugador
+  avatarRefrescarMenu(); // tu nombre y tu avatar guardados se ponen solos
   mostrarOverlay("ovMulti");
   mpPintarSala();
   var inp = $("mpNombre");
@@ -5135,6 +6032,7 @@ function mpPintarSala() {
   $("mpSalaAyuda").textContent = MP.rol === "anfitrion"
     ? "Di este código a tus amigos para que se unan. Cuando estéis todos, pulsa EMPEZAR PARTIDA. Mantén el juego abierto: tu móvil es el anfitrión de la partida."
     : "Ya estás dentro. Espera a que el anfitrión empiece la partida…";
+  avatarRefrescarMenu();
   var lista = $("mpJugadores"); lista.innerHTML = "";
   for (var s = 0; s < MP_MAX; s++) {
     var j = mpJugadorPorSlot(s);
@@ -5143,9 +6041,25 @@ function mpPintarSala() {
     var punto = document.createElement("span"); punto.className = "punto";
     punto.style.background = j ? MP_COLORES[s] : "#4a4566";
     fila.appendChild(punto);
+    if (j) {
+      var perfilJ = avatarSanear(j.perfil || { nombre: j.nombre }, true);
+      if (!perfilJ.nombre) perfilJ.nombre = j.nombre;
+      var lienzoJ = avatarLienzo(perfilJ, 92, 132);
+      lienzoJ.className = "jugador-avatar";
+      lienzoJ.setAttribute("role", "img");
+      lienzoJ.setAttribute("aria-label", "Avatar de " + j.nombre);
+      fila.appendChild(lienzoJ);
+    }
+    var datos = document.createElement("span"); datos.className = "jugador-datos";
     var nom = document.createElement("span"); nom.className = "jugador-nombre";
     nom.textContent = j ? j.nombre : "Esperando jugador…";
-    fila.appendChild(nom);
+    datos.appendChild(nom);
+    if (j) {
+      var ropaJ = document.createElement("span"); ropaJ.className = "jugador-ropa";
+      ropaJ.textContent = avatarResumenRopa(j.perfil || {});
+      datos.appendChild(ropaJ);
+    }
+    fila.appendChild(datos);
     if (j) {
       var insignias = [];
       if (j.slot === 0) insignias.push("ANFITRIÓN");
@@ -5179,6 +6093,9 @@ function mpActualizarEquipo() {
     var chip = document.createElement("span"); chip.className = "mp-chip";
     var punto = document.createElement("i"); punto.style.background = MP_COLORES[j.slot];
     chip.appendChild(punto);
+    var perfilC = avatarSanear(j.perfil || { nombre: j.nombre }, true);
+    if (!perfilC.nombre) perfilC.nombre = j.nombre;
+    chip.appendChild(avatarLienzo(perfilC, 48, 70));
     var txt = document.createElement("span");
     txt.textContent = j.nombre + (j.id === MP.miId ? " (tú)" : "");
     chip.appendChild(txt);
@@ -5206,7 +6123,9 @@ function mpGenerarCodigo() {
   return c;
 }
 function mpCrearSala() {
-  var nombre = mpNombreLimpio($("mpNombre").value);
+  var nombre = mpNombreLimpio($("mpNombre").value) || avatarActual().nombre;
+  if (nombre) $("mpNombre").value = nombre;
+  avatarSincronizarNombre(nombre);
   if (!nombre) { mpEstado("Escribe primero tu nombre para que tus amigos te reconozcan en la sala.", "error"); $("mpNombre").focus(); return; }
   if (MP.activo) return;
   mpEstado("Creando tu sala…");
@@ -5232,7 +6151,7 @@ function mpIntentarCrear(nombre, intento) {
     listo = true; clearTimeout(temporizador);
     MP.activo = true; MP.rol = "anfitrion"; MP.peer = peer; MP.codigo = codigo;
     MP.nombre = nombre; MP.miId = "anfitrion"; MP.enPartida = false;
-    MP.jugadores = [{ id: "anfitrion", nombre: nombre, slot: 0 }];
+    MP.jugadores = [{ id: "anfitrion", nombre: nombre, slot: 0, perfil: avatarPerfilPublico() }];
     MP.conns = {}; MP.miras = {}; MP.ultimoDisparo = {};
     $("btnMpCrear").disabled = false; $("btnMpUnirme").disabled = false;
     mpEstado("Sala creada. Comparte el código con tus amigos.", "ok");
@@ -5280,7 +6199,9 @@ function mpDatosAnfitrion(conn, msg) {
     var slot = 1;
     while (mpJugadorPorSlot(slot)) slot++;
     var id = "j" + slot + "-" + Math.random().toString(36).slice(2, 7);
-    var jugador = { id: id, nombre: nombre, slot: slot, ultimoDisparo: 0 };
+    var perfilInv = avatarSanear(msg.perfil, true);
+    perfilInv.nombre = nombre;
+    var jugador = { id: id, nombre: nombre, slot: slot, ultimoDisparo: 0, perfil: perfilInv };
     MP.jugadores.push(jugador);
     MP.conns[id] = conn;
     conn.__jugadorId = id;
@@ -5310,7 +6231,11 @@ function mpDatosAnfitrion(conn, msg) {
   }
 }
 function mpListaPublica() {
-  return MP.jugadores.map(function (j) { return { id: j.id, nombre: j.nombre, slot: j.slot }; });
+  return MP.jugadores.map(function (j) {
+    var perfil = avatarSanear(j.perfil || { nombre: j.nombre }, true);
+    perfil.nombre = j.nombre;
+    return { id: j.id, nombre: j.nombre, slot: j.slot, perfil: perfil };
+  });
 }
 function mpInvitadoSalio(conn) {
   var id = conn.__jugadorId;
@@ -5326,7 +6251,9 @@ function mpInvitadoSalio(conn) {
 
 /* ---------- Unirse con código (invitado) ---------- */
 function mpUnirse() {
-  var nombre = mpNombreLimpio($("mpNombre").value);
+  var nombre = mpNombreLimpio($("mpNombre").value) || avatarActual().nombre;
+  if (nombre) $("mpNombre").value = nombre;
+  avatarSincronizarNombre(nombre);
   if (!nombre) { mpEstado("Escribe primero tu nombre para que tus amigos te reconozcan en la sala.", "error"); $("mpNombre").focus(); return; }
   var codigo = String($("mpCodigoInput").value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (codigo.length !== 6) { mpEstado("El código de la sala tiene 6 caracteres. Revísalo y escríbelo otra vez.", "error"); $("mpCodigoInput").focus(); return; }
@@ -5348,7 +6275,7 @@ function mpUnirse() {
     peer.on("open", function () {
       var conn = peer.connect(MP_PREFIJO + codigo.toLowerCase(), { reliable: true });
       MP.peerPendiente = peer; MP.connPendiente = conn;
-      conn.on("open", function () { mpEnviar(conn, { t: "hola", nombre: nombre }); });
+      conn.on("open", function () { mpEnviar(conn, { t: "hola", nombre: nombre, perfil: avatarPerfilPublico() }); });
       conn.on("data", function (msg) {
         if (msg && msg.t === "bienvenida" && !dentro) {
           dentro = true; clearTimeout(temporizador);
@@ -6012,6 +6939,10 @@ function dibujarEquipoMP() {
       g.lineWidth = 3.5; g.strokeStyle = "#000"; g.lineJoin = "round";
       g.strokeText(j.nombre.toUpperCase(), p[0], p[1] - 20);
       g.fillStyle = color; g.fillText(j.nombre.toUpperCase(), p[0], p[1] - 20);
+      /* Miniatura de su avatar junto a su mira, sin tapar el juego */
+      var perfilM = avatarSanear(j.perfil || { nombre: j.nombre }, true);
+      if (!perfilM.nombre) perfilM.nombre = j.nombre;
+      g.drawImage(avatarLienzo(perfilM, 72, 104), p[0] - 52, p[1] - 26, 30, 43);
       g.restore();
     }
     // Etiqueta en su posición de disparo (se ilumina al disparar)
@@ -6022,6 +6953,9 @@ function dibujarEquipoMP() {
     g.font = (reciente ? "15px" : "13px") + " 'Luckiest Guy', Impact, sans-serif";
     g.textAlign = "center"; g.lineJoin = "round";
     var ancho = g.measureText(j.nombre.toUpperCase()).width + 18;
+    var perfilO = avatarSanear(j.perfil || { nombre: j.nombre }, true);
+    if (!perfilO.nombre) perfilO.nombre = j.nombre;
+    g.drawImage(avatarLienzo(perfilO, 72, 104), o.x - ancho / 2 - 34, o.y - 86, 32, 46);
     rrect(o.x - ancho / 2, o.y - 66, ancho, 20, 10);
     g.fillStyle = "rgba(10,6,26,0.78)"; g.fill();
     g.lineWidth = 2; g.strokeStyle = color; g.stroke();
@@ -6087,8 +7021,10 @@ window.__AZ = {
   paso: function (seg) { var n = Math.round(seg * 60); for (var i = 0; i < n && J && estado === "jugando"; i++) { tiempo += 1 / 60; actualizar(1 / 60); } if (J) { g.setTransform(DPR, 0, 0, DPR, 0, 0); dibujarJuego(1 / 60); } return estado; },
   forzarCalidad: function (q) { calidad = q; medir(); },
   aPantalla: function (x, y) { return aPantalla(x, y); },
+  avatar: function () { return avatarGuardado ? JSON.parse(JSON.stringify(avatarGuardado)) : null; },
   mp: function () { return { activo: MP.activo, rol: MP.rol, codigo: MP.codigo, enPartida: MP.enPartida,
-    jugadores: MP.jugadores.map(function (j) { return j.nombre; }), estado: estado,
+    jugadores: MP.jugadores.map(function (j) { return j.nombre; }),
+    perfiles: MP.jugadores.map(function (j) { return { nombre: j.nombre, perfil: j.perfil || null }; }), estado: estado,
     oleada: J ? J.oleada : 0, puntos: J ? J.puntos : 0, zombis: J ? J.zombis.length : 0,
     saldo: SAVE.monedas, ganados: J ? J.monedas : 0 }; }
 };
