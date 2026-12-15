@@ -185,6 +185,12 @@ body.tactil .tecla{display:none}
 
 /* ---------- Multijugador ---------- */
 .btn.multi{background:linear-gradient(#ff8ad8,#c33dff);color:#fff;-webkit-text-stroke:1px #000}
+.btn.whatsapp{background:linear-gradient(#3ee06f,#128c4a);color:#fff;-webkit-text-stroke:1px #000;
+  font-size:26px;min-height:66px;text-decoration:none}
+.btn.entrar-sala{background:linear-gradient(#a9ff8a,#2fbf3a);color:#000;font-size:28px;min-height:68px}
+.mp-banner-invitacion{background:#0f0b26;border:3px solid var(--lime);border-radius:16px;
+  padding:12px 14px;margin:10px 0 2px;font-size:15px;font-weight:500;line-height:1.45}
+.mp-banner-invitacion b{color:var(--lime)}
 .mp-etiqueta{display:block;text-align:left;font-size:13px;letter-spacing:.6px;margin:12px 0 5px;opacity:.9}
 .mp-input{width:100%;min-height:56px;border:3px solid #000;border-radius:14px;background:#0f0b26;color:#fff;
   font:inherit;font-size:20px;padding:10px 14px;text-align:center;outline:none;
@@ -383,7 +389,7 @@ body.tactil .tecla{display:none}
         <b>Tu dinero cuenta de verdad:</b> empiezas con <b>50.000.000 €</b>. Cada zombi que mates suma euros a tu saldo y cada compra en la tienda los descuenta. Tu saldo, tus armas y tus mejoras se guardan solos y siguen ahí al cerrar y volver.<br />
         <b>Q / E / F / H:</b> habilidades especiales<br />
         <b>P o Esc:</b> pausa · <b>M:</b> música · <b>N:</b> efectos<br />
-        <b>Multijugador:</b> en el menú, <b>MULTIJUGADOR</b> → crea una sala y comparte el código de 6 caracteres, o únete con el código de un amigo. Hasta 4 jugadores en equipo contra las mismas oleadas (con más jugadores salen muchos más zombis); todos ganáis los mismos euros y cada uno conserva su saldo y sus mejoras. Verás el avatar, la mira, los disparos y las bajas de cada compañero.<br />
+        <b>Multijugador:</b> en el menú, <b>MULTIJUGADOR</b> → crea una sala y pulsa <b>📲 INVITAR POR WHATSAPP</b>: tu amigo toca el enlace y entra directo a tu sala, sin registrarse ni instalar nada (el código también va escrito en el mensaje por si prefiere teclearlo). Si te invitan a ti, toca el enlace o únete escribiendo el código de 6 caracteres. Hasta 4 jugadores en equipo contra las mismas oleadas (con más jugadores salen muchos más zombis); todos ganáis los mismos euros y cada uno conserva su saldo y sus mejoras. Verás el avatar, la mira, los disparos y las bajas de cada compañero.<br />
         <b>Chat de voz:</b> en la sala o durante la partida pulsa <b>🎙️ ACTIVAR AUDIO</b>, acepta el permiso de micrófono y habla directamente con tu equipo mientras jugáis. El mismo botón silencia tu micrófono. La voz va directa entre los jugadores y no se graba ni se guarda.<br />
         <b>Mi avatar:</b> en el menú, <b>MI AVATAR</b> → escribe tu nombre, sube tu foto (se recorta sola a medio cuerpo en tu dispositivo, sin subirla a ningún servidor) y elige ropa Gucci, Chanel o Louis Vuitton, zapatos, gorra, gafas y peluca. Tu avatar se ve en el menú, en la partida y en la sala con tus amigos.<br />
         <b>Móvil:</b> toca donde quieras disparar (mantén el dedo para ráfagas), el botón de mira para apuntar, las flechas para moverte y los botones de abajo para armas y habilidades.
@@ -476,27 +482,33 @@ body.tactil .tecla{display:none}
   <!-- Multijugador cooperativo -->
   <div class="overlay oculto" id="ovMulti">
     <div class="card">
-      <h2>MULTIJUGADOR</h2>
-      <p>Juega <b>en equipo</b> contra las mismas oleadas: mismos zombis, misma barricada y puntos de equipo. Una persona crea la sala y comparte el código; los demás se unen con ese código. Máximo <b>4 jugadores</b>, sin cuentas ni contraseñas. Cada jugador conserva su saldo y sus mejoras, y <b>todos ganáis los mismos euros</b> por zombi.</p>
+      <h2 id="mpTitulo">MULTIJUGADOR</h2>
+      <p id="mpIntro">Juega <b>en equipo</b> contra las mismas oleadas: mismos zombis, misma barricada y puntos de equipo. Crea una sala e invita a tus amigos <b>por WhatsApp</b> con un enlace: entran directos, sin registrarse ni instalar nada. También pueden unirse escribiendo el código. Máximo <b>4 jugadores</b>, sin cuentas ni contraseñas. Cada jugador conserva su saldo y sus mejoras, y <b>todos ganáis los mismos euros</b> por zombi.</p>
       <div id="mpEntrada">
-        <div class="avatar-fila">
+        <div class="mp-banner-invitacion oculto" id="mpBannerInvitacion">🎉 <b>¡Te han invitado a jugar!</b><br />El código de la sala ya está puesto. Escribe tu nombre si quieres y pulsa <b>ENTRAR A LA SALA</b>: juegas directo, <b>sin registrarte, sin contraseña y sin instalar nada</b>.</div>
+        <div class="avatar-fila" id="mpAvatarFila">
           <canvas id="mpAvatarMini" width="144" height="208" role="img" aria-label="Tu avatar"></canvas>
           <div class="quien"><b id="mpAvatarNombre">TU AVATAR</b><span id="mpAvatarRopa">Crea tu avatar antes de entrar en la sala</span></div>
         </div>
         <button class="btn avatar" id="btnMpAvatar" type="button">🧑 MI AVATAR</button>
-        <label class="mp-etiqueta" for="mpNombre">TU NOMBRE EN LA SALA</label>
+        <label class="mp-etiqueta" for="mpNombre" id="mpEtiquetaNombre">TU NOMBRE EN LA SALA</label>
         <input class="mp-input" id="mpNombre" type="text" maxlength="14" placeholder="Escribe tu nombre" autocomplete="off" />
         <button class="btn prim" id="btnMpCrear" type="button">CREAR SALA</button>
-        <div class="mp-separador">O ÚNETE A UNA SALA</div>
+        <div class="mp-separador" id="mpSeparador">O ÚNETE A UNA SALA</div>
         <label class="mp-etiqueta" for="mpCodigoInput">CÓDIGO DE LA SALA</label>
         <input class="mp-input codigo" id="mpCodigoInput" type="text" maxlength="6" placeholder="ABC123" autocomplete="off" autocapitalize="characters" />
         <button class="btn cel" id="btnMpUnirme" type="button">UNIRME CON CÓDIGO</button>
-        <p style="font-size:12.5px;font-weight:500;opacity:.85;line-height:1.4;margin:12px 0 0">Tu foto se procesa en tu dispositivo y no se sube a ningún servidor. Solo se comparte una miniatura de tu avatar con las personas de tu sala cuando entras en multijugador. En la sala podrás pulsar <b>🎙️ ACTIVAR AUDIO</b> para hablar por voz con tu equipo: la voz va directa entre vosotros y no se graba ni se guarda. Sin registro ni contraseña.</p>
+        <button class="btn osc oculto" id="btnMpCrearPropia" type="button" style="font-size:17px;min-height:48px">CREAR MI PROPIA SALA</button>
+        <p id="mpPrivacidad" style="font-size:12.5px;font-weight:500;opacity:.85;line-height:1.4;margin:12px 0 0">Tu foto se procesa en tu dispositivo y no se sube a ningún servidor. Solo se comparte una miniatura de tu avatar con las personas de tu sala cuando entras en multijugador. En la sala podrás pulsar <b>🎙️ ACTIVAR AUDIO</b> para hablar por voz con tu equipo: la voz va directa entre vosotros y no se graba ni se guarda. Sin registro ni contraseña.</p>
       </div>
       <div id="mpSala" class="oculto">
         <p id="mpSalaTitulo" style="font-family:'Luckiest Guy',Impact,sans-serif;font-size:20px;color:var(--lime);margin:4px 0 0"></p>
         <div class="mp-codigo-grande" id="mpCodigo">------</div>
-        <button class="btn ama" id="btnMpCopiar" type="button">COPIAR CÓDIGO</button>
+        <a class="btn whatsapp" id="btnMpWhatsApp" href="https://wa.me/?text=" target="_blank" rel="noopener">📲 INVITAR POR WHATSAPP</a>
+        <div class="fila-btn">
+          <button class="btn ama" id="btnMpCopiarInvitacion" type="button" style="font-size:17px">COPIAR INVITACIÓN</button>
+          <button class="btn cel" id="btnMpCopiar" type="button" style="font-size:17px">COPIAR CÓDIGO</button>
+        </div>
         <p id="mpSalaAyuda" style="font-size:13.5px"></p>
         <div class="lista-jugadores" id="mpJugadores"></div>
         <button class="btn voz voz-btn" id="btnVozSala" type="button">🎙️ ACTIVAR AUDIO</button>
@@ -6069,6 +6081,50 @@ if (document.fonts && document.fonts.ready) {
 var MP_PREFIJO = "adrianzombis-";
 var MP_CARACTERES = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; // sin 0/O ni 1/I/L: fácil de dictar
 var MP_MAX = 4;
+/* Invitación directa: enlace público del juego con el código en la URL
+   (?sala=CODIGO). Quien lo toca entra a la sala sin registrarse ni
+   instalar nada; el código también va en el texto del mensaje. */
+var MP_URL_PUBLICA = "https://rocamoraadrian.github.io/adrian-contra-zombis/";
+var MP_CODIGO_INVITACION = "";
+var mpModoInvitacion = false;
+
+function mpEnlaceInvitacion(codigo) {
+  return MP_URL_PUBLICA + "?sala=" + encodeURIComponent(codigo || MP.codigo);
+}
+function mpMensajeInvitacion(codigo) {
+  codigo = codigo || MP.codigo;
+  return "🧟 Te invito a jugar conmigo a Adrián contra los zombis.\n\n" +
+    "Toca este enlace y entra directo a mi sala, sin registrarte ni instalar nada:\n" +
+    mpEnlaceInvitacion(codigo) + "\n\n" +
+    "Código de la sala: " + codigo + "\n\n" +
+    "Si el enlace no te abre el juego, entra en " + MP_URL_PUBLICA +
+    " pulsa MULTIJUGADOR y escribe el código.";
+}
+function mpCodigoDeURL() {
+  var crudo = "";
+  try {
+    var q = new URLSearchParams(window.location.search || "");
+    crudo = q.get("sala") || q.get("codigo") || "";
+  } catch (e) {
+    var m = /[?&](?:sala|codigo)=([A-Za-z0-9]+)/.exec(window.location.search || "");
+    crudo = m ? m[1] : "";
+  }
+  var codigo = String(crudo).toUpperCase().replace(/[^A-Z0-9]/g, "");
+  return codigo.length === 6 ? codigo : "";
+}
+function mpCopiarTexto(texto, mensajeOk, mensajeFallo) {
+  function hecho() { toast(mensajeOk); }
+  function fallo() { toast(mensajeFallo); }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(texto).then(hecho, fallo);
+  } else {
+    var ta = document.createElement("textarea");
+    ta.value = texto; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); hecho(); } catch (e) { fallo(); }
+    ta.remove();
+  }
+}
 
 function mpNombreLimpio(n) {
   n = String(n || "").replace(/[<>&"']/g, "").trim().slice(0, 14);
@@ -6121,19 +6177,54 @@ function mpAbrirPantalla() {
   mostrarOverlay("ovMulti");
   mpPintarSala();
   var inp = $("mpNombre");
-  if (inp && !MP.activo && !inp.value) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+  // Con invitación no se abre el teclado: el botón de entrar queda a la vista
+  if (inp && !MP.activo && !inp.value && !mpModoInvitacion) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
+}
+/* Pantalla de unirse según se llegue por enlace de invitación (?sala=)
+   o a mano desde el menú. En modo invitación: código ya puesto, nombre
+   opcional y botón grande de entrar, sin registro de ningún tipo. */
+function mpPintarInvitacion() {
+  var inv = mpModoInvitacion && !MP.activo;
+  $("mpTitulo").textContent = inv ? "¡TE HAN INVITADO!" : "MULTIJUGADOR";
+  $("mpIntro").classList.toggle("oculto", inv);
+  $("mpBannerInvitacion").classList.toggle("oculto", !inv);
+  $("mpAvatarFila").classList.toggle("oculto", inv);
+  $("btnMpAvatar").classList.toggle("oculto", inv);
+  $("btnMpCrear").classList.toggle("oculto", inv);
+  $("mpSeparador").classList.toggle("oculto", inv);
+  $("mpPrivacidad").classList.toggle("oculto", inv);
+  $("btnMpCrearPropia").classList.toggle("oculto", !inv);
+  $("mpEtiquetaNombre").textContent = inv ? "TU NOMBRE (OPCIONAL)" : "TU NOMBRE EN LA SALA";
+  $("mpNombre").placeholder = inv ? "Tu nombre (opcional)" : "Escribe tu nombre";
+  var b = $("btnMpUnirme");
+  b.textContent = inv ? "▶ ENTRAR A LA SALA" : "UNIRME CON CÓDIGO";
+  b.className = inv ? "btn entrar-sala" : "btn cel";
+  $("btnMpVolver").textContent = inv ? "VOLVER AL MENÚ" : "VOLVER";
+}
+/* Al abrir un enlace de invitación se va directo a unirse a esa sala */
+function mpAplicarInvitacionURL() {
+  var codigo = mpCodigoDeURL();
+  if (!codigo) return false;
+  MP_CODIGO_INVITACION = codigo;
+  mpModoInvitacion = true;
+  $("mpCodigoInput").value = codigo;
+  mpAbrirPantalla();
+  mpEstado("Invitación lista: el código " + codigo + " ya está puesto. Solo pulsa ENTRAR A LA SALA, sin registrarte.", "ok");
+  return true;
 }
 function mpPintarSala() {
   var enSala = MP.activo;
   $("mpEntrada").classList.toggle("oculto", enSala);
   $("mpSala").classList.toggle("oculto", !enSala);
   $("btnMpVolver").classList.toggle("oculto", enSala);
+  mpPintarInvitacion();
   if (!enSala) return;
   $("mpCodigo").textContent = MP.codigo;
+  $("btnMpWhatsApp").href = "https://wa.me/?text=" + encodeURIComponent(mpMensajeInvitacion());
   $("mpSalaTitulo").textContent = MP.rol === "anfitrion" ? "TU SALA ESTÁ LISTA" : "ESTÁS EN LA SALA";
   $("mpSalaAyuda").textContent = MP.rol === "anfitrion"
-    ? "Di este código a tus amigos para que se unan. Cuando estéis todos, pulsa EMPEZAR PARTIDA. Mantén el juego abierto: tu móvil es el anfitrión de la partida."
-    : "Ya estás dentro. Espera a que el anfitrión empiece la partida…";
+    ? "Pulsa INVITAR POR WHATSAPP y envía el enlace: tu amigo toca y entra directo a tu sala, sin registrarse ni instalar nada. También puedes dictarle el código. Cuando estéis todos, pulsa EMPEZAR PARTIDA y mantén el juego abierto: tu móvil es el anfitrión."
+    : "Ya estás dentro. Espera a que el anfitrión empiece la partida… También puedes invitar a más amigos por WhatsApp.";
   avatarRefrescarMenu();
   var lista = $("mpJugadores"); lista.innerHTML = "";
   for (var s = 0; s < MP_MAX; s++) {
@@ -6273,7 +6364,7 @@ function mpIntentarCrear(nombre, intento) {
       peerId: peer.id, voz: { activo: VOZ.estado === "activo", silenciado: VOZ.silenciado } }];
     MP.conns = {}; MP.miras = {}; MP.ultimoDisparo = {};
     $("btnMpCrear").disabled = false; $("btnMpUnirme").disabled = false;
-    mpEstado("Sala creada. Comparte el código con tus amigos.", "ok");
+    mpEstado("Sala creada. Pulsa INVITAR POR WHATSAPP para enviar el enlace a tus amigos.", "ok");
     sfx("desbloqueo");
     mpPintarSala();
   });
@@ -6382,10 +6473,11 @@ function mpInvitadoSalio(conn) {
 
 /* ---------- Unirse con código (invitado) ---------- */
 function mpUnirse() {
-  var nombre = mpNombreLimpio($("mpNombre").value) || avatarActual().nombre;
-  if (nombre) $("mpNombre").value = nombre;
-  avatarSincronizarNombre(nombre);
-  if (!nombre) { mpEstado("Escribe primero tu nombre para que tus amigos te reconozcan en la sala.", "error"); $("mpNombre").focus(); return; }
+  // Nombre opcional: el guardado en tu avatar si existe, o «Invitado».
+  // Nada de registro, cuenta ni contraseña para entrar en una sala.
+  var nombreEscrito = mpNombreLimpio($("mpNombre").value);
+  var nombre = nombreEscrito || avatarActual().nombre || "Invitado";
+  if (nombreEscrito) { $("mpNombre").value = nombreEscrito; avatarSincronizarNombre(nombreEscrito); }
   var codigo = String($("mpCodigoInput").value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (codigo.length !== 6) { mpEstado("El código de la sala tiene 6 caracteres. Revísalo y escríbelo otra vez.", "error"); $("mpCodigoInput").focus(); return; }
   if (MP.activo) return;
@@ -6401,7 +6493,7 @@ function mpUnirse() {
       if (dentro) return;
       try { peer.destroy(); } catch (e) {}
       $("btnMpCrear").disabled = false; $("btnMpUnirme").disabled = false;
-      mpEstado("No se ha encontrado la sala " + codigo + ". Revisa el código y asegúrate de que quien creó la sala tiene el juego abierto.", "error");
+      mpEstado("Esa sala ya no existe o el anfitrión ha salido (código " + codigo + "). Pide una invitación nueva, escribe otro código o vuelve al menú.", "error");
     }, 15000);
     peer.on("open", function () {
       var conn = peer.connect(MP_PREFIJO + codigo.toLowerCase(), { reliable: true });
@@ -6436,7 +6528,7 @@ function mpUnirse() {
         if (!dentro) {
           clearTimeout(temporizador);
           $("btnMpCrear").disabled = false; $("btnMpUnirme").disabled = false;
-          mpEstado("No se ha encontrado la sala " + codigo + ". Revisa el código y asegúrate de que quien creó la sala tiene el juego abierto.", "error");
+          mpEstado("Esa sala ya no existe o el anfitrión ha salido (código " + codigo + "). Pide una invitación nueva, escribe otro código o vuelve al menú.", "error");
           try { peer.destroy(); } catch (e) {}
           return;
         }
@@ -6450,7 +6542,7 @@ function mpUnirse() {
       clearTimeout(temporizador);
       $("btnMpCrear").disabled = false; $("btnMpUnirme").disabled = false;
       if (err && err.type === "peer-unavailable") {
-        mpEstado("No se ha encontrado la sala " + codigo + ". Revisa el código y asegúrate de que quien creó la sala tiene el juego abierto.", "error");
+        mpEstado("Esa sala ya no existe o el anfitrión ha salido (código " + codigo + "). Pide una invitación nueva, escribe otro código o vuelve al menú.", "error");
       } else {
         mpEstado("No se ha podido conectar. Revisa tu conexión a Internet y vuelve a intentarlo.", "error");
       }
@@ -6564,7 +6656,7 @@ function mpSalaCerrada() {
   irAlMenu();
   mostrarOverlay("ovMulti");
   mpPintarSala();
-  mpEstado("La sala se ha cerrado porque el anfitrión ha salido. Puedes crear tu propia sala o unirte a otra con un código.", "error");
+  mpEstado("La sala se ha cerrado porque el anfitrión ha salido. Puedes crear tu propia sala, escribir otro código o volver al menú.", "error");
   toast("La sala se ha cerrado: el anfitrión ha salido");
 }
 
@@ -7548,17 +7640,19 @@ $("btnMpCrear").addEventListener("click", clicUI(mpCrearSala));
 $("btnMpUnirme").addEventListener("click", clicUI(mpUnirse));
 $("btnMpEmpezar").addEventListener("click", clicUI(mpEmpezarPartida));
 $("btnMpCopiar").addEventListener("click", clicUI(function () {
-  var codigo = MP.codigo;
-  function hecho() { toast("✓ Código " + codigo + " copiado"); }
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(codigo).then(hecho, function () { toast("El código es " + codigo); });
-  } else {
-    var ta = document.createElement("textarea");
-    ta.value = codigo; ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); hecho(); } catch (e) { toast("El código es " + codigo); }
-    ta.remove();
-  }
+  mpCopiarTexto(MP.codigo, "✓ Código " + MP.codigo + " copiado", "El código es " + MP.codigo);
+}));
+$("btnMpCopiarInvitacion").addEventListener("click", clicUI(function () {
+  mpCopiarTexto(mpMensajeInvitacion(),
+    "✓ Invitación copiada: pégala en WhatsApp y envíala",
+    "No se ha podido copiar. El código de la sala es " + MP.codigo);
+}));
+$("btnMpCrearPropia").addEventListener("click", clicUI(function () {
+  mpModoInvitacion = false;
+  mpPintarSala();
+  mpEstado("Escribe tu nombre y pulsa CREAR SALA para invitar tú a tus amigos.");
+  var inp = $("mpNombre");
+  if (inp && !inp.value) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
 }));
 $("btnMpSalir").addEventListener("click", clicUI(function () {
   mpAbandonar();
@@ -7576,8 +7670,12 @@ $("mpCodigoInput").addEventListener("input", function (e) {
   e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
 });
 $("mpCodigoInput").addEventListener("keydown", function (e) { if (e.key === "Enter") mpUnirse(); });
-$("mpNombre").addEventListener("keydown", function (e) { if (e.key === "Enter") $("mpCodigoInput").focus(); });
+$("mpNombre").addEventListener("keydown", function (e) {
+  if (e.key !== "Enter") return;
+  if (mpModoInvitacion) mpUnirse(); else $("mpCodigoInput").focus();
+});
 window.addEventListener("pagehide", function () { if (MP.activo) mpAbandonar(); });
+mpAplicarInvitacionURL(); // enlace ?sala=CODIGO: directo a unirse, sin registro
 
 
 // Punto de acceso para pruebas automáticas
@@ -7605,7 +7703,12 @@ window.__AZ = {
     porSalir: J ? J.porSalir : 0, maxVivos: mpMaxVivos(), bajas: MP.bajas,
     voz: { estado: VOZ.estado, silenciado: VOZ.silenciado, hablando: VOZ.hablando,
       llamadas: Object.keys(VOZ.llamadas).length },
-    saldo: SAVE.monedas, ganados: J ? J.monedas : 0 }; }
+    saldo: SAVE.monedas, ganados: J ? J.monedas : 0 }; },
+  invitacion: function () { return { modo: mpModoInvitacion, codigoInvitacion: MP_CODIGO_INVITACION,
+    enlace: MP.codigo ? mpEnlaceInvitacion() : "", mensaje: MP.codigo ? mpMensajeInvitacion() : "",
+    whatsapp: $("btnMpWhatsApp").href }; },
+  invitarConCodigo: function (c) { MP_CODIGO_INVITACION = String(c || "").toUpperCase();
+    mpModoInvitacion = true; $("mpCodigoInput").value = MP_CODIGO_INVITACION; mpAbrirPantalla(); }
 };
 })();
 
