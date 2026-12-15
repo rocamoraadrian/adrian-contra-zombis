@@ -207,7 +207,7 @@ body.tactil .tecla{display:none}
 .jugador-nombre{font-size:17px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .jugador-insignia{font-size:10.5px;letter-spacing:.8px;background:#3a2d6e;border:2px solid #000;border-radius:999px;padding:3px 9px;flex:none}
 #mpEquipo{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--hud-abajo,84px) + 8px);z-index:6;
-  display:flex;gap:6px;flex-wrap:wrap;justify-content:center;pointer-events:none;max-width:96vw}
+  display:flex;gap:6px;flex-wrap:wrap;justify-content:center;pointer-events:none;width:max-content;max-width:96vw}
 .mp-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(14,10,32,.82);border:2px solid #000;border-radius:999px;
   padding:3px 11px 3px 7px;font-size:13px;box-shadow:0 3px 0 #000}
 .mp-chip i{width:12px;height:12px;border-radius:50%;border:2px solid #000;flex:none}
@@ -245,6 +245,32 @@ body.tactil .tecla{display:none}
 .jugador-datos{flex:1;min-width:0}
 .jugador-ropa{display:block;font-size:11.5px;font-weight:500;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mp-chip canvas{width:24px;height:35px;flex:none}
+/* ---------- Chat de voz de la sala ---------- */
+.btn.voz{background:linear-gradient(#a9ff8a,#2fbf3a);color:#000;font-size:24px;min-height:62px}
+.btn.voz.silenciado{background:linear-gradient(#ffb3a8,#e93323);color:#fff;-webkit-text-stroke:1px #000}
+.btn.voz.pidiendo{opacity:.65}
+#btnVozHud{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--hud-abajo,84px) + 56px);z-index:7;
+  border:3px solid #000;border-radius:999px;background:linear-gradient(#a9ff8a,#2fbf3a);color:#000;
+  font-family:"Luckiest Guy",Impact,sans-serif;font-size:18px;letter-spacing:.6px;padding:10px 18px;min-height:48px;
+  box-shadow:0 4px 0 #000;white-space:nowrap;max-width:94vw}
+#btnVozHud:active{transform:translateX(-50%) translateY(3px);box-shadow:0 1px 0 #000}
+#btnVozHud.silenciado{background:linear-gradient(#ffb3a8,#e93323);color:#fff;-webkit-text-stroke:1px #000}
+#btnVozHud.hablando{outline:4px solid #7dff6a;box-shadow:0 4px 0 #000,0 0 22px rgba(125,255,106,.95)}
+#vozEstado{min-height:22px;margin:10px 0 2px;font-size:14px;font-weight:500;line-height:1.35}
+#vozEstado.ok{color:var(--lime)}#vozEstado.error{color:#ff9a8a}
+.voz-privacidad{font-size:12.5px;font-weight:500;opacity:.88;line-height:1.4;margin:10px 0 0}
+.voz-ind{flex:none;font-size:11.5px;background:#1d1640;border:2px solid #000;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.voz-ind.hablando{background:#2fbf3a;color:#000;box-shadow:0 0 12px rgba(125,255,106,.9)}
+.jugador-fila.hablando{border-color:#7dff6a;box-shadow:0 0 14px rgba(125,255,106,.65)}
+.mp-chip.hablando{outline:3px solid #7dff6a;box-shadow:0 3px 0 #000,0 0 16px rgba(125,255,106,.9)}
+.mp-chip .bajas{color:var(--yellow);font-variant-numeric:tabular-nums}
+/* Avisos de bajas: quién ha eliminado a cada zombi */
+#mpBajas{position:absolute;left:calc(var(--sal) + 8px);top:calc(var(--sat) + 192px);z-index:6;display:flex;flex-direction:column;gap:5px;
+  pointer-events:none;max-width:min(78vw,340px)}
+.baja-item{background:rgba(14,10,32,.85);border:2px solid #000;border-left-width:6px;border-radius:12px;padding:5px 11px;
+  font-size:13.5px;box-shadow:0 3px 0 #000;animation:bajaEntra .25s var(--spring)}
+@keyframes bajaEntra{0%{transform:translateX(-14px);opacity:0}100%{transform:none;opacity:1}}
+@media (max-width:520px){#mpBajas{top:calc(var(--sat) + 208px)}#btnVozHud{font-size:16px;padding:9px 14px;bottom:calc(var(--hud-abajo,84px) + 112px)}}
 @media (max-width:640px){
   .avatar-grid{grid-template-columns:1fr;gap:6px}
   .avatar-previa{position:static}
@@ -311,6 +337,9 @@ body.tactil .tecla{display:none}
   <button class="mover" id="btnDer" type="button" aria-label="Moverse a la derecha"><svg viewBox="0 0 24 24"><path d="m9 5 7 7-7 7" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <div id="aviso"><div class="t" id="avisoT"></div><div><span class="d" id="avisoD"></span></div></div>
   <div id="mpEquipo" class="oculto"></div>
+  <div id="mpBajas" aria-live="polite"></div>
+  <button id="btnVozHud" class="voz-btn oculto" type="button">🎙️ ACTIVAR AUDIO</button>
+  <div id="vozAudios" class="oculto" aria-hidden="true"></div>
   <div id="toast"></div>
 
   <!-- Pantalla inicial -->
@@ -354,7 +383,8 @@ body.tactil .tecla{display:none}
         <b>Tu dinero cuenta de verdad:</b> empiezas con <b>50.000.000 €</b>. Cada zombi que mates suma euros a tu saldo y cada compra en la tienda los descuenta. Tu saldo, tus armas y tus mejoras se guardan solos y siguen ahí al cerrar y volver.<br />
         <b>Q / E / F / H:</b> habilidades especiales<br />
         <b>P o Esc:</b> pausa · <b>M:</b> música · <b>N:</b> efectos<br />
-        <b>Multijugador:</b> en el menú, <b>MULTIJUGADOR</b> → crea una sala y comparte el código de 6 caracteres, o únete con el código de un amigo. Hasta 4 jugadores en equipo contra las mismas oleadas; todos ganáis los mismos euros y cada uno conserva su saldo y sus mejoras.<br />
+        <b>Multijugador:</b> en el menú, <b>MULTIJUGADOR</b> → crea una sala y comparte el código de 6 caracteres, o únete con el código de un amigo. Hasta 4 jugadores en equipo contra las mismas oleadas (con más jugadores salen muchos más zombis); todos ganáis los mismos euros y cada uno conserva su saldo y sus mejoras. Verás el avatar, la mira, los disparos y las bajas de cada compañero.<br />
+        <b>Chat de voz:</b> en la sala o durante la partida pulsa <b>🎙️ ACTIVAR AUDIO</b>, acepta el permiso de micrófono y habla directamente con tu equipo mientras jugáis. El mismo botón silencia tu micrófono. La voz va directa entre los jugadores y no se graba ni se guarda.<br />
         <b>Mi avatar:</b> en el menú, <b>MI AVATAR</b> → escribe tu nombre, sube tu foto (se recorta sola a medio cuerpo en tu dispositivo, sin subirla a ningún servidor) y elige ropa Gucci, Chanel o Louis Vuitton, zapatos, gorra, gafas y peluca. Tu avatar se ve en el menú, en la partida y en la sala con tus amigos.<br />
         <b>Móvil:</b> toca donde quieras disparar (mantén el dedo para ráfagas), el botón de mira para apuntar, las flechas para moverte y los botones de abajo para armas y habilidades.
       </div>
@@ -398,6 +428,8 @@ body.tactil .tecla{display:none}
       <p>Respira. Los zombis te esperan.<br />La partida se guarda sola, y también cuando tú quieras:</p>
       <button class="btn prim" id="btnSeguir" type="button">SEGUIR</button>
       <button class="btn lim" id="btnGuardarPausa" type="button">💾 GUARDAR PARTIDA</button>
+      <button class="btn voz voz-btn oculto" id="btnVozPausa" type="button">🎙️ ACTIVAR AUDIO</button>
+      <button class="btn osc voz-apagar oculto" type="button" style="font-size:15px;min-height:44px">APAGAR AUDIO</button>
       <div class="fila-btn">
         <button class="btn ama" data-tienda="armas" type="button">TIENDA</button>
         <button class="btn cel" id="btnAyuda2" type="button">CONTROLES</button>
@@ -459,7 +491,7 @@ body.tactil .tecla{display:none}
         <label class="mp-etiqueta" for="mpCodigoInput">CÓDIGO DE LA SALA</label>
         <input class="mp-input codigo" id="mpCodigoInput" type="text" maxlength="6" placeholder="ABC123" autocomplete="off" autocapitalize="characters" />
         <button class="btn cel" id="btnMpUnirme" type="button">UNIRME CON CÓDIGO</button>
-        <p style="font-size:12.5px;font-weight:500;opacity:.85;line-height:1.4;margin:12px 0 0">Tu foto se procesa en tu dispositivo y no se sube a ningún servidor. Solo se comparte una miniatura de tu avatar con las personas de tu sala cuando entras en multijugador. Sin registro ni contraseña.</p>
+        <p style="font-size:12.5px;font-weight:500;opacity:.85;line-height:1.4;margin:12px 0 0">Tu foto se procesa en tu dispositivo y no se sube a ningún servidor. Solo se comparte una miniatura de tu avatar con las personas de tu sala cuando entras en multijugador. En la sala podrás pulsar <b>🎙️ ACTIVAR AUDIO</b> para hablar por voz con tu equipo: la voz va directa entre vosotros y no se graba ni se guarda. Sin registro ni contraseña.</p>
       </div>
       <div id="mpSala" class="oculto">
         <p id="mpSalaTitulo" style="font-family:'Luckiest Guy',Impact,sans-serif;font-size:20px;color:var(--lime);margin:4px 0 0"></p>
@@ -467,6 +499,10 @@ body.tactil .tecla{display:none}
         <button class="btn ama" id="btnMpCopiar" type="button">COPIAR CÓDIGO</button>
         <p id="mpSalaAyuda" style="font-size:13.5px"></p>
         <div class="lista-jugadores" id="mpJugadores"></div>
+        <button class="btn voz voz-btn" id="btnVozSala" type="button">🎙️ ACTIVAR AUDIO</button>
+        <button class="btn osc voz-apagar oculto" type="button" style="font-size:15px;min-height:44px">APAGAR AUDIO</button>
+        <p id="vozEstado" role="status"></p>
+        <p class="voz-privacidad">🔒 La voz va <b>directa entre los jugadores de la sala</b>: no se graba ni se guarda en ningún sitio. Si no activas tu micrófono puedes seguir jugando y escuchar a tus compañeros si tu navegador lo permite.</p>
         <button class="btn prim" id="btnMpEmpezar" type="button">▶ EMPEZAR PARTIDA</button>
         <button class="btn osc" id="btnMpSalir" type="button">SALIR DE LA SALA</button>
       </div>
@@ -695,7 +731,7 @@ function fotoPartida() {
     victoriaAplicada: !!J.victoriaAplicada,
     cd: { aereo: J.cd.aereo, escudo: J.cd.escudo, furia: J.cd.furia, botiquin: J.cd.botiquin },
     escudoT: J.escudoT, furiaT: J.furiaT,
-    zombisMuertos: J.zombisMuertos, disparos: J.disparos, aciertos: J.aciertos,
+    zombisMuertos: J.zombisMuertos, bajas: MP.bajas, disparos: J.disparos, aciertos: J.aciertos,
     cabezas: J.cabezas || 0, mejorCombo: J.mejorCombo, tiempoJugado: J.tiempoJugado,
     registrado: J.registrado || { zombis: 0, disparos: 0, aciertos: 0, tiempo: 0, cabezas: 0 },
     zombis: J.zombis.filter(function (z) { return z.muerteT <= 0; }).map(function (z) {
@@ -2163,6 +2199,14 @@ function dibujarZombi(z, t) {
   else if (tipo === "jefe") dibujarJefe(z, t, lw);
   else dibujarZombiSprite(z, t, k);
   FL = false;
+  // Barra de vida clara sobre los zombis dañados
+  if (muerte <= 0 && z.vida < z.vidaMax) {
+    var bw = tipo === "jefe" ? 74 : 46, by = tipo === "jefe" ? -182 : tipo === "mini" ? -44 : -114;
+    var frac = clamp(z.vida / Math.max(1, z.vidaMax), 0, 1);
+    g.fillStyle = "rgba(0,0,0,0.72)"; g.fillRect(-bw / 2 - 1.5, by - 1.5, bw + 3, 8);
+    g.fillStyle = frac > 0.55 ? "#7dff6a" : frac > 0.28 ? "#ffdd46" : "#ff5b4a";
+    g.fillRect(-bw / 2, by, bw * frac, 5);
+  }
   // Estados: fuego, electricidad, veneno
   if (z.quema > 0 && muerte <= 0) {
     for (var f = 0; f < 3; f++) {
@@ -2654,6 +2698,11 @@ function dibujarZombiSprite(z, t, k) {
   var fr = ((Math.floor(((z.fase % TAU) + TAU) % TAU / TAU * FOTOGRAMAS)) % FOTOGRAMAS);
   var clave = claveZombi(z, fr);
   var s = spritesZ[clave] || (spritesZ[clave] = crearSpriteZombi(z, fr));
+  if (z.hitT <= 0 && z.muerteT <= 0) { // contorno luminoso frío: se lee mejor contra el escenario
+    g.globalAlpha *= 0.38;
+    g.drawImage(spriteNiebla(s), -s.ox + 1.6, -s.oy - 1.2, s.w, s.h);
+    g.globalAlpha /= 0.38;
+  }
   g.drawImage(z.hitT > 0 ? spriteBlanco(s) : s.c, -s.ox, -s.oy, s.w, s.h);
   // Niebla de profundidad: de lejos se apagan los colores y solo brillan los ojos
   var prof = profundidad(z.y);
@@ -2712,7 +2761,17 @@ var MP_COLORES = ["#ffdd46", "#53b5f9", "#ff5ad2", "#75f94c"];
 var MP_POS = [0.5, 0.14, 0.86, 0.68]; // posición de disparo de cada jugador
 var MP = { activo: false, rol: null, peer: null, connHost: null, conns: {}, codigo: "", nombre: "",
   miId: null, miSlot: 0, jugadores: [], enPartida: false, seq: 0, ultimoSeq: 0, ultimoSnap: 0,
-  miras: {}, ultimoDisparo: {}, zmap: {}, pausaRemota: false, silenciarAviso: false, saliendo: false };
+  miras: {}, ultimoDisparo: {}, zmap: {}, pausaRemota: false, silenciarAviso: false, saliendo: false,
+  bajas: {}, atacanteActual: null };
+/* Chat de voz de la sala (WebRTC directo entre jugadores, sin grabar nada) */
+var VOZ = { estado: "apagado", stream: null, silenciado: false, llamadas: {}, ctx: null,
+  miAnalyser: null, miNivel: 0, hablando: false, timer: null, escuchaPermitida: true,
+  escuchandoBloqueado: false };
+function mpNumJugadores() { return MP.activo ? Math.max(1, MP.jugadores.length) : 1; }
+function mpMaxVivos() { // límite de rendimiento: en móvil no va a tirones
+  var base = calidad < 0.7 ? 14 : (W < 520 ? 19 : 27);
+  return Math.min(36, base + 4 * (mpNumJugadores() - 1));
+}
 var estado = "menu"; // menu | jugando | pausa | victoria | derrota
 var tiempo = 0;
 var puntero = { x: 0, y: 0, abajo: false, id: null, pendiente: 0, dentro: false };
@@ -2857,6 +2916,8 @@ function explosion(x, y, radio, dano, opciones) {
   for (var e = 0; e < Math.ceil(8 * calidad); e++) particula({ t: "escombro", x: x, y: y, vx: rnd(-260, 260), vy: rnd(-420, -150), max: rnd(0.8, 1.3), tam: rnd(3, 7), col: pick(["#3a2e2a", "#5a4a40", "#222"]), rot: rnd(0, TAU), vr: rnd(-12, 12), gr: 900, suelo: y + rnd(0, 30) });
   manchaQuemada(x, y, radio * 0.75);
   if (!J || opciones.soloVisual) return;
+  var atacantePrev = MP.atacanteActual;
+  if (opciones.dueno !== undefined && opciones.dueno !== null) MP.atacanteActual = opciones.dueno;
   for (var j = 0; j < J.zombis.length; j++) {
     var z = J.zombis[j]; if (z.muerteT > 0) continue;
     var c = cajaZ(z), d = dist(x, y, c.cx, c.cy);
@@ -2865,6 +2926,7 @@ function explosion(x, y, radio, dano, opciones) {
       herir(z, dano * f, opciones.amigo === false ? "jefe" : "explosion", c.cx, c.cy, (c.cx - x) / (d || 1), 24 * f);
     }
   }
+  MP.atacanteActual = atacantePrev;
   // Las rocas del coloso también se destruyen
   for (var k = 0; k < J.enem.length; k++) { var p = J.enem[k]; if (p.hp && dist(x, y, p.x, p.y) < radio) p.hp = 0; }
 }
@@ -2881,7 +2943,7 @@ function cajaZ(z) {
 }
 function crearZombi(tipo, x, y, extra) {
   var d = ZOMBIS[tipo], n = J.oleada;
-  var mult = 1 + (n - 1) * 0.11;
+  var mult = (1 + (n - 1) * 0.11) * (1 + 0.18 * (mpNumJugadores() - 1)); // en equipo aguantan un poco más
   var z = {
     id: ++contadorZombi, tipo: tipo, x: x, y: y, vida: d.vida * mult, vidaMax: d.vida * mult, vel: d.vel * (1 + Math.min(n, 25) * 0.014) * rnd(0.88, 1.12),
     fase: rnd(0, TAU), hitT: 0, muerteT: 0, golpeT: 0, ataqueT: rnd(0.3, 0.9), salto: 0, saltoT: rnd(2, 4),
@@ -2923,7 +2985,7 @@ function soltarZombi() {
 function crearJefe() {
   var idx = (J.jefesVencidos) % JEFES.length;
   var jd = JEFES[idx], vuelta = Math.floor(J.oleada / 5) - 1;
-  var vida = jd.vida * (1 + vuelta * 0.65);
+  var vida = jd.vida * (1 + vuelta * 0.65) * (1 + 0.35 * (mpNumJugadores() - 1));
   var z = crearZombi("jefe", W / 2, GEO.horY - 10, { jefe: jd, vida: vida, vidaMax: vida, vel: 22, ataqueT: 3, invocaT: 6, rabia: false, ataqueAnim: 0, fase2: 0, cargaT: 0, anchoSombra: 2.6, cojera: 0.3, paso: 0.8 });
   J.jefe = z;
   mostrarAviso("¡" + jd.nombre + "!", "JEFE FINAL · Oleada " + J.oleada, true);
@@ -2967,6 +3029,8 @@ function zombiEnPunto(x, y, margen) {
 
 function herir(z, dano, fuente, hx, hy, kbDir, kb) {
   if (z.muerteT > 0 || dano <= 0) return;
+  if (MP.activo && MP.rol === "anfitrion" && fuente !== "jefe")
+    z.ultimoSlot = MP.atacanteActual === null || MP.atacanteActual === undefined ? 0 : MP.atacanteActual;
   var tipo = z.tipo;
   // Blindaje: el escudo absorbe balas; la armadura reduce el daño de balas
   if (tipo === "blindado" && (fuente === "bala" || fuente === "perdigon")) {
@@ -2983,7 +3047,8 @@ function herir(z, dano, fuente, hx, hy, kbDir, kb) {
   else z.hitT = 0.07;
   J.impacto = true;
   var gooCol = tipo === "mutante" || tipo === "mini" || (tipo === "jefe" && z.jefe.id === "coloso") ? "#b46aff" : tipo === "toxico" ? "#b6ff4a" : "#7bd14a";
-  goo(hx, hy, fuente === "laser" || fuente === "llama" ? 1 : 3, gooCol, 0.8, z.y);
+  goo(hx, hy, fuente === "laser" || fuente === "llama" ? 1 : 5, gooCol, 0.9, z.y);
+  if (fuente !== "laser" && fuente !== "llama") chispas(hx, hy, 2, "#ffe9a0", 240);
   if (kb && tipo !== "jefe" && tipo !== "gigante") z.y -= kb * 0.5;
   if (fuente === "llama") z.quema = 2.5;
   if (fuente === "rayo") z.aturdido = 0.6;
@@ -3003,6 +3068,16 @@ function matarZombi(z, fuente) {
   var multi = Math.min(1 + Math.floor(J.combo / 5) * 0.5, 4);
   var pts = Math.round(d.pts * multi * (z.tipo === "jefe" ? 1 + J.jefesVencidos : 1));
   J.puntos += pts;
+  var slotBaja = z.ultimoSlot || 0; // quién ha eliminado a este zombi
+  if (MP.activo && MP.rol === "anfitrion" && MP.enPartida) {
+    MP.bajas[slotBaja] = (MP.bajas[slotBaja] || 0) + 1;
+    if (MP.jugadores.length > 1) {
+      mpFeedBaja(slotBaja, z.tipo);
+      var autorBaja = mpJugadorPorSlot(slotBaja);
+      if (autorBaja) texto(z.x, z.y - 118 * z.esc, "☠ " + autorBaja.nombre, MP_COLORES[slotBaja], 16, true);
+      mpActualizarEquipo();
+    }
+  }
   var cy = z.y - 60 * z.esc;
   texto(z.x, cy - 20, "+" + pts, "#ffdd46", z.tipo === "jefe" ? 34 : 18, true);
   if (J.combo >= 5 && J.combo % 5 === 0) texto(W / 2, GEO.horY + 40, "¡COMBO x" + multi + "!", "#ff7af0", 30, true);
@@ -3016,7 +3091,7 @@ function matarZombi(z, fuente) {
   goo(z.x, cy, 10, gooCol, 1.3, z.y);
   manchaGoo(z.x, z.y, 22 * z.esc * 1.2, gooCol);
   sfx("splat");
-  if (z.tipo === "explosivo") { z.muerteT = 2; explosion(z.x, cy + 20 * z.esc, 105, 90); }
+  if (z.tipo === "explosivo") { z.muerteT = 2; explosion(z.x, cy + 20 * z.esc, 105, 90, { dueno: slotBaja }); }
   if (z.tipo === "toxico") { humo(z.x, cy, 8, 40, "90,190,60"); manchaGoo(z.x, z.y, 40, "rgba(120,255,80,1)"); }
   if (z.tipo === "mutante") {
     for (var i = 0; i < 2; i++) crearZombi("mini", z.x + (i ? 18 : -18), z.y, { objX: clamp(z.x + (i ? 80 : -80), 30, W - 30) });
@@ -3035,7 +3110,8 @@ function matarZombi(z, fuente) {
   if (z.tipo === "jefe" || r < 0.05) J.pickups.push({ t: "municion", x: z.x, y: z.y - 10, vida: 0 });
   else if (r < 0.065) J.pickups.push({ t: "salud", x: z.x, y: z.y - 10, vida: 0 });
   if (MP.activo && MP.rol === "anfitrion" && MP.enPartida)
-    mpBroadcast({ t: "muerte", id: z.id, tipo: z.tipo, pts: pts, x: mpRedondea(z.x / W, 3), y: mpRedondea(mpNormY(z.y), 3) });
+    mpBroadcast({ t: "muerte", id: z.id, tipo: z.tipo, pts: pts, slot: slotBaja, bajas: MP.bajas,
+      x: mpRedondea(z.x / W, 3), y: mpRedondea(mpNormY(z.y), 3) });
   actualizarHud();
 }
 function darMonedas(n, x, y) {
@@ -3198,7 +3274,7 @@ function actualizarJefe(z, dt) {
 function danarAdrian(d, desdeX) {
   if (!J || estado !== "jugando" || J.finT > 0) return;
   if (J.escudoT > 0 || J.invulT > 0) { chispas(desdeX || camX(), GEO.barY - 20, 6, "#9fe7ff", 200); return; }
-  d *= 1 - 0.1 * nivelGlobal("barricada");
+  d *= (1 - 0.1 * nivelGlobal("barricada")) / (1 + 0.22 * (mpNumJugadores() - 1)); // más zombis, pero la barricada aguanta
   J.vida -= d;
   J.A.hurtT = 0.45;
   sfx("dano");
@@ -3261,6 +3337,7 @@ function terminarRecarga() {
 }
 
 function disparar(dt) {
+  MP.atacanteActual = 0; // el anfitrión (o tú en solitario) eres el slot 0
   var A = J.A, a = armaActual(), m = J.mun[a.id];
   if (A.recargaT > 0) return false;
   if (m.c <= 0) m.c = cargadorDe(a); // balas ilimitadas: nunca se queda vacío
@@ -3326,13 +3403,13 @@ function disparar(dt) {
     case "granada": {
       A.lanzarT = 0.38;
       var gx = tx, gy = clamp(ty, GEO.horY + 4, GEO.barY - 10);
-      J.proy.push({ t: "granada", x: ox, y: oy, x0: ox, y0: oy, tx: gx, ty: gy, p: 0, dur: clamp(dist(ox, oy, gx, gy) / 700, 0.45, 0.9), rot: 0, dano: dano, radio: a.radio });
+      J.proy.push({ t: "granada", x: ox, y: oy, x0: ox, y0: oy, tx: gx, ty: gy, p: 0, dur: clamp(dist(ox, oy, gx, gy) / 700, 0.45, 0.9), rot: 0, dano: dano, radio: a.radio, dueno: 0 });
       sfx("granada");
       m.c = cargadorDe(a); // granadas ilimitadas
       break;
     }
     case "cohete": {
-      J.proy.push({ t: "cohete", x: ox, y: oy, ang: ang, v: 260, tx: tx, ty: ty, vida: 0, dano: dano, radio: a.radio });
+      J.proy.push({ t: "cohete", x: ox, y: oy, ang: ang, v: 260, tx: tx, ty: ty, vida: 0, dano: dano, radio: a.radio, dueno: 0 });
       humo(ox - Math.cos(ang) * 60, oy - Math.sin(ang) * 60, 6, 26, "180,180,180");
       destello(ox - Math.cos(ang) * 70, oy - Math.sin(ang) * 70, 60, "rgba(255,160,60,1)", 0.12);
       sfx("lanzacohetes"); temblar(6);
@@ -3405,8 +3482,10 @@ function casquillo(P0, grande) {
 function empezarOleada(n) {
   J.oleada = n;
   var esJefe = n % 5 === 0;
-  J.porSalir = esJefe ? 6 + n : Math.min(8 + n * 3, 70);
-  J.salidaT = 1.2; J.enOleada = true;
+  var nj = mpNumJugadores(), multJug = 1 + 0.55 * (nj - 1); // muchos más zombis en equipo
+  J.porSalir = esJefe ? Math.min(90, Math.round((10 + n * 2) * multJug))
+                      : Math.min(170, Math.round((12 + n * 4) * multJug));
+  J.salidaT = 0.7; J.enOleada = true;
   var nuevaEsc = (n - 1) % ESCENARIOS.length;
   if (nuevaEsc !== J.escena || n === 1) {
     J.escenaPrev = n === 1 ? -1 : J.escena; J.escena = nuevaEsc; J.mezcla = n === 1 ? 1 : 0;
@@ -3424,7 +3503,7 @@ function empezarOleada(n) {
     cambiarArma(nueva.idx, true);
     marcarArmaNueva(nueva.idx);
   } else {
-    mostrarAviso("OLEADA " + n, ESCENARIOS[nuevaEsc].nombre);
+    mostrarAviso("OLEADA " + n, ESCENARIOS[nuevaEsc].nombre + " · " + J.porSalir + " zombis" + (mpNumJugadores() > 1 ? " · equipo de " + mpNumJugadores() : ""));
     sfx("oleada");
   }
   if (esJefe) { J.esperaJefe = 2.6; }
@@ -3434,7 +3513,7 @@ function empezarOleada(n) {
 }
 function oleadaTerminada() {
   J.enOleada = false;
-  var bonus = 10 * J.oleada;
+  var bonus = Math.round(10 * J.oleada * (1 + 0.3 * (mpNumJugadores() - 1)));
   darMonedas(bonus, camX(), GEO.horY + 30);
   SAVE.mejorOleada = Math.max(SAVE.mejorOleada, J.oleada);
   guardar();
@@ -3450,7 +3529,7 @@ function oleadaTerminada() {
 /* =====================================================================
    HABILIDADES
    ===================================================================== */
-function usarHabilidad(id, remoto) {
+function usarHabilidad(id, remoto, slot) {
   if (MP.activo && MP.rol === "invitado" && !remoto) {
     if (!J || estado !== "jugando" || !SAVE.habilidades[id]) return;
     if (J.cd[id] > 0) { sfx("error"); return; }
@@ -3463,7 +3542,7 @@ function usarHabilidad(id, remoto) {
   J.cd[id] = h.recarga;
   sfx("habilidad");
   if (id === "aereo") {
-    J.avion = { x: -200, t: 0, bombas: 9, sig: 0.25 };
+    J.avion = { x: -200, t: 0, bombas: 9, sig: 0.25, dueno: slot || 0 };
     sfx("avion");
     mostrarAviso("¡ATAQUE AÉREO!", null);
   } else if (id === "escudo") { J.escudoT = 7; mostrarAviso("¡ESCUDO!", "7 segundos de invulnerabilidad"); }
@@ -3534,9 +3613,16 @@ function actualizar(dtReal) {
     if (J.porSalir > 0) {
       J.salidaT -= dt;
       if (J.salidaT <= 0) {
-        soltarZombi(); J.porSalir--;
-        J.salidaT = Math.max(0.28, 1.25 - J.oleada * 0.045) * rnd(0.6, 1.3);
-        if (J.oleada > 3 && Math.random() < 0.15 && J.porSalir > 0) { soltarZombi(); J.porSalir--; }
+        var vivosAhora = 0;
+        for (var vi = 0; vi < J.zombis.length; vi++) if (J.zombis[vi].muerteT <= 0) vivosAhora++;
+        if (vivosAhora >= mpMaxVivos()) {
+          J.salidaT = 0.22; // ya hay muchos en pantalla: esperan su turno (rendimiento)
+        } else {
+          var lote = 1, pExtra = 0.16 + 0.07 * mpNumJugadores() + Math.min(0.22, J.oleada * 0.012);
+          while (lote < 3 && J.porSalir > lote && Math.random() < pExtra) lote++; // salen en grupos
+          for (var li = 0; li < lote; li++) { soltarZombi(); J.porSalir--; }
+          J.salidaT = Math.max(0.16, 0.92 - J.oleada * 0.04 - 0.09 * (mpNumJugadores() - 1)) * rnd(0.55, 1.15);
+        }
       }
     } else {
       var vivos = 0;
@@ -3583,7 +3669,7 @@ function actualizar(dtReal) {
       p.x = lerp(p.x0, p.tx, q); p.y = lerp(p.y0, p.ty, q) - Math.sin(q * Math.PI) * 140;
       p.esc = 1 - q * 0.35;
       if (Math.random() < 0.6 * calidad) particula({ t: "humo", x: p.x, y: p.y, vx: 0, vy: -10, max: 0.4, tam: 5, col: "200,200,200" });
-      if (p.p >= 1) { J.impacto = false; explosion(p.tx, p.ty, p.radio, p.dano); if (J.impacto && !p.bomba) J.aciertos++; borrar = true; }
+      if (p.p >= 1) { J.impacto = false; explosion(p.tx, p.ty, p.radio, p.dano, { dueno: p.dueno }); if (J.impacto && !p.bomba) J.aciertos++; borrar = true; }
     } else if (p.t === "cohete") {
       p.vida += dt;
       // Se guía suavemente hacia donde apunta el jugador
@@ -3594,7 +3680,7 @@ function actualizar(dtReal) {
       particula({ t: "fuego", x: p.x - Math.cos(p.ang) * 14, y: p.y - Math.sin(p.ang) * 14, vx: -Math.cos(p.ang) * 80, vy: -Math.sin(p.ang) * 80, max: 0.2, tam: 9, col: "fuego" });
       if (Math.random() < 0.7 * calidad) particula({ t: "humo", x: p.x - Math.cos(p.ang) * 20, y: p.y - Math.sin(p.ang) * 20, vx: rnd(-15, 15), vy: rnd(-15, 15), max: 0.9, tam: 12, col: "170,170,170" });
       var golpe = zombiEnPunto(p.x, p.y, 4);
-      if (golpe || p.y < GEO.horY - 60 || p.x < -50 || p.x > W + 50 || p.y > GEO.barY + 20 || p.vida > 2.5) { J.impacto = false; explosion(p.x, p.y, p.radio, p.dano); if (J.impacto) J.aciertos++; borrar = true; }
+      if (golpe || p.y < GEO.horY - 60 || p.x < -50 || p.x > W + 50 || p.y > GEO.barY + 20 || p.vida > 2.5) { J.impacto = false; explosion(p.x, p.y, p.radio, p.dano, { dueno: p.dueno }); if (J.impacto) J.aciertos++; borrar = true; }
     }
     if (borrar) { J.proy[pi] = J.proy[J.proy.length - 1]; J.proy.pop(); }
   }
@@ -3665,7 +3751,7 @@ function actualizar(dtReal) {
       var vivosZ = J.zombis.filter(function (zz) { return zz.muerteT <= 0; });
       var tz = vivosZ.length ? pick(vivosZ) : null;
       var bx = tz ? tz.x + rnd(-20, 20) : rnd(W * 0.1, W * 0.9), byy = tz ? tz.y - 10 : lerp(GEO.horY, GEO.barY, rnd(0.2, 0.8));
-      J.proy.push({ t: "granada", x: av.x, y: 40, x0: clamp(av.x, 0, W), y0: GEO.horY - 60, tx: bx, ty: byy, p: 0, dur: 0.5, rot: 0, dano: 160 + J.oleada * 6, radio: 120, bomba: true });
+      J.proy.push({ t: "granada", x: av.x, y: 40, x0: clamp(av.x, 0, W), y0: GEO.horY - 60, tx: bx, ty: byy, p: 0, dur: 0.5, rot: 0, dano: 160 + J.oleada * 6, radio: 120, bomba: true, dueno: av.dueno });
     }
     if (av.x > W + 300) J.avion = null;
   }
@@ -3951,6 +4037,13 @@ function dibujarJuego(dt) {
   g.drawImage(fAct, 0, 0, W, H);
   g.globalAlpha = 1;
   g.drawImage(manchas, 0, 0, W, H);
+  // Resplandor cálido en el horizonte: profundidad y ambiente
+  g.save(); g.globalCompositeOperation = "lighter";
+  g.globalAlpha = 0.15 + Math.sin(tiempo * 1.7) * 0.03;
+  g.drawImage(spriteLuz("rgba(255,170,80,1)"), W * 0.08, GEO.horY - GEO.alto * 0.55, W * 0.84, GEO.alto * 1.05);
+  g.globalAlpha = 0.10;
+  g.drawImage(spriteLuz("rgba(120,180,255,1)"), -W * 0.15, -H * 0.25, W * 0.7, H * 0.7);
+  g.restore();
   if (escId === "cementerio" || escId === "bosque" || escId === "base" || escId === "refugio" || escId === "laboratorio") dibujarAmbiente(escId, dt, tiempo);
   var orden = J.zombis.slice().sort(function (a, b) { return a.y - b.y; });
   for (var i = 0; i < orden.length; i++) dibujarZombi(orden[i], tiempo);
@@ -3964,20 +4057,28 @@ function dibujarJuego(dt) {
   dibujarAvion();
   if (escId === "noche" || escId === "ciudad" || escId === "calles") dibujarAmbiente(escId, dt, tiempo);
   dibujarParticulas(2);
-  // Banco de niebla baja que se mueve sobre el horizonte
-  for (var nb = 0; nb < 4; nb++) {
+  // Bancos de niebla baja que se mueven sobre el horizonte y la barricada
+  for (var nb = 0; nb < 5; nb++) {
     var nbx = ((tiempo * (9 + nb * 4) * (nb % 2 ? -1 : 1) + nb * W / 3) % (W + 420) + W + 420) % (W + 420) - 210;
-    g.globalAlpha = 0.10;
-    g.drawImage(spriteLuz("rgba(190,205,230,1)"), nbx - 210, GEO.horY - 26 + nb * 9, 420, 62);
+    g.globalAlpha = nb < 4 ? 0.15 : 0.09;
+    g.drawImage(spriteLuz("rgba(190,205,230,1)"), nbx - 210, (nb < 4 ? GEO.horY - 26 + nb * 9 : GEO.barY - 34), 460, nb < 4 ? 66 : 52);
     g.globalAlpha = 1;
   }
+  // Brasas y polvo flotando en el aire
+  if (estado === "jugando" && calidad > 0.5 && Math.random() < dt * 7)
+    particula({ t: "chispa", x: rnd(0, W), y: rnd(GEO.horY, GEO.barY), vx: rnd(-26, 10), vy: rnd(-34, -12),
+      max: rnd(1.6, 2.8), tam: rnd(1.1, 2), col: "rgba(255,190,110,0.85)" });
   g.restore();
   // Acabado cinematográfico: degradado cálido/frío y grano (solo calidad alta)
   var grado = g.createLinearGradient(0, 0, 0, H);
-  grado.addColorStop(0, "rgba(24,32,72,0.20)");
+  grado.addColorStop(0, "rgba(24,32,72,0.22)");
   grado.addColorStop(0.55, "rgba(0,0,0,0)");
-  grado.addColorStop(1, "rgba(46,20,8,0.22)");
+  grado.addColorStop(1, "rgba(46,20,8,0.26)");
   g.fillStyle = grado; g.fillRect(0, 0, W, H);
+  // Viñeta cinematográfica: el centro (la acción) se lee mucho mejor
+  var vin = g.createRadialGradient(W / 2, H * 0.46, Math.min(W, H) * 0.34, W / 2, H * 0.52, Math.max(W, H) * 0.78);
+  vin.addColorStop(0, "rgba(0,0,0,0)"); vin.addColorStop(0.72, "rgba(4,2,14,0.12)"); vin.addColorStop(1, "rgba(4,2,14,0.46)");
+  g.fillStyle = vin; g.fillRect(0, 0, W, H);
   if (calidad > 0.5) dibujarGrano();
   // ===== Primera persona: brazos, arma y efectos de pantalla =====
   if (relampago > 0) { g.fillStyle = "rgba(220,220,255," + relampago + ")"; g.fillRect(0, 0, W, H); relampago -= dt; }
@@ -4664,6 +4765,7 @@ function empezarJuego() {
   if (MP.activo && MP.rol === "invitado") { toast("Espera a que el anfitrión empiece la partida"); return; }
   if (MP.activo && MP.rol === "anfitrion") {
     MP.enPartida = true; MP.pausaRemota = false; MP.miras = {}; MP.ultimoDisparo = {};
+    MP.bajas = {}; var fb = $("mpBajas"); if (fb) fb.innerHTML = "";
     mpBroadcast({ t: "inicio" }); // todos a la misma partida
   }
   iniciarPartida();
@@ -6050,6 +6152,7 @@ function mpPintarSala() {
       lienzoJ.setAttribute("aria-label", "Avatar de " + j.nombre);
       fila.appendChild(lienzoJ);
     }
+    fila.dataset.slot = s;
     var datos = document.createElement("span"); datos.className = "jugador-datos";
     var nom = document.createElement("span"); nom.className = "jugador-nombre";
     nom.textContent = j ? j.nombre : "Esperando jugador…";
@@ -6061,6 +6164,10 @@ function mpPintarSala() {
     }
     fila.appendChild(datos);
     if (j) {
+      var vind = document.createElement("span"); vind.className = "voz-ind";
+      vind.dataset.vozSlot = j.slot;
+      vind.textContent = vozTextoSlot(j.slot);
+      fila.appendChild(vind);
       var insignias = [];
       if (j.slot === 0) insignias.push("ANFITRIÓN");
       if (j.id === MP.miId) insignias.push("TÚ");
@@ -6082,6 +6189,7 @@ function mpPintarSala() {
     btn.classList.add("oculto");
   }
   mpActualizarEquipo();
+  vozRefrescarUI();
 }
 function mpActualizarEquipo() {
   var caja = $("mpEquipo"); if (!caja) return;
@@ -6090,7 +6198,7 @@ function mpActualizarEquipo() {
   if (!mostrar) return;
   caja.innerHTML = "";
   MP.jugadores.slice().sort(function (a, b) { return a.slot - b.slot; }).forEach(function (j) {
-    var chip = document.createElement("span"); chip.className = "mp-chip";
+    var chip = document.createElement("span"); chip.className = "mp-chip"; chip.dataset.slot = j.slot;
     var punto = document.createElement("i"); punto.style.background = MP_COLORES[j.slot];
     chip.appendChild(punto);
     var perfilC = avatarSanear(j.perfil || { nombre: j.nombre }, true);
@@ -6099,8 +6207,17 @@ function mpActualizarEquipo() {
     var txt = document.createElement("span");
     txt.textContent = j.nombre + (j.id === MP.miId ? " (tú)" : "");
     chip.appendChild(txt);
+    var bajas = document.createElement("span"); bajas.className = "bajas";
+    bajas.textContent = "☠ " + (MP.bajas[j.slot] || 0);
+    bajas.title = "Zombis eliminados por " + j.nombre;
+    chip.appendChild(bajas);
+    var vind = document.createElement("span"); vind.className = "voz-ind";
+    vind.dataset.vozSlot = j.slot;
+    vind.textContent = vozTextoSlot(j.slot);
+    chip.appendChild(vind);
     caja.appendChild(chip);
   });
+  vozRefrescarUI();
 }
 function mpRefrescarBotones() {
   var invitado = MP.activo && MP.rol === "invitado";
@@ -6114,6 +6231,7 @@ function mpRefrescarBotones() {
   }
   var bSalirSala = $("btnSalirSalaPausa");
   if (bSalirSala) bSalirSala.classList.toggle("oculto", !MP.activo);
+  vozRefrescarUI();
 }
 
 /* ---------- Crear sala (anfitrión) ---------- */
@@ -6138,7 +6256,7 @@ function mpCrearSala() {
 function mpIntentarCrear(nombre, intento) {
   var codigo = mpGenerarCodigo();
   var peer;
-  try { peer = new window.Peer(MP_PREFIJO + codigo.toLowerCase(), { debug: 0 }); }
+  try { peer = new window.Peer(MP_PREFIJO + codigo.toLowerCase(), { debug: 0 }); vozRegistrarPeer(peer); }
   catch (e) { $("btnMpCrear").disabled = false; $("btnMpUnirme").disabled = false; mpSinConexion(); return; }
   var listo = false;
   var temporizador = setTimeout(function () {
@@ -6151,7 +6269,8 @@ function mpIntentarCrear(nombre, intento) {
     listo = true; clearTimeout(temporizador);
     MP.activo = true; MP.rol = "anfitrion"; MP.peer = peer; MP.codigo = codigo;
     MP.nombre = nombre; MP.miId = "anfitrion"; MP.enPartida = false;
-    MP.jugadores = [{ id: "anfitrion", nombre: nombre, slot: 0, perfil: avatarPerfilPublico() }];
+    MP.jugadores = [{ id: "anfitrion", nombre: nombre, slot: 0, perfil: avatarPerfilPublico(),
+      peerId: peer.id, voz: { activo: VOZ.estado === "activo", silenciado: VOZ.silenciado } }];
     MP.conns = {}; MP.miras = {}; MP.ultimoDisparo = {};
     $("btnMpCrear").disabled = false; $("btnMpUnirme").disabled = false;
     mpEstado("Sala creada. Comparte el código con tus amigos.", "ok");
@@ -6201,7 +6320,9 @@ function mpDatosAnfitrion(conn, msg) {
     var id = "j" + slot + "-" + Math.random().toString(36).slice(2, 7);
     var perfilInv = avatarSanear(msg.perfil, true);
     perfilInv.nombre = nombre;
-    var jugador = { id: id, nombre: nombre, slot: slot, ultimoDisparo: 0, perfil: perfilInv };
+    var jugador = { id: id, nombre: nombre, slot: slot, ultimoDisparo: 0, perfil: perfilInv,
+      peerId: typeof msg.peerId === "string" ? msg.peerId : null,
+      voz: { activo: !!(msg.voz && msg.voz.activo), silenciado: !!(msg.voz && msg.voz.silenciado) } };
     MP.jugadores.push(jugador);
     MP.conns[id] = conn;
     conn.__jugadorId = id;
@@ -6210,6 +6331,7 @@ function mpDatosAnfitrion(conn, msg) {
     toast(nombre + " se ha unido a la sala");
     sfx("desbloqueo");
     mpPintarSala();
+    vozSincronizarLlamadas();
     if (MP.enPartida && J) { // entra directamente a la partida en curso
       mpEnviar(conn, { t: "inicio" });
       mpEnviarSnapshot(true);
@@ -6221,10 +6343,16 @@ function mpDatosAnfitrion(conn, msg) {
   if (msg.t === "disparo") mpDisparoRemoto(jugador2, msg);
   else if (msg.t === "habilidad") {
     if (MP.enPartida && estado === "jugando" && HABILIDADES.some(function (h) { return h.id === msg.id; })) {
-      usarHabilidad(msg.id, true);
+      usarHabilidad(msg.id, true, jugador2.slot);
     }
   } else if (msg.t === "mira") {
     MP.miras[jugador2.slot] = { x: clamp(+msg.x || 0.5, -0.1, 1.1), y: clamp(+msg.y || 0.5, -0.3, 1.3), arma: msg.arma | 0, t: tiempo };
+  } else if (msg.t === "voz") {
+    jugador2.voz = { activo: !!msg.activo, silenciado: !!msg.silenciado };
+    if (!msg.activo) vozCerrarLlamadaPeer(jugador2.peerId, true);
+    mpBroadcast({ t: "voz", slot: jugador2.slot, activo: !!msg.activo, silenciado: !!msg.silenciado }, jugador2.id);
+    vozRefrescarPresencia();
+    vozSincronizarLlamadas();
   } else if (msg.t === "salir") {
     try { conn.close(); } catch (e) {}
     mpInvitadoSalio(conn);
@@ -6234,7 +6362,8 @@ function mpListaPublica() {
   return MP.jugadores.map(function (j) {
     var perfil = avatarSanear(j.perfil || { nombre: j.nombre }, true);
     perfil.nombre = j.nombre;
-    return { id: j.id, nombre: j.nombre, slot: j.slot, perfil: perfil };
+    return { id: j.id, nombre: j.nombre, slot: j.slot, perfil: perfil, peerId: j.peerId || null,
+      voz: { activo: !!(j.voz && j.voz.activo), silenciado: !!(j.voz && j.voz.silenciado) } };
   });
 }
 function mpInvitadoSalio(conn) {
@@ -6244,9 +6373,11 @@ function mpInvitadoSalio(conn) {
   var j = MP.jugadores.filter(function (x) { return x.id === id; })[0];
   MP.jugadores = MP.jugadores.filter(function (x) { return x.id !== id; });
   delete MP.conns[id];
-  if (j) { delete MP.miras[j.slot]; toast(j.nombre + " ha salido" + (MP.enPartida ? " · la partida sigue" : " de la sala")); }
+  if (j) { delete MP.miras[j.slot]; vozCerrarLlamadaPeer(j.peerId, true);
+    toast(j.nombre + " ha salido" + (MP.enPartida ? " · la partida sigue" : " de la sala")); }
   mpBroadcast({ t: "sala", jugadores: mpListaPublica(), enPartida: MP.enPartida });
   mpPintarSala();
+  vozSincronizarLlamadas();
 }
 
 /* ---------- Unirse con código (invitado) ---------- */
@@ -6263,7 +6394,7 @@ function mpUnirse() {
   mpCargarPeerJS(function (ok) {
     if (!ok) { $("btnMpCrear").disabled = false; $("btnMpUnirme").disabled = false; mpSinConexion(); return; }
     var peer;
-    try { peer = new window.Peer({ debug: 0 }); }
+    try { peer = new window.Peer({ debug: 0 }); vozRegistrarPeer(peer); }
     catch (e) { $("btnMpCrear").disabled = false; $("btnMpUnirme").disabled = false; mpSinConexion(); return; }
     var dentro = false;
     var temporizador = setTimeout(function () {
@@ -6275,7 +6406,8 @@ function mpUnirse() {
     peer.on("open", function () {
       var conn = peer.connect(MP_PREFIJO + codigo.toLowerCase(), { reliable: true });
       MP.peerPendiente = peer; MP.connPendiente = conn;
-      conn.on("open", function () { mpEnviar(conn, { t: "hola", nombre: nombre, perfil: avatarPerfilPublico() }); });
+      conn.on("open", function () { mpEnviar(conn, { t: "hola", nombre: nombre, perfil: avatarPerfilPublico(),
+        peerId: peer.id, voz: { activo: VOZ.estado === "activo", silenciado: VOZ.silenciado } }); });
       conn.on("data", function (msg) {
         if (msg && msg.t === "bienvenida" && !dentro) {
           dentro = true; clearTimeout(temporizador);
@@ -6288,6 +6420,7 @@ function mpUnirse() {
           mpEstado("¡Dentro! Espera a que el anfitrión empiece la partida.", "ok");
           sfx("desbloqueo");
           mpPintarSala();
+          vozSincronizarLlamadas();
           return;
         }
         if (msg && msg.t === "llena" && !dentro) {
@@ -6335,9 +6468,21 @@ function mpDatosInvitado(msg) {
       MP.jugadores = msg.jugadores || MP.jugadores;
       if (typeof msg.enPartida === "boolean" && !MP.enPartida) MP.enPartida = msg.enPartida;
       mpPintarSala();
+      vozSincronizarLlamadas();
       break;
+    case "voz": {
+      var jv = mpJugadorPorSlot(msg.slot | 0);
+      if (jv) {
+        jv.voz = { activo: !!msg.activo, silenciado: !!msg.silenciado };
+        if (!msg.activo) vozCerrarLlamadaPeer(jv.peerId, true);
+        vozRefrescarPresencia();
+        vozSincronizarLlamadas();
+      }
+      break;
+    }
     case "inicio":
       MP.enPartida = true; MP.pausaRemota = false; MP.zmap = {}; MP.ultimoSeq = 0;
+      MP.bajas = {}; var fb2 = $("mpBajas"); if (fb2) fb2.innerHTML = "";
       MP.silenciarAviso = true;
       iniciarPartida();
       MP.silenciarAviso = false;
@@ -6359,8 +6504,16 @@ function mpDatosInvitado(msg) {
       if (J) explosion((+msg.x || 0.5) * W, mpDesnormY(+msg.y || 0.5), Math.max(30, (+msg.radio || 0.1) * W), 0, { soloVisual: true });
       break;
     case "muerte":
+      if (msg.bajas) MP.bajas = msg.bajas;
+      else if (msg.slot !== undefined) MP.bajas[msg.slot] = (MP.bajas[msg.slot] || 0) + 1;
+      if (msg.slot !== undefined && MP.jugadores.length > 1) {
+        mpFeedBaja(msg.slot, msg.tipo);
+        mpActualizarEquipo();
+      }
       if (J) {
         var x = (+msg.x || 0.5) * W, y = mpDesnormY(+msg.y || 0.5);
+        var autorM = msg.slot !== undefined ? mpJugadorPorSlot(msg.slot) : null;
+        if (autorM && MP.jugadores.length > 1) texto(x, y - 92, "☠ " + autorM.nombre, MP_COLORES[msg.slot] || "#fff", 16, true);
         goo(x, y - 30, 8, msg.tipo === "mutante" || msg.tipo === "mini" ? "#b46aff" : msg.tipo === "toxico" ? "#b6ff4a" : "#7bd14a", 1.2, y);
         if (msg.pts) texto(x, y - 70, "+" + msg.pts, "#ffdd46", msg.tipo === "jefe" ? 32 : 17, true);
         J.hitKill = 0.3;
@@ -6384,6 +6537,7 @@ function mpDatosInvitado(msg) {
 
 /* ---------- Salir / sala cerrada ---------- */
 function mpLimpiar() {
+  vozLimpiar(); // micrófono apagado y llamadas cerradas al salir de la sala
   MP.saliendo = true;
   try { Object.keys(MP.conns || {}).forEach(function (id) { try { MP.conns[id].close(); } catch (e) {} }); } catch (e) {}
   try { if (MP.connHost) MP.connHost.close(); } catch (e) {}
@@ -6391,6 +6545,8 @@ function mpLimpiar() {
   MP.activo = false; MP.rol = null; MP.peer = null; MP.connHost = null; MP.conns = {};
   MP.codigo = ""; MP.miId = null; MP.miSlot = 0; MP.jugadores = []; MP.enPartida = false;
   MP.miras = {}; MP.ultimoDisparo = {}; MP.zmap = {}; MP.pausaRemota = false; MP.saliendo = false;
+  MP.bajas = {}; MP.atacanteActual = null;
+  var cajaBajas = $("mpBajas"); if (cajaBajas) cajaBajas.innerHTML = "";
   var caja = $("mpEquipo"); if (caja) caja.classList.add("oculto");
   mpRefrescarBotones();
 }
@@ -6509,6 +6665,7 @@ function mpAplicarSnapshot(s) {
   J.escudoT = s.escudoT; J.furiaT = s.furiaT; J.combo = s.combo;
   J.enOleada = !!s.enOleada; J.entreT = s.entreT; J.trasJefe = !!s.trasJefe;
   J.finT = s.finT || 0; J.zombisMuertos = s.zombisMuertos;
+  if (s.bajas) MP.bajas = s.bajas;
   if (s.cd) for (var k in J.cd) J.cd[k] = s.cd[k] || 0;
   if (s.escena !== J.escena) {
     J.escenaPrev = J.escena; J.escena = s.escena; J.mezcla = 0;
@@ -6752,13 +6909,15 @@ function mpVisualDisparo(slot, armaIdx, xn, yn) {
       J.trazas.push({ x1: o.x, y1: o.y, x2: tx + rnd(-26, 26), y2: ty + rnd(-18, 18), vida: 0, max: 0.08, col: color, ancho: 1.6 });
     }
   } else {
-    J.trazas.push({ x1: o.x, y1: o.y, x2: tx, y2: ty, vida: 0, max: a.modo === "perfora" ? 0.3 : 0.09, col: color, ancho: a.modo === "perfora" ? 3 : 2.4, estela: a.modo === "perfora" });
+    J.trazas.push({ x1: o.x, y1: o.y, x2: tx, y2: ty, vida: 0, max: a.modo === "perfora" ? 0.34 : 0.15, col: color, ancho: a.modo === "perfora" ? 3.4 : 3, estela: a.modo === "perfora" });
   }
-  destello(o.x, o.y, 46, "rgba(255,200,90,1)", 0.09);
-  chispas(tx, ty, 3, "#ffe9a0", 200);
+  destello(o.x, o.y, 62, "rgba(255,200,90,1)", 0.11);
+  chispas(tx, ty, 5, color, 260);
+  anillo(tx, ty, 30, "255,220,150", 0.28, 4); // impacto visible en su color
 }
 function mpDisparoRemoto(jugador, msg) {
   if (!MP.enPartida || !J || estado !== "jugando" || J.finT > 0) return;
+  MP.atacanteActual = jugador.slot; // las bajas de este disparo son suyas
   var armaIdx = msg.arma | 0;
   if (armaIdx < 0 || armaIdx >= ARMAS.length) return;
   var a = ARMAS[armaIdx];
@@ -6801,12 +6960,12 @@ function mpDisparoRemoto(jugador, msg) {
     case "granada": {
       var gy = clamp(ty, GEO.horY + 4, GEO.barY - 10);
       J.proy.push({ t: "granada", x: o.x, y: o.y, x0: o.x, y0: o.y, tx: tx, ty: gy, p: 0,
-        dur: clamp(dist(o.x, o.y, tx, gy) / 700, 0.45, 0.9), rot: 0, dano: dano, radio: a.radio });
+        dur: clamp(dist(o.x, o.y, tx, gy) / 700, 0.45, 0.9), rot: 0, dano: dano, radio: a.radio, dueno: jugador.slot });
       break;
     }
     case "cohete": {
       var ang = Math.atan2(ty - o.y, tx - o.x);
-      J.proy.push({ t: "cohete", x: o.x, y: o.y, ang: ang, v: 260, tx: tx, ty: ty, vida: 0, dano: dano, radio: a.radio, remoto: true });
+      J.proy.push({ t: "cohete", x: o.x, y: o.y, ang: ang, v: 260, tx: tx, ty: ty, vida: 0, dano: dano, radio: a.radio, remoto: true, dueno: jugador.slot });
       break;
     }
     case "llama": {
@@ -6943,6 +7102,11 @@ function dibujarEquipoMP() {
       var perfilM = avatarSanear(j.perfil || { nombre: j.nombre }, true);
       if (!perfilM.nombre) perfilM.nombre = j.nombre;
       g.drawImage(avatarLienzo(perfilM, 72, 104), p[0] - 52, p[1] - 26, 30, 43);
+      if (vozHablandoSlot(j.slot)) { // anillo verde: está hablando ahora
+        g.strokeStyle = "#7dff6a"; g.lineWidth = 3;
+        circulo(p[0] - 37, p[1] - 4, 24 + Math.sin(tiempo * 10) * 2); g.stroke();
+        g.font = "15px sans-serif"; g.fillText("🎙️", p[0] - 37, p[1] - 32);
+      }
       g.restore();
     }
     // Etiqueta en su posición de disparo (se ilumina al disparar)
@@ -6952,7 +7116,7 @@ function dibujarEquipoMP() {
     g.globalAlpha = reciente ? 1 : 0.75;
     g.font = (reciente ? "15px" : "13px") + " 'Luckiest Guy', Impact, sans-serif";
     g.textAlign = "center"; g.lineJoin = "round";
-    var ancho = g.measureText(j.nombre.toUpperCase()).width + 18;
+    var ancho = g.measureText(j.nombre.toUpperCase() + "  ☠" + (MP.bajas[j.slot] || 0)).width + 18;
     var perfilO = avatarSanear(j.perfil || { nombre: j.nombre }, true);
     if (!perfilO.nombre) perfilO.nombre = j.nombre;
     g.drawImage(avatarLienzo(perfilO, 72, 104), o.x - ancho / 2 - 34, o.y - 86, 32, 46);
@@ -6960,14 +7124,426 @@ function dibujarEquipoMP() {
     g.fillStyle = "rgba(10,6,26,0.78)"; g.fill();
     g.lineWidth = 2; g.strokeStyle = color; g.stroke();
     g.fillStyle = color;
-    g.fillText(j.nombre.toUpperCase(), o.x, o.y - 51);
+    g.fillText(j.nombre.toUpperCase() + "  ☠" + (MP.bajas[j.slot] || 0), o.x, o.y - 51);
+    if (vozHablandoSlot(j.slot)) {
+      g.strokeStyle = "#7dff6a"; g.lineWidth = 3;
+      circulo(o.x - ancho / 2 - 18, o.y - 63, 25 + Math.sin(tiempo * 10) * 2); g.stroke();
+    }
     g.restore();
   });
   g.textAlign = "start";
 }
 
+/* ---------- Avisos de bajas por jugador ---------- */
+function mpFeedBaja(slot, tipo) {
+  if (!MP.activo || MP.jugadores.length < 2) return;
+  var caja = $("mpBajas"); if (!caja) return;
+  var j = mpJugadorPorSlot(slot);
+  var nombre = j ? j.nombre : "Un compañero";
+  var item = document.createElement("div");
+  item.className = "baja-item";
+  item.style.borderLeftColor = MP_COLORES[slot] || "#fff";
+  item.textContent = "☠ " + nombre + " ha eliminado " +
+    (tipo === "jefe" ? "al JEFE 🏆" : tipo === "gigante" ? "a un gigante" :
+     tipo === "mutante" ? "a un mutante" : tipo === "blindado" ? "a un blindado" : "un zombi");
+  caja.appendChild(item);
+  while (caja.children.length > 4) caja.removeChild(caja.firstChild);
+  setTimeout(function () { if (item.parentNode) item.parentNode.removeChild(item); }, 2700);
+}
+
+/* =====================================================================
+   CHAT DE VOZ DE LA SALA (PeerJS / WebRTC, malla entre hasta 4)
+   - Botón «🎙️ ACTIVAR AUDIO» en la sala, en la partida y en pausa.
+   - Cada jugador llama directamente a los demás: la voz va de móvil a
+     móvil, sin servidor, sin grabarse y sin guardarse.
+   - Sin micrófono se puede seguir jugando y escuchar (si el navegador
+     permite reproducir el audio); nadie queda bloqueado.
+   - Al salir de la sala se cierran llamadas y pistas: micrófono apagado.
+   ===================================================================== */
+function vozMiSlot() { var yo = mpYo(); return yo ? yo.slot : MP.miSlot || 0; }
+function vozJugadorPorPeer(peerId) {
+  if (!peerId) return null;
+  return MP.jugadores.filter(function (j) { return j.peerId === peerId; })[0] || null;
+}
+function vozLlamadaDeSlot(slot) {
+  var ids = Object.keys(VOZ.llamadas);
+  for (var i = 0; i < ids.length; i++) if (VOZ.llamadas[ids[i]].slot === slot) return VOZ.llamadas[ids[i]];
+  return null;
+}
+function vozHablandoSlot(slot) {
+  if (slot === vozMiSlot() && MP.activo) return VOZ.estado === "activo" && !VOZ.silenciado && VOZ.hablando;
+  var j = mpJugadorPorSlot(slot);
+  if (j && j.voz && (!j.voz.activo || j.voz.silenciado)) return false; // silenciado manda sobre el nivel
+  var l = vozLlamadaDeSlot(slot);
+  return !!(l && l.hablando);
+}
+function vozTextoSlot(slot) {
+  var j = mpJugadorPorSlot(slot), yo = mpYo();
+  var v = (j && yo && j.id === yo.id)
+    ? { activo: VOZ.estado === "activo", silenciado: VOZ.silenciado }
+    : (j && j.voz) || {};
+  if (v.activo && v.silenciado) return "🔇 silenciado";
+  if (vozHablandoSlot(slot)) return "🗣️ hablando";
+  if (v.activo) return "🎙️ audio";
+  return "🎙️ sin audio";
+}
+function vozAvisar(txt, tipo) {
+  var e = $("vozEstado");
+  if (e) { e.textContent = txt || ""; e.className = tipo || ""; }
+  if (txt && MP.enPartida && estado === "jugando") toast(txt);
+}
+function vozRefrescarUI() {
+  var enSala = MP.activo;
+  document.querySelectorAll(".voz-btn").forEach(function (b) {
+    var txt, clase = "voz-btn";
+    if (VOZ.estado === "pidiendo") { txt = "🎙️ PIDIENDO PERMISO…"; clase += " pidiendo"; }
+    else if (VOZ.estado === "activo" && VOZ.silenciado) { txt = "🎙️ REACTIVAR MI MICRÓFONO"; clase += " silenciado"; }
+    else if (VOZ.estado === "activo") txt = "🔇 SILENCIAR MI MICRÓFONO";
+    else txt = "🎙️ ACTIVAR AUDIO";
+    b.textContent = txt;
+    b.disabled = VOZ.estado === "pidiendo";
+    if (b.id === "btnVozHud") {
+      b.className = clase + (enSala && MP.enPartida ? "" : " oculto") + (VOZ.hablando && !VOZ.silenciado ? " hablando" : "");
+    } else if (b.id === "btnVozPausa") {
+      b.className = "btn voz " + clase + (enSala ? "" : " oculto") +
+        (VOZ.estado === "activo" && VOZ.silenciado ? " silenciado" : "");
+    } else {
+      b.className = "btn voz " + clase + (VOZ.estado === "activo" && VOZ.silenciado ? " silenciado" : "");
+    }
+  });
+  document.querySelectorAll(".voz-apagar").forEach(function (b) {
+    b.classList.toggle("oculto", !(enSala && VOZ.estado === "activo"));
+  });
+}
+function vozRefrescarPresencia() {
+  if (MP.enPartida) mpActualizarEquipo();
+  else if (MP.activo) mpPintarSala();
+  vozRefrescarUI();
+}
+function vozAnunciar() {
+  var activo = VOZ.estado === "activo";
+  var yo = mpYo();
+  if (yo) yo.voz = { activo: activo, silenciado: VOZ.silenciado };
+  if (!MP.activo) return;
+  if (MP.rol === "anfitrion")
+    mpBroadcast({ t: "voz", slot: 0, activo: activo, silenciado: VOZ.silenciado });
+  else
+    mpEnviarAlAnfitrion({ t: "voz", activo: activo, silenciado: VOZ.silenciado });
+}
+
+/* ---------- Nivel de audio: quién está hablando ---------- */
+function vozContexto() {
+  if (!VOZ.ctx) {
+    var Ctor = window.AudioContext || window.webkitAudioContext;
+    if (!Ctor) return null;
+    try { VOZ.ctx = new Ctor(); } catch (e) { return null; }
+  }
+  if (VOZ.ctx.state === "suspended") { try { VOZ.ctx.resume(); } catch (e) {} }
+  return VOZ.ctx;
+}
+function vozAnalyserDe(stream) {
+  var ctx = vozContexto();
+  if (!ctx || !stream) return null;
+  try {
+    var fuente = ctx.createMediaStreamSource(stream);
+    var an = ctx.createAnalyser();
+    an.fftSize = 512;
+    fuente.connect(an); // solo análisis, no se conecta a la salida (sin eco)
+    return an;
+  } catch (e) { return null; }
+}
+function vozNivel(analyser) {
+  if (!analyser) return 0;
+  var datos = new Uint8Array(analyser.fftSize);
+  analyser.getByteTimeDomainData(datos);
+  var suma = 0;
+  for (var i = 0; i < datos.length; i++) { var v = (datos[i] - 128) / 128; suma += v * v; }
+  return Math.sqrt(suma / datos.length);
+}
+function vozArrancarMedidor() {
+  if (VOZ.timer) return;
+  VOZ.timer = setInterval(function () {
+    var cambio = false;
+    if (VOZ.estado === "activo" && !VOZ.silenciado) {
+      VOZ.miNivel = vozNivel(VOZ.miAnalyser);
+      var habla = VOZ.hablando ? VOZ.miNivel > 0.02 : VOZ.miNivel > 0.04;
+      if (habla !== VOZ.hablando) { VOZ.hablando = habla; cambio = true; }
+    } else if (VOZ.hablando) { VOZ.hablando = false; cambio = true; }
+    Object.keys(VOZ.llamadas).forEach(function (id) {
+      var l = VOZ.llamadas[id];
+      l.nivel = vozNivel(l.analyser);
+      var habla2 = l.hablando ? l.nivel > 0.02 : l.nivel > 0.04;
+      if (habla2 !== l.hablando) { l.hablando = habla2; cambio = true; }
+    });
+    if (cambio) {
+      document.querySelectorAll("[data-voz-slot]").forEach(function (el) {
+        var slot = +el.dataset.vozSlot;
+        el.textContent = vozTextoSlot(slot);
+        el.classList.toggle("hablando", vozHablandoSlot(slot));
+        var fila = el.closest ? el.closest(".jugador-fila, .mp-chip") : null;
+        if (fila) fila.classList.toggle("hablando", vozHablandoSlot(slot));
+      });
+      vozRefrescarUI();
+    }
+    if (VOZ.estado !== "activo" && !Object.keys(VOZ.llamadas).length) {
+      clearInterval(VOZ.timer); VOZ.timer = null;
+    }
+  }, 140);
+}
+
+/* ---------- Llamadas en malla entre todos los de la sala ---------- */
+function vozRegistrarPeer(peer) {
+  if (!peer || peer.__vozRegistrado) return;
+  peer.__vozRegistrado = true;
+  peer.on("call", function (call) { vozLlamadaEntrante(call); });
+}
+function vozSincronizarLlamadas() {
+  if (!MP.activo) return;
+  var enSala = {};
+  MP.jugadores.forEach(function (j) { if (j.peerId) enSala[j.peerId] = true; });
+  Object.keys(VOZ.llamadas).forEach(function (peerId) {
+    if (!enSala[peerId]) vozCerrarLlamadaPeer(peerId, true);
+  });
+  if (VOZ.estado === "activo" && VOZ.stream && MP.peer) {
+    var yo = mpYo();
+    MP.jugadores.forEach(function (j) {
+      if (yo && j.id === yo.id) return;
+      if (j.peerId && !VOZ.llamadas[j.peerId]) vozLlamarA(j, 0);
+    });
+  }
+}
+function vozLlamarA(jugador, reintentos) {
+  if (!MP.peer || !VOZ.stream || !jugador || !jugador.peerId) return;
+  if (VOZ.llamadas[jugador.peerId]) return;
+  var call;
+  try {
+    call = MP.peer.call(jugador.peerId, VOZ.stream,
+      { metadata: { slot: vozMiSlot(), id: MP.miId, nombre: MP.nombre } });
+  } catch (e) { return; }
+  if (!call) return;
+  vozPrepararLlamada(call, jugador, true, reintentos || 0);
+}
+function vozLlamadaEntrante(call) {
+  if (!call) return;
+  if (!MP.activo && !(MP.peerPendiente && call.peer)) { try { call.close(); } catch (e) {} return; }
+  if (!VOZ.escuchaPermitida && !VOZ.stream) { try { call.close(); } catch (e) {} return; }
+  var meta = call.metadata || {};
+  var jugador = vozJugadorPorPeer(call.peer) ||
+    { slot: typeof meta.slot === "number" ? meta.slot : -1,
+      nombre: mpNombreLimpio(meta.nombre) || "Compañero", peerId: call.peer };
+  var existente = VOZ.llamadas[call.peer];
+  if (existente && existente.saliente && VOZ.stream) {
+    // Los dos hemos llamado a la vez: se queda la llamada del slot menor
+    if (vozMiSlot() < jugador.slot) { try { call.close(); } catch (e) {} return; }
+    vozCerrarLlamadaPeer(call.peer, true);
+  } else if (existente) {
+    vozCerrarLlamadaPeer(call.peer, true); // llamada nueva sustituye a la anterior
+  }
+  try {
+    if (VOZ.stream) call.answer(VOZ.stream);
+    else call.answer(); // sin micrófono: solo escuchar
+  } catch (e) { return; }
+  vozPrepararLlamada(call, jugador, false, 0);
+}
+function vozPrepararLlamada(call, jugador, saliente, reintentos) {
+  var entrada = { call: call, peerId: call.peer, slot: jugador.slot, nombre: jugador.nombre,
+    saliente: !!saliente, stream: null, audio: null, analyser: null, nivel: 0,
+    hablando: false, manual: false, reintentos: reintentos || 0 };
+  VOZ.llamadas[call.peer] = entrada;
+  vozArrancarMedidor();
+  call.on("stream", function (streamRemoto) {
+    entrada.stream = streamRemoto;
+    var audio = document.createElement("audio");
+    audio.autoplay = true;
+    audio.playsInline = true;
+    audio.setAttribute("playsinline", "");
+    audio.srcObject = streamRemoto;
+    var caja = $("vozAudios");
+    if (caja) caja.appendChild(audio);
+    entrada.audio = audio;
+    entrada.analyser = vozAnalyserDe(streamRemoto);
+    var promesa = audio.play();
+    if (promesa && promesa.catch) promesa.catch(function () {
+      VOZ.escuchandoBloqueado = true;
+      vozAvisar("Un compañero está en el audio, pero tu navegador bloqueó el sonido. Pulsa 🎙️ ACTIVAR AUDIO para escucharle.", "error");
+    });
+    if (VOZ.estado === "apagado") // no tapar un error de permiso recién mostrado
+      vozAvisar("Estás escuchando la sala 🎧 Pulsa 🎙️ ACTIVAR AUDIO si quieres hablar tú también.", "ok");
+    vozRefrescarPresencia();
+  });
+  var alCerrar = function () {
+    if (VOZ.llamadas[call.peer] !== entrada) return;
+    delete VOZ.llamadas[call.peer];
+    if (entrada.audio) { try { entrada.audio.srcObject = null; entrada.audio.remove(); } catch (e) {} }
+    entrada.hablando = false;
+    vozRefrescarPresencia();
+    // Si sigue en la sala y mi audio sigue activo, reintento unas veces
+    var sigue = vozJugadorPorPeer(call.peer);
+    if (!entrada.manual && sigue && VOZ.estado === "activo" && VOZ.stream && entrada.reintentos < 5) {
+      vozAvisar("Se ha cortado el audio con " + entrada.nombre + ". Reintentando… sigues en la partida.", "error");
+      setTimeout(function () {
+        if (MP.activo && VOZ.estado === "activo" && vozJugadorPorPeer(call.peer))
+          vozLlamarA(sigue, entrada.reintentos + 1);
+      }, 1800);
+    }
+  };
+  call.on("close", alCerrar);
+  call.on("error", alCerrar);
+  if (call.peerConnection && call.peerConnection.addEventListener) {
+    call.peerConnection.addEventListener("connectionstatechange", function () {
+      var st = call.peerConnection.connectionState;
+      if (st === "failed") alCerrar();
+    });
+  }
+}
+function vozCerrarLlamadaPeer(peerId, manual) {
+  if (!peerId) return;
+  var entrada = VOZ.llamadas[peerId];
+  if (!entrada) return;
+  entrada.manual = !!manual;
+  delete VOZ.llamadas[peerId];
+  if (entrada.audio) { try { entrada.audio.srcObject = null; entrada.audio.remove(); } catch (e) {} }
+  try { entrada.call.close(); } catch (e) {}
+}
+function vozReproducirRemotos() {
+  vozContexto();
+  var alguno = false;
+  Object.keys(VOZ.llamadas).forEach(function (id) {
+    var a = VOZ.llamadas[id].audio;
+    if (a) { alguno = true; var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  });
+  if (alguno) VOZ.escuchandoBloqueado = false;
+}
+
+/* ---------- Activar / silenciar / apagar ---------- */
+function vozAlternar() {
+  if (!MP.activo) { toast("Entra primero en una sala multijugador para hablar con tu equipo"); return; }
+  vozReproducirRemotos(); // el toque también desbloquea la escucha
+  if (VOZ.estado === "pidiendo") return;
+  if (VOZ.estado === "activo") { vozSilenciar(!VOZ.silenciado); return; }
+  vozActivar();
+}
+function vozActivar() {
+  if (!MP.activo) return;
+  VOZ.escuchaPermitida = true;
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    VOZ.estado = "error";
+    vozAvisar("Este navegador no permite usar el micrófono aquí. Abre el juego con su enlace https en Chrome o Safari. Puedes seguir jugando y escuchar si tu navegador lo permite.", "error");
+    vozRefrescarUI();
+    return;
+  }
+  VOZ.estado = "pidiendo";
+  vozAvisar("Pidiendo permiso de micrófono… acepta para hablar con tu equipo.");
+  vozRefrescarUI();
+  navigator.mediaDevices.getUserMedia({
+    audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+    video: false
+  }).then(function (stream) {
+    if (!MP.activo) { // salió de la sala mientras aceptaba: micrófono apagado
+      stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+      VOZ.estado = "apagado"; vozRefrescarUI();
+      return;
+    }
+    VOZ.stream = stream;
+    VOZ.estado = "activo";
+    VOZ.silenciado = false;
+    stream.getAudioTracks().forEach(function (t) {
+      t.enabled = true;
+      t.onended = function () {
+        if (VOZ.estado === "activo") {
+          vozApagar();
+          vozAvisar("Tu micrófono se ha desconectado. Puedes seguir jugando; pulsa 🎙️ ACTIVAR AUDIO para intentarlo otra vez.", "error");
+        }
+      };
+    });
+    VOZ.miAnalyser = vozAnalyserDe(stream);
+    vozArrancarMedidor();
+    // Sustituye las llamadas de solo-escucha por llamadas con mi voz
+    Object.keys(VOZ.llamadas).forEach(function (peerId) {
+      if (!VOZ.llamadas[peerId].saliente) vozCerrarLlamadaPeer(peerId, true);
+    });
+    vozAnunciar();
+    vozSincronizarLlamadas();
+    vozReproducirRemotos();
+    var otros = MP.jugadores.filter(function (j) { return j.id !== MP.miId; });
+    var alguienConAudio = otros.some(function (j) { return j.voz && j.voz.activo; });
+    if (!otros.length)
+      vozAvisar("🎙️ Audio activado. Cuando entren tus amigos podréis hablar en la sala y en la partida.", "ok");
+    else if (!alguienConAudio)
+      vozAvisar("🎙️ Tu audio está activado y te escuchan. Tus compañeros aún no han activado el suyo: diles que pulsen 🎙️ ACTIVAR AUDIO.", "ok");
+    else
+      vozAvisar("🎙️ Audio activado: ya puedes hablar con tu equipo mientras jugáis.", "ok");
+    sfx("desbloqueo");
+    vozRefrescarPresencia();
+  }).catch(function (err) {
+    VOZ.estado = "error";
+    VOZ.stream = null;
+    var nombre = err && err.name;
+    if (nombre === "NotAllowedError" || nombre === "SecurityError")
+      vozAvisar("Permiso de micrófono denegado. Si quieres hablar, actívalo en los ajustes del navegador para esta página y pulsa otra vez 🎙️ ACTIVAR AUDIO. Mientras tanto puedes seguir jugando y escuchar si tu navegador lo permite.", "error");
+    else if (nombre === "NotFoundError" || nombre === "OverconstrainedError")
+      vozAvisar("No se ha encontrado ningún micrófono en este dispositivo. Puedes seguir jugando y escuchar a tus compañeros si tu navegador lo permite.", "error");
+    else if (nombre === "NotReadableError")
+      vozAvisar("Tu micrófono está ocupado por otra aplicación. Ciérrala y pulsa otra vez 🎙️ ACTIVAR AUDIO. Puedes seguir jugando sin hablar.", "error");
+    else
+      vozAvisar("No se ha podido activar el micrófono. Puedes seguir jugando sin hablar y volver a intentarlo con 🎙️ ACTIVAR AUDIO.", "error");
+    vozAnunciar();
+    vozRefrescarUI();
+  });
+}
+function vozSilenciar(v) {
+  if (VOZ.estado !== "activo" || !VOZ.stream) return;
+  VOZ.silenciado = !!v;
+  VOZ.stream.getAudioTracks().forEach(function (t) { t.enabled = !VOZ.silenciado; });
+  if (VOZ.silenciado) VOZ.hablando = false;
+  vozAnunciar();
+  vozAvisar(VOZ.silenciado
+    ? "🔇 Tu micrófono está silenciado: tus compañeros no te oyen, pero tú sí les oyes a ellos."
+    : "🎙️ Micrófono reactivado: ya te escuchan otra vez.", "ok");
+  vozRefrescarPresencia();
+}
+function vozApagar() {
+  VOZ.escuchaPermitida = false;
+  var estaba = VOZ.estado === "activo";
+  VOZ.estado = "apagado";
+  VOZ.silenciado = false;
+  VOZ.hablando = false;
+  if (estaba) vozAnunciar();
+  Object.keys(VOZ.llamadas).forEach(function (peerId) { vozCerrarLlamadaPeer(peerId, true); });
+  if (VOZ.stream) {
+    VOZ.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+    VOZ.stream = null;
+  }
+  VOZ.miAnalyser = null;
+  vozAvisar("Audio apagado. Pulsa 🎙️ ACTIVAR AUDIO cuando quieras volver a hablar con la sala.");
+  vozRefrescarPresencia();
+}
+function vozLimpiar() {
+  // Salir de la sala / cerrar la partida: llamadas cerradas y micrófono apagado
+  VOZ.escuchaPermitida = true;
+  VOZ.estado = "apagado";
+  VOZ.silenciado = false;
+  VOZ.hablando = false;
+  VOZ.escuchandoBloqueado = false;
+  Object.keys(VOZ.llamadas).forEach(function (peerId) { vozCerrarLlamadaPeer(peerId, true); });
+  if (VOZ.stream) {
+    VOZ.stream.getTracks().forEach(function (t) { try { t.stop(); } catch (e) {} });
+    VOZ.stream = null;
+  }
+  VOZ.miAnalyser = null;
+  var caja = $("vozAudios"); if (caja) caja.innerHTML = "";
+  var e = $("vozEstado"); if (e) { e.textContent = ""; e.className = ""; }
+  vozRefrescarUI();
+}
+
 /* ---------- Botones de la pantalla multijugador ---------- */
 $("btnMulti").addEventListener("click", clicUI(mpAbrirPantalla));
+document.querySelectorAll(".voz-btn").forEach(function (b) {
+  b.addEventListener("click", clicUI(vozAlternar));
+});
+document.querySelectorAll(".voz-apagar").forEach(function (b) {
+  b.addEventListener("click", clicUI(vozApagar));
+});
 $("btnMpCrear").addEventListener("click", clicUI(mpCrearSala));
 $("btnMpUnirme").addEventListener("click", clicUI(mpUnirse));
 $("btnMpEmpezar").addEventListener("click", clicUI(mpEmpezarPartida));
@@ -7026,6 +7602,9 @@ window.__AZ = {
     jugadores: MP.jugadores.map(function (j) { return j.nombre; }),
     perfiles: MP.jugadores.map(function (j) { return { nombre: j.nombre, perfil: j.perfil || null }; }), estado: estado,
     oleada: J ? J.oleada : 0, puntos: J ? J.puntos : 0, zombis: J ? J.zombis.length : 0,
+    porSalir: J ? J.porSalir : 0, maxVivos: mpMaxVivos(), bajas: MP.bajas,
+    voz: { estado: VOZ.estado, silenciado: VOZ.silenciado, hablando: VOZ.hablando,
+      llamadas: Object.keys(VOZ.llamadas).length },
     saldo: SAVE.monedas, ganados: J ? J.monedas : 0 }; }
 };
 })();
