@@ -188,6 +188,13 @@ body.tactil .tecla{display:none}
 .btn.whatsapp{background:linear-gradient(#3ee06f,#128c4a);color:#fff;-webkit-text-stroke:1px #000;
   font-size:26px;min-height:66px;text-decoration:none}
 .btn.entrar-sala{background:linear-gradient(#a9ff8a,#2fbf3a);color:#000;font-size:28px;min-height:68px}
+.btn.foto{font-size:24px;min-height:62px;cursor:pointer}
+#btnMpPedirInvitacion{font-size:20px;min-height:58px}
+.inv-previa{text-align:center;margin-top:8px}
+.inv-previa canvas{width:min(250px,70vw);height:auto;aspect-ratio:360/520;display:block;margin:0 auto}
+/* Selector de foto: nunca display:none, para que el toque abra la galería
+   también en navegadores dentro de WhatsApp y otros webviews */
+.input-foto{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
 .mp-banner-invitacion{background:#0f0b26;border:3px solid var(--lime);border-radius:16px;
   padding:12px 14px;margin:10px 0 2px;font-size:15px;font-weight:500;line-height:1.45}
 .mp-banner-invitacion b{color:var(--lime)}
@@ -234,6 +241,8 @@ body.tactil .tecla{display:none}
   -webkit-text-stroke:1px #000;text-shadow:0 3px 0 #000;margin-top:2px;word-break:break-word}
 .avatar-seccion{margin:14px 0 6px;font-family:"Luckiest Guy",Impact,sans-serif;font-weight:400;font-size:19px;color:var(--lime);letter-spacing:.6px}
 .avatar-opciones{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:7px}
+.avatar-opciones[data-grupo="ropa"]{grid-template-columns:repeat(2,1fr)}
+.avatar-opciones[data-grupo="ropa"] .opcion{min-height:56px;font-size:14.5px}
 .opcion{display:flex;align-items:center;gap:6px;min-height:50px;border:2.5px solid #000;border-radius:13px;background:#3a2d6e;color:#fff;
   padding:7px 7px;box-shadow:0 3px 0 #000;font-size:12.5px;text-align:left;line-height:1.15;overflow-wrap:anywhere}
 .opcion i{width:15px;height:15px;border-radius:50%;border:2px solid #000;flex:none}
@@ -245,8 +254,8 @@ body.tactil .tecla{display:none}
 .avatar-privacidad{background:#0f0b26;border:2px solid #000;border-radius:14px;padding:10px 12px;margin-top:12px;
   font-size:13px;font-weight:500;line-height:1.45;text-align:left}
 .avatar-privacidad b{color:var(--lime)}
-#avatarEstado{min-height:22px;margin:10px 0 2px;font-size:14px;font-weight:500;line-height:1.35}
-#avatarEstado.ok{color:var(--lime)}#avatarEstado.error{color:#ff9a8a}
+#avatarEstado,#invFotoEstado{min-height:22px;margin:10px 0 2px;font-size:14px;font-weight:500;line-height:1.35}
+#avatarEstado.ok,#invFotoEstado.ok{color:var(--lime)}#avatarEstado.error,#invFotoEstado.error{color:#ff9a8a}
 .jugador-avatar{width:46px;height:66px;flex:none}
 .jugador-datos{flex:1;min-width:0}
 .jugador-ropa{display:block;font-size:11.5px;font-weight:500;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -389,9 +398,9 @@ body.tactil .tecla{display:none}
         <b>Tu dinero cuenta de verdad:</b> empiezas con <b>50.000.000 €</b>. Cada zombi que mates suma euros a tu saldo y cada compra en la tienda los descuenta. Tu saldo, tus armas y tus mejoras se guardan solos y siguen ahí al cerrar y volver.<br />
         <b>Q / E / F / H:</b> habilidades especiales<br />
         <b>P o Esc:</b> pausa · <b>M:</b> música · <b>N:</b> efectos<br />
-        <b>Multijugador:</b> en el menú, <b>MULTIJUGADOR</b> → crea una sala y pulsa <b>📲 INVITAR POR WHATSAPP</b>: tu amigo toca el enlace y entra directo a tu sala, sin registrarse ni instalar nada (el código también va escrito en el mensaje por si prefiere teclearlo). Si te invitan a ti, toca el enlace o únete escribiendo el código de 6 caracteres. Hasta 4 jugadores en equipo contra las mismas oleadas (con más jugadores salen muchos más zombis); todos ganáis los mismos euros y cada uno conserva su saldo y sus mejoras. Verás el avatar, la mira, los disparos y las bajas de cada compañero.<br />
+        <b>Multijugador:</b> en el menú, <b>MULTIJUGADOR</b> → crea una sala y pulsa <b>📲 INVITAR POR WHATSAPP</b>: tu amigo toca el enlace y entra directo a tu sala sin escribir ningún código: pone su nombre, elige su avatar, sube su foto si quiere, elige su ropa y pulsa ENTRAR A LA SALA, sin registrarse ni instalar nada (el código también va escrito en el mensaje por si prefiere teclearlo a mano desde MULTIJUGADOR). Hasta 4 jugadores en equipo contra las mismas oleadas (con más jugadores salen muchos más zombis); todos ganáis los mismos euros y cada uno conserva su saldo y sus mejoras. Verás el avatar, la mira, los disparos y las bajas de cada compañero.<br />
         <b>Chat de voz:</b> en la sala o durante la partida pulsa <b>🎙️ ACTIVAR AUDIO</b>, acepta el permiso de micrófono y habla directamente con tu equipo mientras jugáis. El mismo botón silencia tu micrófono. La voz va directa entre los jugadores y no se graba ni se guarda.<br />
-        <b>Mi avatar:</b> en el menú, <b>MI AVATAR</b> → escribe tu nombre, sube tu foto (se recorta sola a medio cuerpo en tu dispositivo, sin subirla a ningún servidor) y elige ropa Gucci, Chanel o Louis Vuitton, zapatos, gorra, gafas y peluca. Tu avatar se ve en el menú, en la partida y en la sala con tus amigos.<br />
+        <b>Mi avatar:</b> en el menú, <b>MI AVATAR</b> → escribe tu nombre, sube tu foto (se recorta sola a medio cuerpo en tu dispositivo, sin subirla a ningún servidor) y elige ropa Gucci, Louis Vuitton, Chanel, Philipp Plein o Amiri, zapatos, gorra, gafas y peluca. Tu avatar se ve en el menú, en la partida y en la sala con tus amigos.<br />
         <b>Móvil:</b> toca donde quieras disparar (mantén el dedo para ráfagas), el botón de mira para apuntar, las flechas para moverte y los botones de abajo para armas y habilidades.
       </div>
       <div class="ayuda">Defiende la barricada. Cada oleada cambia el escenario y cada <b>5 oleadas</b> llega un <b>JEFE</b>. Empiezas con <b>50.000.000 €</b> y <b>balas ilimitadas</b> en las 10 armas: mata zombis para ganar más euros, compra mejoras de armas, mejoras de Adrián y habilidades (cada compra se descuenta y queda guardada), guarda cuando quieras y bate tu récord.</div>
@@ -485,19 +494,38 @@ body.tactil .tecla{display:none}
       <h2 id="mpTitulo">MULTIJUGADOR</h2>
       <p id="mpIntro">Juega <b>en equipo</b> contra las mismas oleadas: mismos zombis, misma barricada y puntos de equipo. Crea una sala e invita a tus amigos <b>por WhatsApp</b> con un enlace: entran directos, sin registrarse ni instalar nada. También pueden unirse escribiendo el código. Máximo <b>4 jugadores</b>, sin cuentas ni contraseñas. Cada jugador conserva su saldo y sus mejoras, y <b>todos ganáis los mismos euros</b> por zombi.</p>
       <div id="mpEntrada">
-        <div class="mp-banner-invitacion oculto" id="mpBannerInvitacion">🎉 <b>¡Te han invitado a jugar!</b><br />El código de la sala ya está puesto. Escribe tu nombre si quieres y pulsa <b>ENTRAR A LA SALA</b>: juegas directo, <b>sin registrarte, sin contraseña y sin instalar nada</b>.</div>
+        <div class="mp-banner-invitacion oculto" id="mpBannerInvitacion">🎉 <b>¡Te han invitado a jugar!</b><br />Pon tu nombre, elige tu avatar y tu ropa, y pulsa <b>ENTRAR A LA SALA</b>. Entras directo a la sala de quien te invitó: <b>sin código, sin registrarte, sin contraseña y sin instalar nada</b>.</div>
+        <label class="mp-etiqueta" for="mpNombre" id="mpEtiquetaNombre">TU NOMBRE EN LA SALA</label>
+        <input class="mp-input" id="mpNombre" type="text" maxlength="14" placeholder="Escribe tu nombre" autocomplete="off" />
+        <div id="mpInvitado" class="oculto">
+          <div class="inv-previa">
+            <canvas id="invAvatarPrevia" width="360" height="520" role="img" aria-label="Vista previa de tu avatar"></canvas>
+            <div class="avatar-nombre-previa" id="invAvatarPreviaNombre">TU NOMBRE</div>
+          </div>
+          <input id="invFotoInput" class="input-foto" type="file" accept="image/*,.heic,.heif" />
+          <label class="btn cel foto" id="btnInvFoto" for="invFotoInput">📷 SUBIR MI FOTO</label>
+          <button class="btn osc oculto" id="btnInvQuitarFoto" type="button" style="font-size:16px;min-height:46px">QUITAR MI FOTO</button>
+          <div class="avatar-ajustes oculto" id="invAjustes">
+            <button type="button" id="btnInvAcercar">🔍＋<br />ACERCAR</button>
+            <button type="button" id="btnInvAlejar">🔍−<br />ALEJAR</button>
+            <button type="button" id="btnInvSubir">⬆<br />FOTO ARRIBA</button>
+            <button type="button" id="btnInvBajar">⬇<br />FOTO ABAJO</button>
+          </div>
+          <p id="invFotoEstado" role="status"></p>
+          <div id="invAvatarGrupos"></div>
+          <div class="avatar-privacidad">🔒 <b>Tu foto no sale de tu dispositivo:</b> se recorta aquí mismo, en tu móvil u ordenador, sin subirla a ningún servidor. Solo se comparte una miniatura de tu avatar con las personas de la sala.</div>
+        </div>
         <div class="avatar-fila" id="mpAvatarFila">
           <canvas id="mpAvatarMini" width="144" height="208" role="img" aria-label="Tu avatar"></canvas>
           <div class="quien"><b id="mpAvatarNombre">TU AVATAR</b><span id="mpAvatarRopa">Crea tu avatar antes de entrar en la sala</span></div>
         </div>
         <button class="btn avatar" id="btnMpAvatar" type="button">🧑 MI AVATAR</button>
-        <label class="mp-etiqueta" for="mpNombre" id="mpEtiquetaNombre">TU NOMBRE EN LA SALA</label>
-        <input class="mp-input" id="mpNombre" type="text" maxlength="14" placeholder="Escribe tu nombre" autocomplete="off" />
         <button class="btn prim" id="btnMpCrear" type="button">CREAR SALA</button>
         <div class="mp-separador" id="mpSeparador">O ÚNETE A UNA SALA</div>
-        <label class="mp-etiqueta" for="mpCodigoInput">CÓDIGO DE LA SALA</label>
+        <label class="mp-etiqueta" for="mpCodigoInput" id="mpEtiquetaCodigo">CÓDIGO DE LA SALA</label>
         <input class="mp-input codigo" id="mpCodigoInput" type="text" maxlength="6" placeholder="ABC123" autocomplete="off" autocapitalize="characters" />
         <button class="btn cel" id="btnMpUnirme" type="button">UNIRME CON CÓDIGO</button>
+        <a class="btn whatsapp oculto" id="btnMpPedirInvitacion" href="https://wa.me/?text=Hola%2C%20el%20enlace%20de%20la%20sala%20ya%20no%20funciona.%20%C2%BFMe%20env%C3%ADas%20una%20invitaci%C3%B3n%20nueva%20para%20jugar%3F" target="_blank" rel="noopener">📲 PEDIR OTRA INVITACIÓN</a>
         <button class="btn osc oculto" id="btnMpCrearPropia" type="button" style="font-size:17px;min-height:48px">CREAR MI PROPIA SALA</button>
         <p id="mpPrivacidad" style="font-size:12.5px;font-weight:500;opacity:.85;line-height:1.4;margin:12px 0 0">Tu foto se procesa en tu dispositivo y no se sube a ningún servidor. Solo se comparte una miniatura de tu avatar con las personas de tu sala cuando entras en multijugador. En la sala podrás pulsar <b>🎙️ ACTIVAR AUDIO</b> para hablar por voz con tu equipo: la voz va directa entre vosotros y no se graba ni se guarda. Sin registro ni contraseña.</p>
       </div>
@@ -527,7 +555,7 @@ body.tactil .tecla{display:none}
   <div class="overlay oculto" id="ovAvatar">
     <div class="card ancha">
       <h2>MI AVATAR</h2>
-      <p>Crea tu avatar como el de Adrián: tu nombre, tu foto recortada a medio cuerpo y ropa de lujo. Toca las opciones y mira cómo cambia al momento.</p>
+      <p>Crea tu avatar como el de Adrián: tu nombre, tu foto recortada a medio cuerpo y ropa Gucci, Louis Vuitton, Chanel, Philipp Plein o Amiri. Toca las opciones y mira cómo cambia al momento.</p>
       <div class="avatar-grid">
         <div class="avatar-previa">
           <canvas id="avatarPrevia" width="360" height="520" role="img" aria-label="Vista previa de tu avatar"></canvas>
@@ -537,8 +565,8 @@ body.tactil .tecla{display:none}
           <label class="mp-etiqueta" for="avatarNombre">TU NOMBRE</label>
           <input class="mp-input" id="avatarNombre" type="text" maxlength="14" placeholder="Escribe tu nombre" autocomplete="off" />
           <div class="avatar-seccion">TU FOTO</div>
-          <input id="avatarFotoInput" type="file" accept="image/*" class="oculto" />
-          <button class="btn cel" id="btnAvatarFoto" type="button">📷 SUBIR MI FOTO</button>
+          <input id="avatarFotoInput" class="input-foto" type="file" accept="image/*,.heic,.heif" />
+          <label class="btn cel foto" id="btnAvatarFoto" for="avatarFotoInput">📷 SUBIR MI FOTO</label>
           <button class="btn osc oculto" id="btnAvatarQuitarFoto" type="button" style="font-size:16px;min-height:46px">QUITAR MI FOTO</button>
           <div class="avatar-ajustes oculto" id="avatarAjustes">
             <button type="button" id="btnAvatarAcercar">🔍＋<br />ACERCAR</button>
@@ -5209,8 +5237,10 @@ $("btnBorrar").addEventListener("click", clicUI(function () {
    - Nombre, foto recortada automáticamente a medio cuerpo (detección de
      cara del navegador si está disponible; si no, recorte inteligente
      de la zona superior del cuerpo) y vestuario de lujo elegible:
-     ropa Gucci / Chanel / Louis Vuitton / deportiva / de guerra,
-     zapatos, gorra, gafas de sol y peluca.
+     ropa Gucci / Louis Vuitton / Chanel / Philipp Plein / Amiri /
+     deportiva / de guerra, zapatos, gorra, gafas de sol y peluca.
+     El mismo editor va incrustado en la pantalla de invitación (?sala=)
+     para que el invitado entre directo sin escribir ningún código.
    - Todo el procesado de la foto es local: no se sube a ningún servidor.
      Solo viaja una miniatura comprimida a las personas de la sala
      cuando se entra en multijugador.
@@ -5218,24 +5248,31 @@ $("btnBorrar").addEventListener("click", clicUI(function () {
    ===================================================================== */
 var AVATAR_CLAVE = "adrian-zombis-avatar-v1";
 var AVATAR_OPCIONES = [
-  { grupo: "ropa", titulo: "ROPA", opciones: [
+  { grupo: "ropa", titulo: "ROPA DE MARCA", opciones: [
     { id: "gucci", nombre: "Gucci", color: "#c8a165" },
-    { id: "chanel", nombre: "Chanel", color: "#1a1a22" },
     { id: "louis", nombre: "Louis Vuitton", color: "#5a3519" },
+    { id: "chanel", nombre: "Chanel", color: "#f4efe6" },
+    { id: "plein", nombre: "Philipp Plein", color: "#17171c" },
+    { id: "amiri", nombre: "Amiri", color: "#3d6391" },
     { id: "deportiva", nombre: "Deportiva", color: "#2e7fc2" },
     { id: "guerra", nombre: "De guerra", color: "#4a5a34" }
   ]},
   { grupo: "zapatos", titulo: "ZAPATOS", opciones: [
     { id: "gucci", nombre: "Gucci", color: "#f2ede2" },
+    { id: "louis", nombre: "Louis Vuitton", color: "#5a3519" },
     { id: "chanel", nombre: "Chanel", color: "#1a1a22" },
+    { id: "plein", nombre: "Philipp Plein", color: "#17171c" },
+    { id: "amiri", nombre: "Amiri", color: "#3d6391" },
     { id: "deportivos", nombre: "Deportivos", color: "#ff5a3d" },
     { id: "botas", nombre: "Botas", color: "#4a2c17" }
   ]},
   { grupo: "gorra", titulo: "GORRA", opciones: [
     { id: "sin", nombre: "Sin gorra", color: "#7d7891" },
     { id: "gucci", nombre: "Gucci", color: "#c8a165" },
-    { id: "chanel", nombre: "Chanel", color: "#1a1a22" },
     { id: "louis", nombre: "Louis Vuitton", color: "#5a3519" },
+    { id: "chanel", nombre: "Chanel", color: "#f4efe6" },
+    { id: "plein", nombre: "Philipp Plein", color: "#17171c" },
+    { id: "amiri", nombre: "Amiri", color: "#3d6391" },
     { id: "deportiva", nombre: "Deportiva", color: "#e93323" }
   ]},
   { grupo: "gafas", titulo: "GAFAS DE SOL", opciones: [
@@ -5330,8 +5367,10 @@ function avatarSincronizarNombre(nombre) {
 /* ---------- Dibujo del avatar (lienzo 360 x 520) ---------- */
 var AVATAR_TELAS = {
   gucci:    { base: "#d9c39a", oscuro: "#8a6a3d", acento: "#a6192e", acento2: "#046a38", etiqueta: "GUCCI", pantalon: "#cbb489" },
-  chanel:   { base: "#1d1d26", oscuro: "#000000", acento: "#ffffff", acento2: "#c9a86a", etiqueta: "CHANEL", pantalon: "#14141c" },
+  chanel:   { base: "#f4efe6", oscuro: "#cfc6b4", acento: "#111116", acento2: "#c9a86a", etiqueta: "CHANEL", pantalon: "#14141c" },
   louis:    { base: "#5a3519", oscuro: "#3b2210", acento: "#e2b65c", acento2: "#ffc400", etiqueta: "LOUIS VUITTON", pantalon: "#3b2210" },
+  plein:    { base: "#1c1c24", oscuro: "#000000", acento: "#ffc400", acento2: "#ffd94a", etiqueta: "PHILIPP PLEIN", pantalon: "#101014" },
+  amiri:    { base: "#3d6391", oscuro: "#223c5c", acento: "#c8102e", acento2: "#f2ede2", etiqueta: "AMIRI", pantalon: "#2c4a73" },
   deportiva:{ base: "#2e7fc2", oscuro: "#174a78", acento: "#ffffff", acento2: "#e93323", etiqueta: "SPORT", pantalon: "#1c3f66" },
   guerra:   { base: "#55663c", oscuro: "#33401f", acento: "#8a9a5b", acento2: "#22291a", etiqueta: "COMANDO", pantalon: "#46543" + "0" }
 };
@@ -5344,28 +5383,86 @@ function avatarMotivos(ropa, x, y, w, h) {
   g.save();
   g.beginPath(); g.rect(x, y, w, h); g.clip();
   if (ropa === "gucci") {
-    g.fillStyle = "rgba(122,84,40,0.55)";
+    /* Monograma GG sobre beige Gucci + banda verde/roja/verde */
+    g.fillStyle = "rgba(122,84,40,0.62)";
     g.font = "900 17px 'Space Grotesk', Arial, sans-serif"; g.textAlign = "center";
     for (var gy = y + 16; gy < y + h; gy += 30)
       for (var gx = x + 14; gx < x + w; gx += 34) g.fillText("GG", gx + ((gy / 30 | 0) % 2) * 15, gy);
-    g.fillStyle = tela.acento; g.fillRect(x, y + h * 0.52, w, 7);
-    g.fillStyle = tela.acento2; g.fillRect(x, y + h * 0.52 + 7, w, 7);
+    g.fillStyle = tela.acento2; g.fillRect(x, y + h * 0.52, w, 6);
+    g.fillStyle = tela.acento; g.fillRect(x, y + h * 0.52 + 6, w, 8);
+    g.fillStyle = tela.acento2; g.fillRect(x, y + h * 0.52 + 14, w, 6);
   } else if (ropa === "chanel") {
-    g.strokeStyle = "rgba(255,255,255,0.20)"; g.lineWidth = 2;
-    for (var cx = x - h; cx < x + w; cx += 13) {
+    /* Tweed blanco y negro con hilo dorado + CC */
+    g.lineWidth = 2;
+    for (var cx = x - h; cx < x + w; cx += 12) {
+      g.strokeStyle = "rgba(17,17,22,0.28)";
       g.beginPath(); g.moveTo(cx, y + h); g.lineTo(cx + h, y); g.stroke();
+      g.strokeStyle = "rgba(201,168,106,0.45)";
       g.beginPath(); g.moveTo(cx, y); g.lineTo(cx + h, y + h); g.stroke();
     }
-    g.fillStyle = "rgba(255,255,255,0.9)";
+    g.fillStyle = "rgba(17,17,22,0.92)";
     g.font = "900 16px Georgia, serif"; g.textAlign = "center";
     for (var cy = y + 22; cy < y + h; cy += 44)
       for (var cx2 = x + 22; cx2 < x + w; cx2 += 52) g.fillText("CC", cx2 + ((cy / 44 | 0) % 2) * 24, cy);
   } else if (ropa === "louis") {
-    for (var ly = y + 14; ly < y + h; ly += 34)
-      for (var lx = x + 16; lx < x + w; lx += 38) {
-        if (((lx + ly) / 34 | 0) % 2) flor(g, lx, ly, 7, "rgba(226,182,92,0.95)");
+    /* Marrón LV: monograma LV, flores y diamantes dorados */
+    g.textAlign = "center"; g.textBaseline = "middle";
+    for (var ly = y + 17, filaL = 0; ly < y + h; ly += 34, filaL++)
+      for (var lx = x + 18, colL = 0; lx < x + w; lx += 38, colL++) {
+        var tipoL = (filaL + colL) % 3;
+        if (tipoL === 0) {
+          g.fillStyle = "rgba(226,182,92,0.98)";
+          g.font = "900 15px 'Space Grotesk', Arial, sans-serif";
+          g.fillText("LV", lx, ly);
+        } else if (tipoL === 1) flor(g, lx, ly, 7, "rgba(226,182,92,0.95)");
         else rombo(g, lx, ly, 8, "rgba(226,182,92,0.95)");
       }
+    g.textBaseline = "alphabetic";
+  } else if (ropa === "plein") {
+    /* Negro y dorado: calaveras, cristales y PP */
+    g.textAlign = "center"; g.textBaseline = "middle";
+    for (var py = y + 20, filaP = 0; py < y + h; py += 46, filaP++)
+      for (var px = x + 24, colP = 0; px < x + w; px += 54, colP++) {
+        var sx = px + (filaP % 2) * 24;
+        if ((filaP + colP) % 2 === 0) avatarCalavera(sx, py, 11, "#e8c766");
+        else {
+          g.fillStyle = "#ffd94a";
+          g.font = "900 16px 'Space Grotesk', Arial, sans-serif";
+          g.fillText("PP", sx, py);
+        }
+      }
+    g.fillStyle = "rgba(255,255,255,0.95)";
+    for (var py2 = y + 10; py2 < y + h; py2 += 23)
+      for (var px2 = x + 12; px2 < x + w; px2 += 27) {
+        g.beginPath();
+        g.moveTo(px2, py2 - 4); g.lineTo(px2 + 1.6, py2 - 1.6); g.lineTo(px2 + 4, py2);
+        g.lineTo(px2 + 1.6, py2 + 1.6); g.lineTo(px2, py2 + 4); g.lineTo(px2 - 1.6, py2 + 1.6);
+        g.lineTo(px2 - 4, py2); g.lineTo(px2 - 1.6, py2 - 1.6); g.closePath(); g.fill();
+      }
+    g.textBaseline = "alphabetic";
+  } else if (ropa === "amiri") {
+    /* Denim de lujo desgastado con paisley de pañuelo y MA */
+    g.strokeStyle = "rgba(255,255,255,0.10)"; g.lineWidth = 2;
+    for (var ax = x - h; ax < x + w; ax += 9) {
+      g.beginPath(); g.moveTo(ax, y + h); g.lineTo(ax + h * 0.5, y); g.stroke();
+    }
+    g.fillStyle = "rgba(255,255,255,0.20)";
+    for (var ay = y + 26; ay < y + h; ay += 52)
+      for (var ax2 = x + 30; ax2 < x + w; ax2 += 64) {
+        g.beginPath(); g.ellipse(ax2, ay, 20, 9, -0.3, 0, TAU); g.fill();
+      }
+    g.textAlign = "center"; g.textBaseline = "middle";
+    for (var ay2 = y + 20, filaA = 0; ay2 < y + h; ay2 += 44, filaA++)
+      for (var ax3 = x + 24, colA = 0; ax3 < x + w; ax3 += 52, colA++) {
+        var px3 = ax3 + (filaA % 2) * 22;
+        if ((filaA + colA) % 2 === 0) avatarPaisley(px3, ay2, 11);
+        else {
+          g.fillStyle = "rgba(242,237,226,0.95)";
+          g.font = "900 15px 'Space Grotesk', Arial, sans-serif";
+          g.fillText("MA", px3, ay2);
+        }
+      }
+    g.textBaseline = "alphabetic";
   } else if (ropa === "deportiva") {
     g.fillStyle = "rgba(255,255,255,0.85)";
     g.fillRect(x, y + h * 0.30, w, 8); g.fillRect(x, y + h * 0.30 + 12, w, 4);
@@ -5380,6 +5477,40 @@ function avatarMotivos(ropa, x, y, w, h) {
       g.fill();
     }
   }
+  g.restore();
+}
+function avatarCalavera(cx, cy, r, color) {
+  g.save();
+  g.beginPath(); g.ellipse(cx, cy - r * 0.15, r * 0.82, r * 0.95, 0, 0, TAU);
+  g.fillStyle = color; g.fill(); g.lineWidth = 2; g.strokeStyle = "#000"; g.stroke();
+  rrect(cx - r * 0.42, cy + r * 0.55, r * 0.84, r * 0.5, r * 0.16);
+  g.fillStyle = color; g.fill(); g.stroke();
+  g.fillStyle = "#000";
+  [-0.34, 0.34].forEach(function (dx) {
+    g.beginPath(); g.ellipse(cx + dx * r, cy - r * 0.18, r * 0.2, r * 0.26, 0, 0, TAU); g.fill();
+  });
+  g.beginPath();
+  g.moveTo(cx, cy + r * 0.12); g.lineTo(cx - r * 0.14, cy + r * 0.42); g.lineTo(cx + r * 0.14, cy + r * 0.42);
+  g.closePath(); g.fill();
+  g.strokeStyle = "#000"; g.lineWidth = 1.6;
+  [-0.22, 0, 0.22].forEach(function (dx) {
+    g.beginPath(); g.moveTo(cx + dx * r, cy + r * 0.62); g.lineTo(cx + dx * r, cy + r * 0.98); g.stroke();
+  });
+  g.restore();
+}
+function avatarPaisley(cx, cy, r) {
+  g.save();
+  g.beginPath();
+  g.moveTo(cx, cy - r);
+  g.bezierCurveTo(cx + r * 0.95, cy - r * 0.25, cx + r * 0.7, cy + r * 0.85, cx, cy + r * 0.85);
+  g.bezierCurveTo(cx - r * 0.7, cy + r * 0.85, cx - r * 0.95, cy - r * 0.25, cx, cy - r);
+  g.closePath();
+  g.fillStyle = "rgba(200,16,46,0.75)"; g.fill();
+  g.lineWidth = 2; g.strokeStyle = "#f2ede2"; g.stroke();
+  circulo(cx, cy + r * 0.18, r * 0.3);
+  g.fillStyle = "#f2ede2"; g.fill();
+  circulo(cx, cy + r * 0.18, r * 0.13);
+  g.fillStyle = "#c8102e"; g.fill();
   g.restore();
 }
 function avatarTelaRelleno(ropa, trazar, caja) {
@@ -5416,12 +5547,16 @@ function avatarDibujarZapato(cx, tipo) {
   g.quadraticCurveTo(cx + 38, y + 24, cx + 28, y + 24);
   g.closePath();
   var col = tipo === "chanel" ? ["#2a2a34", "#050508"] :
+    tipo === "plein" ? ["#26262f", "#000000"] :
+    tipo === "louis" ? ["#6a4326", "#3b2210"] :
+    tipo === "amiri" ? ["#4a74a8", "#223c5c"] :
     tipo === "deportivos" ? ["#ff7a4a", "#d92a1c"] :
     tipo === "botas" ? ["#5a3a20", "#2c1a0c"] : ["#ffffff", "#d9d4cc"];
   g.fillStyle = gradLin(0, y - 10, 0, y + 26, [0, col[0], 1, col[1]]); g.fill();
   g.lineWidth = 3.5; g.strokeStyle = "#000"; g.stroke();
   rrect(cx - 36, y + 17, 74, 9, 4);
-  g.fillStyle = tipo === "deportivos" ? "#ffffff" : tipo === "gucci" ? "#a6192e" : "#111116";
+  g.fillStyle = tipo === "deportivos" || tipo === "amiri" ? "#ffffff" :
+    tipo === "gucci" ? "#a6192e" : tipo === "plein" || tipo === "louis" ? "#ffc400" : "#111116";
   g.fill(); g.lineWidth = 2.5; g.stroke();
   g.textAlign = "center"; g.textBaseline = "middle";
   if (tipo === "gucci") {
@@ -5433,6 +5568,18 @@ function avatarDibujarZapato(cx, tipo) {
     g.fillStyle = "#ffffff"; g.font = "900 15px Georgia, serif";
     g.fillText("CC", cx, y + 5);
     g.fillStyle = "#ffffff"; g.fillRect(cx + 18, y - 8, 16, 14);
+  } else if (tipo === "louis") {
+    g.fillStyle = "#ffd94a"; g.font = "900 14px 'Space Grotesk', Arial, sans-serif";
+    g.fillText("LV", cx - 8, y + 5);
+    flor(g, cx + 18, y + 4, 6, "#e2b65c");
+  } else if (tipo === "plein") {
+    avatarCalavera(cx - 12, y + 3, 9, "#e8c766");
+    g.fillStyle = "#ffd94a"; g.font = "900 14px 'Space Grotesk', Arial, sans-serif";
+    g.fillText("PP", cx + 16, y + 5);
+  } else if (tipo === "amiri") {
+    g.fillStyle = "#c8102e"; g.fillRect(cx - 24, y + 8, 48, 5);
+    g.fillStyle = "#ffffff"; g.font = "900 14px 'Space Grotesk', Arial, sans-serif";
+    g.fillText("MA", cx, y + 1);
   } else if (tipo === "deportivos") {
     g.strokeStyle = "#ffffff"; g.lineWidth = 5; g.lineCap = "round";
     g.beginPath(); g.moveTo(cx - 22, y + 14); g.quadraticCurveTo(cx, y - 4, cx + 26, y + 8); g.stroke();
@@ -5486,7 +5633,7 @@ function avatarDibujarPeluca(tipo) {
 }
 function avatarDibujarGorra(tipo) {
   if (tipo === "sin") return;
-  var mapa = { gucci: "gucci", chanel: "chanel", louis: "louis", deportiva: "deportiva" };
+  var mapa = { gucci: "gucci", chanel: "chanel", louis: "louis", plein: "plein", amiri: "amiri", deportiva: "deportiva" };
   var ropa = mapa[tipo] || "louis";
   function copa() {
     g.beginPath();
@@ -5504,12 +5651,20 @@ function avatarDibujarGorra(tipo) {
   g.beginPath(); g.ellipse(180, 100, 92, 15, 0, 0, TAU);
   g.fillStyle = gradLin(88, 0, 272, 0, [0, "#2c1a0c", 0.5, "#5a3a20", 1, "#1c1108"]);
   if (tipo === "deportiva") g.fillStyle = gradLin(88, 0, 272, 0, [0, "#8f1408", 0.5, "#e93323", 1, "#8f1408"]);
+  if (tipo === "chanel") g.fillStyle = gradLin(88, 0, 272, 0, [0, "#050508", 0.5, "#2a2a34", 1, "#050508"]);
+  if (tipo === "plein") g.fillStyle = gradLin(88, 0, 272, 0, [0, "#000000", 0.5, "#3a2c08", 1, "#000000"]);
+  if (tipo === "amiri") g.fillStyle = gradLin(88, 0, 272, 0, [0, "#7a0a20", 0.5, "#c8102e", 1, "#7a0a20"]);
+  if (tipo === "gucci") g.fillStyle = gradLin(88, 0, 272, 0, [0, "#043d22", 0.5, "#046a38", 1, "#043d22"]);
   g.fill(); g.lineWidth = 3.5; g.stroke();
   g.textAlign = "center";
   g.font = "900 19px 'Space Grotesk', Arial, sans-serif";
-  var txt = tipo === "gucci" ? "GG" : tipo === "chanel" ? "CC" : tipo === "louis" ? "LV" : "★";
+  var txt = tipo === "gucci" ? "GG" : tipo === "chanel" ? "CC" : tipo === "louis" ? "LV" :
+    tipo === "plein" ? "PP" : tipo === "amiri" ? "MA" : "★";
   g.lineWidth = 4; g.strokeStyle = "#000"; g.strokeText(txt, 180, 76);
-  g.fillStyle = tipo === "chanel" ? "#ffffff" : "#ffd94a"; g.fillText(txt, 180, 76);
+  g.fillStyle = tipo === "chanel" ? "#111116" : tipo === "amiri" ? "#ffffff" : "#ffd94a";
+  g.fillText(txt, 180, 76);
+  if (tipo === "plein") avatarCalavera(226, 66, 10, "#e8c766");
+  if (tipo === "amiri") avatarPaisley(226, 66, 10);
 }
 function avatarDibujarGafas(tipo) {
   if (tipo === "sin") return;
@@ -5616,9 +5771,23 @@ function avatarDibujar(ctx, perfil, fotoImg, fotoRect) {
       if (perfil.ropa === "deportiva") g.fillStyle = gradLin(cx - 38, 0, cx + 38, 0, [0, "#2e5f96", 1, "#122c4c"]);
       g.fill();
       g.save(); pierna(); g.clip();
-      if (perfil.ropa === "louis" || perfil.ropa === "guerra") avatarMotivos(perfil.ropa, cx - 40, 366, 80, 128);
+      if (perfil.ropa === "louis" || perfil.ropa === "guerra" || perfil.ropa === "plein" || perfil.ropa === "amiri")
+        avatarMotivos(perfil.ropa, cx - 40, 366, 80, 128);
       if (perfil.ropa === "deportiva") { g.fillStyle = "#ffffff"; g.fillRect(cx + lado * 24 - 3, 368, 6, 124); }
-      if (perfil.ropa === "gucci") { g.fillStyle = "#a6192e"; g.fillRect(cx + lado * 24 - 3, 368, 6, 124); }
+      if (perfil.ropa === "gucci") {
+        g.fillStyle = "#046a38"; g.fillRect(cx + lado * 24 - 5, 368, 4, 124);
+        g.fillStyle = "#a6192e"; g.fillRect(cx + lado * 24 - 1, 368, 4, 124);
+        g.fillStyle = "#046a38"; g.fillRect(cx + lado * 24 + 3, 368, 4, 124);
+      }
+      if (perfil.ropa === "chanel") { g.fillStyle = "#f4efe6"; g.fillRect(cx + lado * 24 - 3, 368, 6, 124); }
+      if (perfil.ropa === "plein") { g.fillStyle = "#ffc400"; g.fillRect(cx + lado * 24 - 3, 368, 6, 124); }
+      if (perfil.ropa === "amiri") {
+        g.strokeStyle = "rgba(255,255,255,0.85)"; g.lineWidth = 3; g.lineCap = "round";
+        [408, 446].forEach(function (ry) {
+          g.beginPath(); g.moveTo(cx - 18, ry); g.lineTo(cx + 16, ry - 4); g.stroke();
+          g.beginPath(); g.moveTo(cx - 12, ry + 7); g.lineTo(cx + 20, ry + 3); g.stroke();
+        });
+      }
       g.restore();
       pierna(); g.lineWidth = 3.5; g.strokeStyle = "#000"; g.stroke();
     });
@@ -5659,17 +5828,45 @@ function avatarDibujar(ctx, perfil, fotoImg, fotoRect) {
     g.fill(); g.lineWidth = 3; g.strokeStyle = "#000"; g.stroke();
     g.strokeStyle = tela.acento2; g.lineWidth = 4;
     g.beginPath(); g.moveTo(180, 306); g.lineTo(180, 386); g.stroke();
-    /* Cadena de oro */
+    if (perfil.ropa === "amiri") {
+      /* Pañuelo paisley al cuello */
+      g.beginPath();
+      g.moveTo(144, 238); g.lineTo(216, 238); g.lineTo(180, 298); g.closePath();
+      g.fillStyle = "#a50d28"; g.fill(); g.lineWidth = 3; g.strokeStyle = "#000"; g.stroke();
+      avatarPaisley(164, 256, 9); avatarPaisley(196, 256, 9); avatarPaisley(180, 278, 9);
+    }
+    if (perfil.ropa === "gucci") {
+      /* Banda verde/roja en el escote */
+      g.fillStyle = "#046a38"; g.fillRect(168, 244, 8, 58);
+      g.fillStyle = "#a6192e"; g.fillRect(176, 244, 8, 58);
+      g.fillStyle = "#046a38"; g.fillRect(184, 244, 8, 58);
+    }
+    /* Cadena de oro (con perlas si es Chanel) */
     g.strokeStyle = "#ffd34a"; g.lineWidth = 4;
     g.beginPath(); g.arc(180, 244, 27, 0.35, Math.PI - 0.35); g.stroke();
-    circulo(180, 274, 8); g.fillStyle = "#ffc400"; g.fill(); g.lineWidth = 2.5; g.strokeStyle = "#000"; g.stroke();
+    if (perfil.ropa === "chanel") {
+      for (var pi = 0; pi <= 10; pi++) {
+        var pa = 0.35 + (Math.PI - 0.7) * pi / 10;
+        circulo(180 + Math.cos(pa) * 37, 244 + Math.sin(pa) * 37, 4.6);
+        g.fillStyle = "#ffffff"; g.fill(); g.lineWidth = 1.8; g.strokeStyle = "#8a7a5a"; g.stroke();
+      }
+    }
+    circulo(180, 274, 10); g.fillStyle = "#ffc400"; g.fill(); g.lineWidth = 2.5; g.strokeStyle = "#000"; g.stroke();
+    g.fillStyle = "#3a2008"; g.font = "900 9px 'Space Grotesk', Arial, sans-serif";
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText(perfil.ropa === "gucci" ? "GG" : perfil.ropa === "chanel" ? "CC" :
+      perfil.ropa === "louis" ? "LV" : perfil.ropa === "plein" ? "PP" :
+      perfil.ropa === "amiri" ? "MA" : "★", 180, 275);
+    g.textBaseline = "alphabetic";
+    if (perfil.ropa === "plein") avatarCalavera(180, 302, 15, "#e8c766");
     /* Etiqueta de marca legible en el pecho */
-    rrect(112, 322, 136, 30, 9);
-    g.fillStyle = perfil.ropa === "chanel" ? "#ffffff" : "#120c06"; g.fill();
+    rrect(102, 322, 156, 30, 9);
+    g.fillStyle = perfil.ropa === "chanel" ? "#111116" :
+      perfil.ropa === "amiri" ? "#16283f" : "#120c06"; g.fill();
     g.lineWidth = 3; g.strokeStyle = tela.acento2; g.stroke();
     g.textAlign = "center"; g.textBaseline = "middle";
-    g.font = "900 " + (tela.etiqueta.length > 8 ? 16 : 20) + "px 'Space Grotesk', Arial, sans-serif";
-    g.fillStyle = perfil.ropa === "chanel" ? "#111116" : "#ffd94a";
+    g.font = "900 " + (tela.etiqueta.length > 11 ? 14.5 : tela.etiqueta.length > 8 ? 16 : 20) + "px 'Space Grotesk', Arial, sans-serif";
+    g.fillStyle = perfil.ropa === "amiri" ? "#ffffff" : "#ffd94a";
     g.fillText(tela.etiqueta, 180, 338);
     g.textBaseline = "alphabetic";
     /* Cinturón con hebilla */
@@ -5678,7 +5875,9 @@ function avatarDibujar(ctx, perfil, fotoImg, fotoRect) {
     rrect(158, 377, 44, 24, 6);
     g.fillStyle = gradLin(0, 377, 0, 401, [0, "#fff3b0", 0.5, "#ffc400", 1, "#a36d00"]); g.fill(); g.stroke();
     g.fillStyle = "#3a2008"; g.font = "900 14px 'Space Grotesk', Arial, sans-serif"; g.textAlign = "center";
-    g.fillText(perfil.ropa === "gucci" ? "GG" : perfil.ropa === "chanel" ? "CC" : perfil.ropa === "louis" ? "LV" : "★", 180, 394);
+    g.fillText(perfil.ropa === "gucci" ? "GG" : perfil.ropa === "chanel" ? "CC" :
+      perfil.ropa === "louis" ? "LV" : perfil.ropa === "plein" ? "PP" :
+      perfil.ropa === "amiri" ? "MA" : "★", 180, 394);
     /* Inicial si no hay foto */
     if (!fotoImg) {
       var inicial = (perfil.nombre || "?").trim().charAt(0).toUpperCase() || "?";
@@ -5751,7 +5950,7 @@ function avatarRefrescarMenu() {
   if ($("mpAvatarNombre")) $("mpAvatarNombre").textContent = nombre;
   if ($("mpAvatarRopa")) $("mpAvatarRopa").textContent = avatarGuardado ? resumen : "Crea tu avatar antes de entrar en la sala";
   var inp = $("mpNombre");
-  if (inp && p.nombre && !MP.activo) inp.value = p.nombre;
+  if (inp && p.nombre && !MP.activo && !inp.value) inp.value = p.nombre;
 }
 
 /* ---------- Recorte automático a medio cuerpo ---------- */
@@ -5800,61 +5999,112 @@ function avatarMiniatura(fuente, recorte) {
   return mini;
 }
 
-/* ---------- Editor de avatar ---------- */
+/* ---------- Editor de avatar (menú y pantalla de invitación) ----------
+   El mismo borrador (avatarEdit + foto + recorte) alimenta el editor
+   «MI AVATAR» y la pantalla «¡TE HAN INVITADO!»: nombre, vista previa
+   grande, botón de foto y selector de ropa en una sola pantalla. */
 var avatarEdit = null;          // perfil en edición
 var avatarFuente = null;        // imagen original subida (o la foto guardada)
 var avatarRecorte = null;       // { zoom, dy, cara, guardada }
 var avatarVuelta = "ovInicio";  // pantalla a la que volver
+var invBorradorActivo = false;  // el invitado ya tiene su borrador en pantalla
 function avatarEstado(txt, tipo) {
-  var e = $("avatarEstado");
-  e.textContent = txt || "";
-  e.className = tipo || "";
+  ["avatarEstado", "invFotoEstado"].forEach(function (id) {
+    var e = $(id); if (!e) return;
+    e.textContent = txt || "";
+    e.className = tipo || "";
+  });
 }
 function avatarPintarPrevia() {
   if (!avatarEdit) return;
-  var c = $("avatarPrevia"), ctx = c.getContext("2d");
-  ctx.clearRect(0, 0, c.width, c.height);
   var rect = avatarFuente ? avatarRectRecorte(avatarFuente, avatarRecorte) : null;
-  avatarDibujar(ctx, avatarEdit, avatarFuente, rect);
-  $("avatarPreviaNombre").textContent = avatarEdit.nombre || "TU NOMBRE";
-  $("btnAvatarQuitarFoto").classList.toggle("oculto", !avatarFuente);
-  $("avatarAjustes").classList.toggle("oculto", !avatarFuente);
+  [["avatarPrevia", "avatarPreviaNombre"], ["invAvatarPrevia", "invAvatarPreviaNombre"]]
+    .forEach(function (par) {
+      var c = $(par[0]); if (!c) return;
+      var ctx = c.getContext("2d");
+      ctx.clearRect(0, 0, c.width, c.height);
+      avatarDibujar(ctx, avatarEdit, avatarFuente, rect);
+      var n = $(par[1]);
+      if (n) n.textContent = avatarEdit.nombre || "TU NOMBRE";
+    });
+  ["btnAvatarQuitarFoto", "btnInvQuitarFoto", "avatarAjustes", "invAjustes"]
+    .forEach(function (id) {
+      var e = $(id);
+      if (e) e.classList.toggle("oculto", !avatarFuente);
+    });
 }
 function avatarPintarOpciones() {
-  var cont = $("avatarGrupos");
-  cont.innerHTML = "";
-  AVATAR_OPCIONES.forEach(function (seccion) {
-    var titulo = document.createElement("div");
-    titulo.className = "avatar-seccion";
-    titulo.textContent = seccion.titulo;
-    cont.appendChild(titulo);
-    var fila = document.createElement("div");
-    fila.className = "avatar-opciones";
-    seccion.opciones.forEach(function (op) {
-      var b = document.createElement("button");
-      b.type = "button";
-      b.className = "opcion" + (avatarEdit[seccion.grupo] === op.id ? " activa" : "");
-      b.setAttribute("aria-pressed", avatarEdit[seccion.grupo] === op.id ? "true" : "false");
-      var punto = document.createElement("i");
-      punto.style.background = op.color;
-      b.appendChild(punto);
-      b.appendChild(document.createTextNode(op.nombre));
-      b.addEventListener("click", function () {
-        iniciarAudio(); sfx("clic");
-        avatarEdit[seccion.grupo] = op.id;
-        avatarPintarOpciones();
-        avatarPintarPrevia();
+  if (!avatarEdit) return;
+  ["avatarGrupos", "invAvatarGrupos"].forEach(function (idCont) {
+    var cont = $(idCont); if (!cont) return;
+    cont.innerHTML = "";
+    AVATAR_OPCIONES.forEach(function (seccion) {
+      var titulo = document.createElement("div");
+      titulo.className = "avatar-seccion";
+      titulo.textContent = seccion.titulo;
+      cont.appendChild(titulo);
+      var fila = document.createElement("div");
+      fila.className = "avatar-opciones";
+      fila.dataset.grupo = seccion.grupo;
+      seccion.opciones.forEach(function (op) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "opcion" + (avatarEdit[seccion.grupo] === op.id ? " activa" : "");
+        b.setAttribute("aria-pressed", avatarEdit[seccion.grupo] === op.id ? "true" : "false");
+        b.dataset.grupo = seccion.grupo;
+        b.dataset.opcion = op.id;
+        var punto = document.createElement("i");
+        punto.style.background = op.color;
+        b.appendChild(punto);
+        b.appendChild(document.createTextNode(op.nombre));
+        b.addEventListener("click", function () {
+          iniciarAudio(); sfx("clic");
+          avatarEdit[seccion.grupo] = op.id;
+          avatarPintarOpciones();
+          avatarPintarPrevia();
+        });
+        fila.appendChild(b);
       });
-      fila.appendChild(b);
+      cont.appendChild(fila);
     });
-    cont.appendChild(fila);
   });
 }
-function avatarAbrir(vuelta) {
-  avatarVuelta = vuelta || "ovInicio";
+function avatarCargarFotoGuardada() {
+  if (!avatarEdit || !avatarEdit.foto || avatarFuente) return;
+  var img = new Image();
+  img.onload = function () {
+    if (!avatarEdit || avatarFuente) return;
+    avatarFuente = img;
+    avatarRecorte = { zoom: 1, dy: 0, cara: null, guardada: true };
+    avatarPintarPrevia();
+  };
+  img.src = avatarEdit.foto;
+}
+/* Borrador del invitado: nombre y avatar guardados se ponen solos,
+   para entrar con un solo toque si ya los tiene. */
+function avatarIniciarBorradorInvitado() {
+  if (invBorradorActivo && avatarEdit) { avatarPintarOpciones(); avatarPintarPrevia(); return; }
+  invBorradorActivo = true;
   avatarEdit = avatarSanear(avatarActual());
   avatarFuente = null;
   avatarRecorte = { zoom: 1, dy: 0, cara: null, guardada: true };
+  var inp = $("mpNombre");
+  if (inp && avatarEdit.nombre && !inp.value) inp.value = avatarEdit.nombre;
+  if (inp && inp.value) avatarEdit.nombre = mpNombreLimpio(inp.value) || avatarEdit.nombre;
+  avatarPintarOpciones();
+  avatarPintarPrevia();
+  avatarCargarFotoGuardada();
+  avatarEstado(avatarGuardado && avatarGuardado.nombre
+    ? "Tu avatar ya está listo: cambia la foto o la ropa si quieres y pulsa ENTRAR A LA SALA."
+    : "Sube tu foto si quieres, elige tu ropa de marca y pulsa ENTRAR A LA SALA.", "ok");
+}
+function avatarAbrir(vuelta) {
+  avatarVuelta = vuelta || "ovInicio";
+  if (!(invBorradorActivo && avatarEdit)) {
+    avatarEdit = avatarSanear(avatarActual());
+    avatarFuente = null;
+    avatarRecorte = { zoom: 1, dy: 0, cara: null, guardada: true };
+  }
   $("avatarNombre").value = avatarEdit.nombre || "";
   $("avatarFotoInput").value = "";
   avatarEstado(avatarGuardado
@@ -5863,19 +6113,12 @@ function avatarAbrir(vuelta) {
   avatarPintarOpciones();
   avatarPintarPrevia();
   mostrarOverlay("ovAvatar");
-  if (avatarEdit.foto) {
-    var img = new Image();
-    img.onload = function () {
-      if (!avatarEdit || $("ovAvatar").classList.contains("oculto")) return;
-      avatarFuente = img;
-      avatarRecorte = { zoom: 1, dy: 0, cara: null, guardada: true };
-      avatarPintarPrevia();
-    };
-    img.src = avatarEdit.foto;
-  }
+  avatarCargarFotoGuardada();
 }
 function avatarCerrar() {
   avatarRefrescarMenu();
+  avatarPintarOpciones();
+  avatarPintarPrevia();
   if (avatarVuelta === "ovMulti") { mostrarOverlay("ovMulti"); mpPintarSala(); }
   else { refrescarMenu(); mostrarOverlay("ovInicio"); }
 }
@@ -5894,32 +6137,57 @@ function avatarDetectarCara(fuente) {
     } catch (e) { resolver(null); }
   });
 }
+/* Fotos de móvil: JPG, PNG, WebP y también HEIC/HEIF si el navegador
+   sabe abrirlas. Algunos Android entregan el archivo sin tipo MIME. */
+function avatarArchivoEsImagen(file) {
+  var tipo = String(file.type || "").toLowerCase();
+  if (tipo.indexOf("image/") === 0) return true;
+  return /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(file.name || "");
+}
+/* Las fotos de móvil pueden ser enormes: se reducen en el dispositivo
+   para recortar sin que el navegador se quede sin memoria. */
+function avatarReducirFuente(fuente) {
+  try {
+    var iw = fuente.naturalWidth || fuente.width, ih = fuente.naturalHeight || fuente.height;
+    if (!iw || !ih) return null;
+    var max = 1600;
+    if (Math.max(iw, ih) <= max) return fuente;
+    var esc = max / Math.max(iw, ih);
+    var c = crearLienzo(Math.max(1, Math.round(iw * esc)), Math.max(1, Math.round(ih * esc)));
+    c.getContext("2d").drawImage(fuente, 0, 0, c.width, c.height);
+    return c;
+  } catch (e) { return fuente; }
+}
 function avatarFotoElegida(file) {
   if (!file) return;
-  if (!/^image\//.test(file.type || "")) {
-    avatarEstado("Ese archivo no es una imagen. Elige una foto de tu galería.", "error");
+  if (!avatarEdit) avatarIniciarBorradorInvitado();
+  if (!avatarArchivoEsImagen(file)) {
+    avatarEstado("Ese archivo no es una imagen. Elige una foto JPG, PNG o WebP de tu galería; puedes seguir jugando sin foto.", "error");
     return;
   }
   avatarEstado("Recortando tu foto a medio cuerpo en tu dispositivo…");
-  function lista(fuente) {
+  function fallo() {
+    avatarEstado("No se ha podido leer esa foto. Prueba con otra imagen JPG, PNG o WebP; puedes seguir jugando sin foto.", "error");
+  }
+  function lista(fuenteCruda) {
+    var fuente = avatarReducirFuente(fuenteCruda);
+    if (!fuente) { fallo(); return; }
     avatarDetectarCara(fuente).then(function (cara) {
       avatarFuente = fuente;
       avatarRecorte = { zoom: 1, dy: 0, cara: cara, guardada: false };
       avatarPintarPrevia();
       avatarEstado(cara
-        ? "✓ Cara detectada: tu foto ya está recortada a medio cuerpo. Si quieres, ajústala con ACERCAR / ALEJAR y FOTO ARRIBA / ABAJO."
-        : "✓ Foto recortada automáticamente a medio cuerpo. Si quieres, ajústala con ACERCAR / ALEJAR y FOTO ARRIBA / ABAJO.", "ok");
+        ? "✓ Tu foto ya se ve en tu avatar, recortada a medio cuerpo. Ajústala con ACERCAR / ALEJAR y FOTO ARRIBA / ABAJO si quieres."
+        : "✓ Tu foto ya se ve en tu avatar, recortada automáticamente a medio cuerpo. Ajústala con ACERCAR / ALEJAR y FOTO ARRIBA / ABAJO si quieres.", "ok");
       sfx("desbloqueo");
     });
   }
   function conImagen() {
-    var url = URL.createObjectURL(file);
+    var url = null;
+    try { url = URL.createObjectURL(file); } catch (e) { fallo(); return; }
     var img = new Image();
     img.onload = function () { lista(img); };
-    img.onerror = function () {
-      URL.revokeObjectURL(url);
-      avatarEstado("No se ha podido abrir esa foto. Prueba con otra imagen.", "error");
-    };
+    img.onerror = function () { URL.revokeObjectURL(url); fallo(); };
     img.src = url;
   }
   if (window.createImageBitmap) {
@@ -5928,13 +6196,11 @@ function avatarFotoElegida(file) {
     } catch (e) { conImagen(); }
   } else conImagen();
 }
-function avatarGuardar() {
-  var nombre = String($("avatarNombre").value || "").replace(/[<>&"']/g, "").trim().slice(0, 14);
-  if (!nombre) {
-    avatarEstado("Escribe primero tu nombre para que tus amigos te reconozcan.", "error");
-    $("avatarNombre").focus();
-    return;
-  }
+/* Guarda el borrador (nombre, foto y ropa) en el dispositivo.
+   Devuelve { perfil, guardado }: si no hay espacio, el avatar sigue
+   valiendo para esta partida y se avisa, sin bloquear la entrada. */
+function avatarGuardarBorrador(nombre) {
+  if (!avatarEdit) avatarEdit = avatarSanear(avatarActual());
   avatarEdit.nombre = nombre;
   var perfil = avatarSanear(avatarEdit);
   if (avatarFuente) {
@@ -5942,41 +6208,47 @@ function avatarGuardar() {
       perfil.foto = avatarHornearFoto(avatarFuente, avatarRecorte, 264, 384, 0.82);
       perfil.fotoMini = avatarMiniatura(avatarFuente, avatarRecorte);
     } catch (e) {
-      avatarEstado("No se ha podido procesar la foto. Prueba con otra imagen.", "error");
-      return;
+      perfil.foto = null; perfil.fotoMini = null;
+      avatarEstado("No se ha podido procesar la foto: se guarda tu avatar sin foto. Puedes seguir jugando.", "error");
     }
-  } else {
-    perfil.foto = null;
-    perfil.fotoMini = null;
+  } else if (!avatarEdit.foto) {
+    perfil.foto = null; perfil.fotoMini = null;
   }
-  if (!avatarPersistir(perfil)) {
+  var guardado = avatarPersistir(perfil);
+  if (!guardado && avatarFuente && perfil.foto) {
     /* Sin espacio: se reintenta con la foto más pequeña */
-    if (avatarFuente) {
+    try {
       perfil.foto = avatarHornearFoto(avatarFuente, avatarRecorte, 176, 256, 0.7);
       perfil.fotoMini = avatarMiniatura(avatarFuente, avatarRecorte);
-    }
-    if (!avatarPersistir(perfil)) {
-      avatarEstado("No hay espacio en este dispositivo para guardar el avatar. Quita la foto o libera espacio y vuelve a intentarlo.", "error");
-      return;
-    }
+    } catch (e) {}
+    guardado = avatarPersistir(perfil);
   }
+  if (!guardado) avatarGuardado = perfil; // vale para esta partida aunque no quepa guardado
   avatarEdit = avatarSanear(perfil);
   avatarLimpiarCache();
   avatarRefrescarMenu();
+  avatarPintarOpciones();
+  avatarPintarPrevia();
+  if (typeof mpEnviarPerfilSiEnSala === "function") mpEnviarPerfilSiEnSala();
+  return { perfil: perfil, guardado: guardado };
+}
+function avatarGuardar() {
+  var nombre = String($("avatarNombre").value || "").replace(/[<>&"']/g, "").trim().slice(0, 14);
+  if (!nombre) {
+    avatarEstado("Escribe primero tu nombre para que tus amigos te reconozcan.", "error");
+    $("avatarNombre").focus();
+    return;
+  }
+  var res = avatarGuardarBorrador(nombre);
+  if (!res.guardado) {
+    avatarEstado("No hay espacio en este dispositivo para guardar el avatar. Quita la foto o libera espacio y vuelve a intentarlo.", "error");
+    return;
+  }
   sfx("desbloqueo");
-  toast("✓ Avatar guardado: " + perfil.nombre + " · " + avatarResumenRopa(perfil));
+  toast("✓ Avatar guardado: " + res.perfil.nombre + " · " + avatarResumenRopa(res.perfil));
   avatarCerrar();
 }
-$("btnAvatar").addEventListener("click", clicUI(function () { avatarAbrir("ovInicio"); }));
-$("btnMpAvatar").addEventListener("click", clicUI(function () { avatarAbrir("ovMulti"); }));
-$("btnAvatarVolver").addEventListener("click", clicUI(avatarCerrar));
-$("btnAvatarGuardar").addEventListener("click", clicUI(avatarGuardar));
-$("btnAvatarFoto").addEventListener("click", function () { iniciarAudio(); $("avatarFotoInput").click(); });
-$("avatarFotoInput").addEventListener("change", function (e) {
-  avatarFotoElegida(e.target.files && e.target.files[0]);
-  e.target.value = "";
-});
-$("btnAvatarQuitarFoto").addEventListener("click", clicUI(function () {
+function avatarQuitarFoto() {
   avatarFuente = null;
   avatarRecorte = { zoom: 1, dy: 0, cara: null, guardada: true };
   if (avatarEdit) { avatarEdit.foto = null; avatarEdit.fotoMini = null; }
@@ -5988,10 +6260,30 @@ $("btnAvatarQuitarFoto").addEventListener("click", clicUI(function () {
     avatarRefrescarMenu();
   }
   avatarPintarPrevia();
-  avatarEstado("Foto quitada. Tu nombre y tu ropa se quedan como están; pulsa GUARDAR AVATAR para confirmar el resto de cambios.", "ok");
-}));
+  avatarEstado("Foto quitada. Tu nombre y tu ropa se quedan como están.", "ok");
+}
+$("btnAvatar").addEventListener("click", clicUI(function () { avatarAbrir("ovInicio"); }));
+$("btnMpAvatar").addEventListener("click", clicUI(function () { avatarAbrir("ovMulti"); }));
+$("btnAvatarVolver").addEventListener("click", clicUI(avatarCerrar));
+$("btnAvatarGuardar").addEventListener("click", clicUI(avatarGuardar));
+/* La etiqueta abre la galería de forma nativa en móvil y ordenador;
+   aquí solo se desbloquea el audio, sin forzar un segundo clic. */
+$("btnAvatarFoto").addEventListener("click", function () { iniciarAudio(); });
+$("btnInvFoto").addEventListener("click", function () { iniciarAudio(); });
+$("avatarFotoInput").addEventListener("change", function (e) {
+  avatarFotoElegida(e.target.files && e.target.files[0]);
+  e.target.value = "";
+});
+$("invFotoInput").addEventListener("change", function (e) {
+  avatarFotoElegida(e.target.files && e.target.files[0]);
+  e.target.value = "";
+});
+$("btnAvatarQuitarFoto").addEventListener("click", clicUI(avatarQuitarFoto));
+$("btnInvQuitarFoto").addEventListener("click", clicUI(avatarQuitarFoto));
 $("avatarNombre").addEventListener("input", function (e) {
   if (avatarEdit) { avatarEdit.nombre = e.target.value.trim().slice(0, 14); avatarPintarPrevia(); }
+  var inp = $("mpNombre");
+  if (inp) inp.value = e.target.value;
 });
 function avatarAjustar(dZoom, dDy) {
   if (!avatarFuente || !avatarRecorte) return;
@@ -6003,6 +6295,10 @@ $("btnAvatarAcercar").addEventListener("click", clicUI(function () { avatarAjust
 $("btnAvatarAlejar").addEventListener("click", clicUI(function () { avatarAjustar(-0.12, 0); }));
 $("btnAvatarSubir").addEventListener("click", clicUI(function () { avatarAjustar(0, 0.05); }));
 $("btnAvatarBajar").addEventListener("click", clicUI(function () { avatarAjustar(0, -0.05); }));
+$("btnInvAcercar").addEventListener("click", clicUI(function () { avatarAjustar(0.12, 0); }));
+$("btnInvAlejar").addEventListener("click", clicUI(function () { avatarAjustar(-0.12, 0); }));
+$("btnInvSubir").addEventListener("click", clicUI(function () { avatarAjustar(0, 0.05); }));
+$("btnInvBajar").addEventListener("click", clicUI(function () { avatarAjustar(0, -0.05); }));
 
 
 /* =====================================================================
@@ -6087,6 +6383,7 @@ var MP_MAX = 4;
 var MP_URL_PUBLICA = "https://rocamoraadrian.github.io/adrian-contra-zombis/";
 var MP_CODIGO_INVITACION = "";
 var mpModoInvitacion = false;
+var mpFalloInvitacion = false; // la sala invitada ya no existe / está llena
 
 function mpEnlaceInvitacion(codigo) {
   return MP_URL_PUBLICA + "?sala=" + encodeURIComponent(codigo || MP.codigo);
@@ -6094,11 +6391,10 @@ function mpEnlaceInvitacion(codigo) {
 function mpMensajeInvitacion(codigo) {
   codigo = codigo || MP.codigo;
   return "🧟 Te invito a jugar conmigo a Adrián contra los zombis.\n\n" +
-    "Toca este enlace y entra directo a mi sala, sin registrarte ni instalar nada:\n" +
+    "Toca este enlace: pon tu nombre, elige tu avatar y tu ropa, sube tu foto si quieres y pulsa ENTRAR A LA SALA. Entras directo a mi sala, sin código, sin registrarte y sin instalar nada:\n" +
     mpEnlaceInvitacion(codigo) + "\n\n" +
-    "Código de la sala: " + codigo + "\n\n" +
     "Si el enlace no te abre el juego, entra en " + MP_URL_PUBLICA +
-    " pulsa MULTIJUGADOR y escribe el código.";
+    " pulsa MULTIJUGADOR y escribe este código: " + codigo;
 }
 function mpCodigoDeURL() {
   var crudo = "";
@@ -6181,25 +6477,32 @@ function mpAbrirPantalla() {
   if (inp && !MP.activo && !inp.value && !mpModoInvitacion) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 60);
 }
 /* Pantalla de unirse según se llegue por enlace de invitación (?sala=)
-   o a mano desde el menú. En modo invitación: código ya puesto, nombre
-   opcional y botón grande de entrar, sin registro de ningún tipo. */
+   o a mano desde el menú. En modo invitación NO se ve ningún campo de
+   código: el enlace ya lleva la sala guardada por dentro. Una sola
+   pantalla con nombre, avatar grande, foto, ropa y botón de entrar.
+   La entrada manual con código queda solo en MULTIJUGADOR. */
 function mpPintarInvitacion() {
   var inv = mpModoInvitacion && !MP.activo;
   $("mpTitulo").textContent = inv ? "¡TE HAN INVITADO!" : "MULTIJUGADOR";
   $("mpIntro").classList.toggle("oculto", inv);
   $("mpBannerInvitacion").classList.toggle("oculto", !inv);
+  $("mpInvitado").classList.toggle("oculto", !inv);
   $("mpAvatarFila").classList.toggle("oculto", inv);
   $("btnMpAvatar").classList.toggle("oculto", inv);
   $("btnMpCrear").classList.toggle("oculto", inv);
   $("mpSeparador").classList.toggle("oculto", inv);
+  $("mpEtiquetaCodigo").classList.toggle("oculto", inv);
+  $("mpCodigoInput").classList.toggle("oculto", inv);
   $("mpPrivacidad").classList.toggle("oculto", inv);
   $("btnMpCrearPropia").classList.toggle("oculto", !inv);
-  $("mpEtiquetaNombre").textContent = inv ? "TU NOMBRE (OPCIONAL)" : "TU NOMBRE EN LA SALA";
-  $("mpNombre").placeholder = inv ? "Tu nombre (opcional)" : "Escribe tu nombre";
+  $("btnMpPedirInvitacion").classList.toggle("oculto", !(inv && mpFalloInvitacion));
+  $("mpEtiquetaNombre").textContent = inv ? "TU NOMBRE" : "TU NOMBRE EN LA SALA";
+  $("mpNombre").placeholder = "Escribe tu nombre";
   var b = $("btnMpUnirme");
   b.textContent = inv ? "▶ ENTRAR A LA SALA" : "UNIRME CON CÓDIGO";
   b.className = inv ? "btn entrar-sala" : "btn cel";
   $("btnMpVolver").textContent = inv ? "VOLVER AL MENÚ" : "VOLVER";
+  if (inv) avatarIniciarBorradorInvitado();
 }
 /* Al abrir un enlace de invitación se va directo a unirse a esa sala */
 function mpAplicarInvitacionURL() {
@@ -6209,7 +6512,8 @@ function mpAplicarInvitacionURL() {
   mpModoInvitacion = true;
   $("mpCodigoInput").value = codigo;
   mpAbrirPantalla();
-  mpEstado("Invitación lista: el código " + codigo + " ya está puesto. Solo pulsa ENTRAR A LA SALA, sin registrarte.", "ok");
+  mpFalloInvitacion = false;
+  mpEstado("Pon tu nombre, elige tu avatar y pulsa ENTRAR A LA SALA. Sin código y sin registrarte.", "ok");
   return true;
 }
 function mpPintarSala() {
@@ -6331,11 +6635,36 @@ function mpGenerarCodigo() {
   for (var i = 0; i < 6; i++) c += MP_CARACTERES[Math.floor(Math.random() * MP_CARACTERES.length)];
   return c;
 }
+function mpFalloSala(codigo) {
+  $("btnMpCrear").disabled = false; $("btnMpUnirme").disabled = false;
+  if (mpModoInvitacion) {
+    mpFalloInvitacion = true;
+    mpPintarInvitacion();
+    mpEstado("Esa sala ya no existe o quien te invitó ha salido. Pide otra invitación por WhatsApp o vuelve al menú.", "error");
+  } else {
+    mpEstado("Esa sala ya no existe o el anfitrión ha salido (código " + codigo + "). Revisa el código o pide una invitación nueva.", "error");
+  }
+}
+/* Si el avatar cambia estando ya en la sala, los demás lo ven al momento */
+function mpEnviarPerfilSiEnSala() {
+  if (!MP.activo) return;
+  var perfil = avatarPerfilPublico();
+  if (MP.rol === "anfitrion") {
+    var yo = mpYo();
+    if (yo) { yo.perfil = perfil; if (perfil.nombre) yo.nombre = perfil.nombre; }
+    mpBroadcast({ t: "sala", jugadores: mpListaPublica(), enPartida: MP.enPartida });
+    mpPintarSala();
+  } else {
+    mpEnviarAlAnfitrion({ t: "perfil", perfil: perfil });
+  }
+}
 function mpCrearSala() {
   var nombre = mpNombreLimpio($("mpNombre").value) || avatarActual().nombre;
   if (nombre) $("mpNombre").value = nombre;
-  avatarSincronizarNombre(nombre);
   if (!nombre) { mpEstado("Escribe primero tu nombre para que tus amigos te reconozcan en la sala.", "error"); $("mpNombre").focus(); return; }
+  if (invBorradorActivo && avatarEdit) avatarGuardarBorrador(nombre);
+  else avatarSincronizarNombre(nombre);
+  mpModoInvitacion = false; mpFalloInvitacion = false;
   if (MP.activo) return;
   mpEstado("Creando tu sala…");
   $("btnMpCrear").disabled = true; $("btnMpUnirme").disabled = true;
@@ -6431,7 +6760,13 @@ function mpDatosAnfitrion(conn, msg) {
   }
   var jugador2 = MP.jugadores.filter(function (j) { return j.id === conn.__jugadorId; })[0];
   if (!jugador2) return;
-  if (msg.t === "disparo") mpDisparoRemoto(jugador2, msg);
+  if (msg.t === "perfil") {
+    var perfilNuevo = avatarSanear(msg.perfil, true);
+    perfilNuevo.nombre = jugador2.nombre;
+    jugador2.perfil = perfilNuevo;
+    mpBroadcast({ t: "sala", jugadores: mpListaPublica(), enPartida: MP.enPartida });
+    mpPintarSala();
+  } else if (msg.t === "disparo") mpDisparoRemoto(jugador2, msg);
   else if (msg.t === "habilidad") {
     if (MP.enPartida && estado === "jugando" && HABILIDADES.some(function (h) { return h.id === msg.id; })) {
       usarHabilidad(msg.id, true, jugador2.slot);
@@ -6473,15 +6808,27 @@ function mpInvitadoSalio(conn) {
 
 /* ---------- Unirse con código (invitado) ---------- */
 function mpUnirse() {
-  // Nombre opcional: el guardado en tu avatar si existe, o «Invitado».
-  // Nada de registro, cuenta ni contraseña para entrar en una sala.
+  // Por enlace de invitación la sala ya viene guardada por dentro:
+  // no se escribe ningún código. Nombre: el escrito, el guardado en
+  // tu avatar o «Invitado». Nada de registro, cuenta ni contraseña.
+  var porEnlace = mpModoInvitacion && !!MP_CODIGO_INVITACION;
   var nombreEscrito = mpNombreLimpio($("mpNombre").value);
   var nombre = nombreEscrito || avatarActual().nombre || "Invitado";
-  if (nombreEscrito) { $("mpNombre").value = nombreEscrito; avatarSincronizarNombre(nombreEscrito); }
-  var codigo = String($("mpCodigoInput").value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (nombreEscrito) $("mpNombre").value = nombreEscrito;
+  var codigo = porEnlace ? MP_CODIGO_INVITACION
+    : String($("mpCodigoInput").value || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   if (codigo.length !== 6) { mpEstado("El código de la sala tiene 6 caracteres. Revísalo y escríbelo otra vez.", "error"); $("mpCodigoInput").focus(); return; }
   if (MP.activo) return;
-  mpEstado("Buscando la sala " + codigo + "…");
+  /* Nombre, foto y ropa elegidos se guardan y viajan a la sala */
+  if (porEnlace || (invBorradorActivo && avatarEdit)) {
+    if (!avatarEdit) avatarIniciarBorradorInvitado();
+    var resAvatar = avatarGuardarBorrador(nombre);
+    if (!resAvatar.guardado)
+      toast("No hay espacio para guardar tu avatar, pero entras con él en esta partida");
+  } else if (nombreEscrito) avatarSincronizarNombre(nombreEscrito);
+  mpFalloInvitacion = false;
+  mpPintarInvitacion();
+  mpEstado(porEnlace ? "Entrando a la sala de quien te invitó…" : "Buscando la sala " + codigo + "…");
   $("btnMpCrear").disabled = true; $("btnMpUnirme").disabled = true;
   mpCargarPeerJS(function (ok) {
     if (!ok) { $("btnMpCrear").disabled = false; $("btnMpUnirme").disabled = false; mpSinConexion(); return; }
@@ -6492,8 +6839,7 @@ function mpUnirse() {
     var temporizador = setTimeout(function () {
       if (dentro) return;
       try { peer.destroy(); } catch (e) {}
-      $("btnMpCrear").disabled = false; $("btnMpUnirme").disabled = false;
-      mpEstado("Esa sala ya no existe o el anfitrión ha salido (código " + codigo + "). Pide una invitación nueva, escribe otro código o vuelve al menú.", "error");
+      mpFalloSala(codigo);
     }, 15000);
     peer.on("open", function () {
       var conn = peer.connect(MP_PREFIJO + codigo.toLowerCase(), { reliable: true });
@@ -6519,7 +6865,8 @@ function mpUnirse() {
           clearTimeout(temporizador);
           try { peer.destroy(); } catch (e) {}
           $("btnMpCrear").disabled = false; $("btnMpUnirme").disabled = false;
-          mpEstado("Esa sala ya está llena (máximo " + MP_MAX + " jugadores). Pide que creen otra sala.", "error");
+          if (mpModoInvitacion) { mpFalloInvitacion = true; mpPintarInvitacion(); }
+          mpEstado("Esa sala ya está llena (máximo " + MP_MAX + " jugadores). Pide otra invitación para una sala nueva o vuelve al menú.", "error");
           return;
         }
         if (dentro) mpDatosInvitado(msg);
@@ -6527,8 +6874,7 @@ function mpUnirse() {
       var cerro = function () {
         if (!dentro) {
           clearTimeout(temporizador);
-          $("btnMpCrear").disabled = false; $("btnMpUnirme").disabled = false;
-          mpEstado("Esa sala ya no existe o el anfitrión ha salido (código " + codigo + "). Pide una invitación nueva, escribe otro código o vuelve al menú.", "error");
+          mpFalloSala(codigo);
           try { peer.destroy(); } catch (e) {}
           return;
         }
@@ -6542,7 +6888,7 @@ function mpUnirse() {
       clearTimeout(temporizador);
       $("btnMpCrear").disabled = false; $("btnMpUnirme").disabled = false;
       if (err && err.type === "peer-unavailable") {
-        mpEstado("Esa sala ya no existe o el anfitrión ha salido (código " + codigo + "). Pide una invitación nueva, escribe otro código o vuelve al menú.", "error");
+        mpFalloSala(codigo);
       } else {
         mpEstado("No se ha podido conectar. Revisa tu conexión a Internet y vuelve a intentarlo.", "error");
       }
@@ -7649,6 +7995,7 @@ $("btnMpCopiarInvitacion").addEventListener("click", clicUI(function () {
 }));
 $("btnMpCrearPropia").addEventListener("click", clicUI(function () {
   mpModoInvitacion = false;
+  mpFalloInvitacion = false;
   mpPintarSala();
   mpEstado("Escribe tu nombre y pulsa CREAR SALA para invitar tú a tus amigos.");
   var inp = $("mpNombre");
@@ -7670,6 +8017,14 @@ $("mpCodigoInput").addEventListener("input", function (e) {
   e.target.value = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
 });
 $("mpCodigoInput").addEventListener("keydown", function (e) { if (e.key === "Enter") mpUnirse(); });
+$("mpNombre").addEventListener("input", function (e) {
+  if (avatarEdit) {
+    avatarEdit.nombre = mpNombreLimpio(e.target.value);
+    avatarPintarPrevia();
+  }
+  var inpAvatar = $("avatarNombre");
+  if (inpAvatar) inpAvatar.value = e.target.value;
+});
 $("mpNombre").addEventListener("keydown", function (e) {
   if (e.key !== "Enter") return;
   if (mpModoInvitacion) mpUnirse(); else $("mpCodigoInput").focus();
@@ -7705,10 +8060,14 @@ window.__AZ = {
       llamadas: Object.keys(VOZ.llamadas).length },
     saldo: SAVE.monedas, ganados: J ? J.monedas : 0 }; },
   invitacion: function () { return { modo: mpModoInvitacion, codigoInvitacion: MP_CODIGO_INVITACION,
+    borrador: avatarEdit ? { nombre: avatarEdit.nombre, ropa: avatarEdit.ropa,
+      zapatos: avatarEdit.zapatos, gorra: avatarEdit.gorra, gafas: avatarEdit.gafas,
+      peluca: avatarEdit.peluca, foto: !!avatarFuente } : null,
     enlace: MP.codigo ? mpEnlaceInvitacion() : "", mensaje: MP.codigo ? mpMensajeInvitacion() : "",
     whatsapp: $("btnMpWhatsApp").href }; },
   invitarConCodigo: function (c) { MP_CODIGO_INVITACION = String(c || "").toUpperCase();
-    mpModoInvitacion = true; $("mpCodigoInput").value = MP_CODIGO_INVITACION; mpAbrirPantalla(); }
+    mpModoInvitacion = true; mpFalloInvitacion = false;
+    $("mpCodigoInput").value = MP_CODIGO_INVITACION; mpAbrirPantalla(); }
 };
 })();
 
