@@ -489,6 +489,35 @@ body.jugando #toast{bottom:auto;top:calc(var(--hud-arriba,70px) + 118px);font-si
   #btnSaltar{right:calc(var(--sar) + 192px);bottom:calc(var(--sab) + 66px);width:54px;height:54px}
   #btnVista{right:calc(var(--sar) + 104px);top:calc(var(--sat) + 58px);bottom:auto}
 }
+
+/* RENOVACIÓN 2026-12-22: controles por mitades y botones pequeños */
+#joy{width:104px;height:104px;margin:-52px 0 0 -52px;opacity:.28;border-width:2px}
+#joy i{width:46px;height:46px;margin:-23px 0 0 -23px}
+#joy.activa{opacity:.95}
+#btnFuego{width:76px;height:76px;background:radial-gradient(circle at 42% 36%,rgba(255,138,112,.88),rgba(211,38,26,.78) 62%,rgba(141,18,12,.72));border-width:2px}
+#btnFuego svg{width:40px;height:40px}
+#btnApuntar{width:54px;height:54px;background:rgba(16,20,36,.45)}
+#btnApuntar svg{width:29px;height:29px}
+#btnSaltar{width:50px;height:50px;background:rgba(16,20,36,.45)}
+#btnVista{width:42px;height:42px;background:rgba(16,20,36,.45)}
+#btnFuego{right:calc(var(--sar) + 14px);bottom:calc(var(--hud-abajo,84px) + 12px)}
+#btnApuntar{right:calc(var(--sar) + 102px);bottom:calc(var(--hud-abajo,84px) + 12px)}
+#btnSaltar{right:calc(var(--sar) + 102px);bottom:calc(var(--hud-abajo,84px) + 78px)}
+#btnVista{right:calc(var(--sar) + 14px);bottom:calc(var(--hud-abajo,84px) + 100px)}
+body.jugando #app::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 58%,rgba(2,3,8,.42) 100%)}
+@media (orientation:portrait){
+  #btnFuego{width:72px;height:72px;bottom:calc(var(--hud-abajo,84px) + 10px)}
+  #btnApuntar{right:calc(var(--sar) + 96px);bottom:calc(var(--hud-abajo,84px) + 10px)}
+  #btnSaltar{right:calc(var(--sar) + 96px);bottom:calc(var(--hud-abajo,84px) + 72px)}
+  #btnVista{bottom:calc(var(--hud-abajo,84px) + 92px)}
+  #radar{width:86px;height:86px}
+}
+@media (max-height:500px) and (orientation:landscape){
+  #btnFuego{width:70px;height:70px;right:calc(var(--sar) + 14px);bottom:calc(var(--sab) + 12px)}
+  #btnApuntar{width:50px;height:50px;right:calc(var(--sar) + 96px);bottom:calc(var(--sab) + 12px)}
+  #btnSaltar{width:48px;height:48px;right:calc(var(--sar) + 96px);bottom:calc(var(--sab) + 72px)}
+  #btnVista{width:40px;height:40px;right:calc(var(--sar) + 14px);top:auto;bottom:calc(var(--sab) + 92px)}
+}
 </style>
 </head>
 <body>
@@ -2027,7 +2056,7 @@ function crearDestinos(w, h) {
 var NIVELES = [
   { id: "baja", hum: 512, dpr: 0.85, msaa: 0, sombra: 0, sombraE: 1024, luces: 2, brillo: 0, part: 0.45, tex: 256, texB: 256, lod: 7, vivos: 14, grano: 0, suave: false },
   { id: "media", hum: 512, dpr: 1.2, msaa: 2, sombra: 768, sombraE: 2048, luces: 3, brillo: 0.85, part: 0.7, tex: 512, texB: 256, lod: 9, vivos: 19, grano: 0, suave: false },
-  { id: "alta", hum: 1024, dpr: 1.6, msaa: 4, sombra: 1024, sombraE: 2048, luces: 4, brillo: 0.95, part: 1, tex: 512, texB: 512, lod: 14, vivos: 27, grano: 0.018, suave: true }
+  { id: "alta", hum: 1024, dpr: 1.9, msaa: 4, sombra: 1536, sombraE: 2048, luces: 5, brillo: 1.05, part: 1.35, tex: 1024, texB: 512, lod: 17, vivos: 27, grano: 0.014, suave: true }
 ];
 var NIV = NIVELES[1], nivelGraf = 1, escalaRes = 1;
 
@@ -2114,7 +2143,7 @@ function materialesEmpezar() {
     gl.texStorage3D(gl.TEXTURE_2D_ARRAY, Math.floor(Math.log2(tam)) + 1, interno, tam, tam, N);
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
     gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D_ARRAY, gl.TEXTURE_WRAP_T, gl.REPEAT);
-    if (EXT_ANISO) gl.texParameterf(gl.TEXTURE_2D_ARRAY, EXT_ANISO.TEXTURE_MAX_ANISOTROPY_EXT, nivelGraf > 1 ? 8 : nivelGraf ? 4 : 2);
+    if (EXT_ANISO) gl.texParameterf(gl.TEXTURE_2D_ARRAY, EXT_ANISO.TEXTURE_MAX_ANISOTROPY_EXT, nivelGraf > 1 ? 16 : nivelGraf ? 8 : 2);
     return t;
   }
   TEX.A = arreglo(n, gl.SRGB8_ALPHA8); TEX.B = arreglo(nb, gl.RGBA8);
@@ -5598,10 +5627,10 @@ function sensVista() { return (SAVE.sens || 1) / Math.pow(VISTA.zoom || 1, 0.85)
 function mirarCon(dx, dy, k) { MANDO.dyaw -= dx * k; MANDO.dpitch -= dy * k; }
 function palancaVer() { var b = $("joy"), i = b.firstElementChild, on = PALANCA.id !== null; b.classList.toggle("activa", on); if (on) { b.style.left = PALANCA.x0 + "px"; b.style.top = PALANCA.y0 + "px"; i.style.transform = "translate(" + PALANCA.x + "px," + PALANCA.y + "px)"; } else { b.style.left = b.style.top = ""; i.style.transform = ""; } }
 function palancaMover(x, y) { var dx = x - PALANCA.x0, dy = y - PALANCA.y0, d = Math.hypot(dx, dy); if (d > RADIO_JOY * 1.7) { PALANCA.x0 = x - dx / d * RADIO_JOY * 1.7; PALANCA.y0 = y - dy / d * RADIO_JOY * 1.7; dx = x - PALANCA.x0; dy = y - PALANCA.y0; d = RADIO_JOY * 1.7; } var k = d > RADIO_JOY ? RADIO_JOY / d : 1; PALANCA.x = dx * k; PALANCA.y = dy * k; PALANCA.f = d / RADIO_JOY; palancaVer(); }
-function dedoMira(d, x, y, t) { var dx = x - d.x, dy = y - d.y, dt = Math.max(1, t - d.t), v = Math.hypot(dx, dy) / dt, k = SENS_DEDO * sensVista() * (1 + Math.min(0.9, v * 0.32)); var O = VISTA.objetivo; if (O && O.a < 0.035 && !d.fuego) k *= 0.62; mirarCon(dx, dy * 0.85, k); d.x = x; d.y = y; d.t = t; d.rec += Math.abs(dx) + Math.abs(dy); }
+function dedoMira(d, x, y, t) { var dx = (x - d.x) * 0.82 + (d.sx || 0) * 0.18, dy = (y - d.y) * 0.82 + (d.sy || 0) * 0.18; d.sx = dx; d.sy = dy; dt = Math.max(1, t - d.t), v = Math.hypot(dx, dy) / dt, k = SENS_DEDO * sensVista() * (1 + Math.min(0.9, v * 0.32)); var O = VISTA.objetivo; if (O && O.a < 0.035 && !d.fuego) k *= 0.62; mirarCon(dx, dy * 0.85, k); d.x = x; d.y = y; d.t = t; d.rec += Math.abs(dx) + Math.abs(dy); }
 canvas.addEventListener("pointerdown", function (e) {
   iniciarAudio(); if (e.pointerType === "mouse") return; RATON.ultToque = performance.now(); ponerTactil(true); e.preventDefault(); if (estado !== "jugando") return; try { canvas.setPointerCapture(e.pointerId); } catch (er) {}
-  if (PALANCA.id === null && e.clientX < W * 0.46 && e.clientY > H * 0.30) { PALANCA.id = e.pointerId; PALANCA.x0 = clamp(e.clientX, RADIO_JOY + 6, W); PALANCA.y0 = Math.min(e.clientY, H - RADIO_JOY - 6); PALANCA.x = PALANCA.y = 0; PALANCA.f = 0; palancaVer(); }
+  if (PALANCA.id === null && e.clientX < W * 0.5) { PALANCA.id = e.pointerId; PALANCA.x0 = clamp(e.clientX, RADIO_JOY + 6, W * 0.5); PALANCA.y0 = clamp(e.clientY, RADIO_JOY + 6, H - RADIO_JOY - 6); PALANCA.x = PALANCA.y = 0; PALANCA.f = 0; palancaVer(); }
   else DEDOS[e.pointerId] = { x: e.clientX, y: e.clientY, t: performance.now(), t0: performance.now(), rec: 0 };
 });
 canvas.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") return; if (e.pointerId === PALANCA.id) palancaMover(e.clientX, e.clientY); else if (DEDOS[e.pointerId]) dedoMira(DEDOS[e.pointerId], e.clientX, e.clientY, performance.now()); });
@@ -5726,7 +5755,7 @@ function empezarJuego() {
   if (MP.activo && MP.rol === "invitado") { toast("Espera a que el anfitrión empiece la partida"); return; } iniciarAudio(); entradaRaton();
   conMundo(0, function () {
     if (MP.activo && MP.rol === "invitado") return; if (MP.activo && MP.rol === "anfitrion") { MP.enPartida = true; MP.pausaRemota = false; MP.miras = {}; MP.ultimoDisparo = {}; MP.bajas = {}; var fb = $("mpBajas"); if (fb) fb.innerHTML = ""; mpBroadcast({ t: "inicio", escena: 0 }); } // todos a la misma partida
-    iniciarPartida(); SAVE.partidas++; if (MP.activo) { toast("¡Partida en equipo! Cubríos las espaldas"); mpEnviarSnapshot(true); } else if (SAVE.partidas <= 3) toast(esTactil ? "Palanca: moverte · desliza: mirar · botón rojo: disparar" : "WASD moverte · ratón mirar · clic disparar · Mayús correr");
+    iniciarPartida(); SAVE.partidas++; if (MP.activo) { toast("¡Partida en equipo! Cubríos las espaldas"); mpEnviarSnapshot(true); } else if (SAVE.partidas <= 3) toast(esTactil ? "Mitad izquierda: moverte · mitad derecha: mirar · botón rojo: disparar" : "WASD moverte · ratón mirar · clic disparar · Mayús correr");
   });
 }
 function continuarPartida() {
