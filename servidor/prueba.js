@@ -1,0 +1,7 @@
+"use strict";
+/* Comprobación rápida de salas y árbitro, sin abrir el navegador:  npm test */
+const assert = require("assert"), { Salas } = require("./salas.js"), buzon = [], de = (id, t) => buzon.filter(q => q[0] === id && q[1] === t).map(q => q[2]), s = new Salas((id, t, m) => buzon.push([id, t, m]));
+assert.deepStrictEqual(s.crear("a", "ABC123", "duelo"), { ok: true }); assert.strictEqual(s.crear("z", "ABC123", "duelo").error, "ocupado"); assert.strictEqual(s.entrar("b", "NOHAY1").error, "no-existe"); assert.strictEqual(s.entrar("b", "ABC123").anfitrion, "a"); assert.strictEqual(s.entrar("c", "ABC123").error, "llena");
+assert(s.pasar("b", "a", "msg", { t: "hola" })); assert(!s.pasar("c", "a", "msg", { t: "hola" }), "uno de fuera no puede escribir"); assert(!s.empezarDuelo("b", { meta: 3, tiempo: 60 }), "solo empieza el anfitrión"); assert(s.empezarDuelo("a", { mapa: 0, meta: 2, tiempo: 60, salidas: [[0, 0, 0], [9, 9, 0]] }));
+assert.strictEqual(de("b", "duelo")[0].k, "inicio"); s.duelo("a", { k: "listo" }); s.duelo("b", { k: "listo" });
+setTimeout(() => { assert(de("a", "duelo").some(m => m.k === "e") && de("b", "duelo").some(m => m.k === "e"), "los dos reciben el estado"); s.salir("b"); assert.strictEqual(de("a", "sala:sale").length, 1); assert.strictEqual(s.entrar("c", "ABC123").ok, true); s.salir("a"); assert.strictEqual(de("c", "sala:sale").length, 1); assert.strictEqual(s.porCodigo.size, 0); assert.strictEqual(s.deJugador.size, 0); console.log("Todo bien: salas, permisos, duelo y cierre."); process.exit(0); }, 600);

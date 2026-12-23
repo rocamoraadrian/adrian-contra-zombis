@@ -1,0 +1,10 @@
+{
+  "name": "adrian-contra-zombis-servidor",
+  "version": "1.0.0",
+  "description": "Servidor de salas y partidas en línea de Adrián contra los zombis",
+  "private": true,
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node prueba.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "socket.io": "^4.8.1" }
+}
