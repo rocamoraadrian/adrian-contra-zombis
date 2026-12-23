@@ -522,6 +522,24 @@ body.jugando #app::after{content:"";position:absolute;inset:0;z-index:2;pointer-
 /* AVATAR 3D 2026-12-23: tu personaje se ve más grande en el menú */
 #adrianMenu{height:clamp(190px,33dvh,310px);margin-top:-4px}
 @media (max-height:500px) and (orientation:landscape){#adrianMenu{height:clamp(150px,46dvh,200px)}}
+
+/* TODO AL MÁXIMO 2026-12-23: estrella en las armas, acabados y retos del día */
+.arma-slot::after{content:"★";position:absolute;right:3px;top:1px;font-size:9px;line-height:1;color:#ffd84a;text-shadow:0 1px 0 #000}
+.arma-slot.activa::after{color:#7a4a00;text-shadow:none}
+.arma-slot.bloq::after{content:""}
+.acabado .muestra{display:flex;gap:6px}
+.acabado .muestra canvas{flex:1 1 0;min-width:0;width:auto;height:44px;object-fit:contain}
+.retos{margin:12px 0 0;text-align:left;background:rgba(10,8,28,.55);border:2.5px solid #000;border-radius:14px;padding:9px 11px 10px}
+.retos h3{margin:0 0 4px;font:400 16px "Luckiest Guy",Impact,sans-serif;letter-spacing:.5px;color:var(--yellow)}
+.reto{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:12.5px;padding:5px 0}
+.reto+.reto{border-top:1px solid rgba(255,255,255,.10)}
+.reto b{color:#ffcf4a;font-size:12px;white-space:nowrap}
+.reto u{display:block;height:7px;border-radius:5px;background:#2c2552;overflow:hidden}
+.reto u i{display:block;height:100%;background:var(--lime);border-radius:5px}
+.reto small{font-size:11px;opacity:.8;text-align:right;font-variant-numeric:tabular-nums}
+.reto.hecho span{opacity:.6}.reto.hecho b{color:var(--lime)}
+#ovInicio .fila-btn{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:420px){#ovInicio .fila-btn .btn{font-size:18px;padding-left:6px;padding-right:6px;min-height:52px}}
 </style>
 </head>
 <body>
@@ -571,7 +589,7 @@ body.jugando #app::after{content:"";position:absolute;inset:0;z-index:2;pointer-
     <div class="card">
       <canvas id="adrianMenu" width="360" height="440" role="img" aria-label="Adrián de pie y entero, vestido de Louis Vuitton y con un fusil"></canvas>
       <div class="logo"><span class="a">ADRIÁN</span><span class="b">CONTRA LOS</span><span class="c">ZOMBIS</span></div>
-      <div style="margin:2px 0 4px"><span class="insignia" style="animation:none;font-size:14px">EDICIÓN 3D</span></div>
+      <div style="margin:2px 0 4px"><span class="insignia" style="animation:none;font-size:14px">EDICIÓN 3D · TODO AL MÁXIMO</span></div>
       <div style="margin:6px 0"><span class="mon-ind"><svg><use href="#i-moneda"/></svg><span class="monedasTxt">50.000.000 €</span></span></div>
       <button class="btn lim oculto" id="btnContinuarPartida" type="button">▶ CONTINUAR</button>
       <p id="guardadoInfo" class="oculto" style="font-size:12px;margin:6px 0 0;opacity:.85"></p>
@@ -585,10 +603,11 @@ body.jugando #app::after{content:"";position:absolute;inset:0;z-index:2;pointer-
       <button class="btn avatar" id="btnAvatar" type="button">🧑 MI AVATAR</button>
       <div class="fila-btn">
         <button class="btn ama" data-tienda="armas" type="button">TIENDA</button>
-        <button class="btn lim" data-tienda="mejoras" type="button">MEJORAS</button>
+        <button class="btn lim" data-tienda="aspectos" type="button">ACABADOS</button>
         <button class="btn cel" id="btnStats" type="button">ESTADÍSTICAS</button>
         <button class="btn osc" id="btnAyuda" type="button">CÓMO JUGAR</button>
       </div>
+      <div id="retos" class="retos"></div>
       <p style="font-size:12px;margin:12px 0 0;opacity:.7">Récord: <span id="recordInicio">0</span> · Mejor oleada: <span id="oleadaInicio">0</span></p>
     </div>
   </div>
@@ -605,6 +624,7 @@ body.jugando #app::after{content:"";position:absolute;inset:0;z-index:2;pointer-
         <b>Disparo a la cabeza:</b> doble de daño. Dispara a los <b>barriles rojos</b> cuando haya zombis cerca: explotan.<br />
         <b>🔥 Supervivencia:</b> otro modo, para un jugador. Empiezas con la pistola, las balas se acaban y las armas se compran con lo que ganas en esa partida: pulsa un arma <b>dos veces</b> para comprarla y pulsa la que llevas para comprar balas. En cada oleada hay cajas de balas y botiquines por el mapa: míralos en el radar. No gasta tu saldo.<br />
 <b>Barricadas y cristales:</b> frenan a los zombis un momento, pero los rompen. Los cristales también se rompen de un tiro.<br />
+<b>⭐ Todo al máximo de serie:</b> las 13 armas, tus mejoras y las 4 habilidades vienen al nivel máximo para ti y para todos los que jueguen contigo. No hay que comprar nada.<br />
 <b>Balas ilimitadas ∞</b> en las 13 armas: verás la recarga, pero nunca te quedas sin munición. Las cajas verdes te dan más daño un rato y los botiquines te curan.<br />
         <b>Guardar:</b> botón rosa de guardar o tecla <b>G</b> cuando quieras. También se guarda solo cada pocos segundos, en cada oleada y al salir; en el menú pulsa <b>CONTINUAR</b> para seguir donde lo dejaste.<br />
         <b>Tu dinero cuenta de verdad:</b> empiezas con <b>50.000.000 €</b>. Cada zombi que mates suma euros a tu saldo y cada compra en la tienda los descuenta. Tu saldo, tus armas y tus mejoras se guardan solos y siguen ahí al cerrar y volver.<br />
@@ -614,7 +634,7 @@ body.jugando #app::after{content:"";position:absolute;inset:0;z-index:2;pointer-
         <b>Chat de voz:</b> en la sala o durante la partida pulsa <b>🎙️ ACTIVAR AUDIO</b>, acepta el permiso de micrófono y habla directamente con tu equipo mientras jugáis. El mismo botón silencia tu micrófono. La voz va directa entre los jugadores y no se graba ni se guarda.<br />
         <b>Mi avatar:</b> en el menú, <b>MI AVATAR</b> → escribe tu nombre, sube tu foto (se recorta sola a medio cuerpo en tu dispositivo, sin subirla a ningún servidor) y elige ropa Gucci, Louis Vuitton, Chanel, Philipp Plein o Amiri, zapatos, gorra, gafas y peluca. Tu avatar se ve en el menú, en la partida y en la sala con tus amigos.
       </div>
-      <div class="ayuda">Sobrevive a las oleadas. Cada oleada cambia el escenario, algunas traen <b>apagón, niebla o luna de sangre</b>, y cada <b>5 oleadas</b> llega un <b>JEFE</b> (hay 6). Empiezas con <b>50.000.000 €</b>: mata zombis para ganar más, compra mejoras y habilidades (cada compra se descuenta y queda guardada) y bate tu récord.</div>
+      <div class="ayuda">Sobrevive a las oleadas. Cada oleada cambia el escenario, algunas traen <b>apagón, niebla o luna de sangre</b>, y cada <b>5 oleadas</b> llega un <b>JEFE</b> (hay 6). Empiezas con <b>50.000.000 €</b>: mata zombis para ganar más, cumple los <b>3 retos de cada día</b>, compra acabados para tus armas (cada compra se descuenta y queda guardada) y bate tu récord.</div>
       <button class="btn ama" type="button" data-cerrar="ovAyuda">ENTENDIDO</button>
     </div>
   </div>
@@ -638,6 +658,7 @@ body.jugando #app::after{content:"";position:absolute;inset:0;z-index:2;pointer-
       <span class="mon-ind"><svg><use href="#i-moneda"/></svg><span class="monedasTxt">50.000.000 €</span></span>
       <div class="tabs" id="tabs">
         <button class="tab" data-tab="armas" type="button">ARMAS</button>
+        <button class="tab" data-tab="aspectos" type="button">ACABADOS</button>
         <button class="tab" data-tab="mejoras" type="button">MEJORAS DE ARMAS</button>
         <button class="tab" data-tab="global" type="button">MEJORAS DE ADRIÁN</button>
         <button class="tab" data-tab="habilidades" type="button">HABILIDADES</button>
@@ -1020,12 +1041,12 @@ var SALDO_INICIAL = 50000000; // 50 millones de euros para empezar
 function saveVacio() {
   var armas = {};
   ARMAS.forEach(function (a) { armas[a.id] = true; }); // las 10 armas son suyas y quedan guardadas
-  return {
+  return todoDeSerie({
     v: 3, monedas: SALDO_INICIAL, dineroReal: true, record: 0, mejorOleada: 0, partidas: 0, zombis: 0, jefes: 0, disparos: 0, aciertos: 0,
     tiempo: 0, monedasTotales: 0, muertes: 0,
     armas: armas, mejoras: {}, globales: {}, habilidades: {},
-    musica: true, efectos: true, sens: 1, graficos: "auto", completa: true, vista3: false, sup: null, partida: null
-  };
+    musica: true, efectos: true, sens: 1, graficos: "auto", completa: true, vista3: false, sup: null, asp: null, retos: null, partida: null
+  });
 }
 var SAVE = saveVacio();
 function cargarSave() {
@@ -1048,6 +1069,7 @@ function cargarSave() {
       base.monedas = Math.floor(base.monedas);
       if (!base.armas || typeof base.armas !== "object") base.armas = {};
       ARMAS.forEach(function (a) { base.armas[a.id] = true; });
+      guardadoAlMaximo(base, d);
       SAVE = base;
     }
     // Compatibilidad: conserva el récord de la versión original del juego
@@ -1747,10 +1769,10 @@ uniform sampler2DArray uTexA, uTexB; uniform sampler2DShadow uSomE, uSomD; unifo
 uniform vec4 uTinA, uTinB, uGolpe, uBorde; uniform float uFantasma;
 #endif
 #ifdef HUMANO
-uniform sampler2DArray uHum; uniform vec4 uPelo; uniform float uCapaH, uPatr;
+uniform sampler2DArray uHum; uniform vec4 uPelo; uniform vec2 uCorte; uniform float uHombro; uniform float uCapaH, uPatr;
 #endif
 #ifdef MODELO
-uniform vec4 uCalor;
+uniform vec4 uCalor, uAsp, uAspB; uniform vec3 uAspC; // acabado: color y cobertura · dibujo, metal, brillo y tamaño · segundo color
 #endif
 #ifdef ARMATEX
 uniform sampler2DArray uArmA, uArmB;
@@ -1790,7 +1812,9 @@ void main(){
 #endif
 #ifdef HUMANO
   uint clase=vM.x&3u, tin=(vM.x>>2)&3u; emiK=0.; uv=vUV; vec4 A=texture(uHum,vec3(uv,uCapaH)), B=vec4(.5,.5,1.,1.);
-  if(A.a<(clase==1u?.40:.22)) discard; float kt=clamp(A.a*2.-1.,0.,1.); float hL=dot(A.rgb,vec3(.3,.6,.1)); A=vec4(A.rgb*A.rgb*(.6+.4*A.rgb),1.); float moj=0., viva=1.;
+  if(A.a<(clase==1u?.40:.22)) discard;
+  if(uHombro>0.&&clase==0u&&tin==0u&&abs(vB.x)>.10&&abs(vB.x)<.25&&vB.y>uHombro-.22) discard; /* la piel del hombro no asoma por la camisa */
+  if(uCorte.x>0.&&vB.y>uCorte.x){ float sg=(vB.z-uCorte.y)/max(length(vec2(vB.x,vB.z-uCorte.y)),.001); if(vB.y>uCorte.x+(tin==3u?.044:.050)+.008*max(0.,sg)-.034*smoothstep(0.,1.,max(0.,-sg))+.040*smoothstep(.55,.95,-sg)) discard; } /* melena larga: por encima de la gorra no asoma */ float kt=clamp(A.a*2.-1.,0.,1.); float hL=dot(A.rgb,vec3(.3,.6,.1)); A=vec4(A.rgb*A.rgb*(.6+.4*A.rgb),1.); float moj=0., viva=1.;
   A.rgb*=clase==2u?1.:clase==1u?.75:.60; if(clase==0u){
     moj=smoothstep(4.5,11.,A.r/max(A.g,.003))*smoothstep(.02,.07,A.r); A.rgb*=mix(1.,.40,moj); vec2 pv=vB.xy+vB.zz*vec2(.7,.31); vec4 mz=texture(uRuido,pv*1.35);
     if(uPelo.a>.2){ // muertos: piel cerosa con manchas y venas, ropa sucia
@@ -1807,6 +1831,18 @@ void main(){
   if(B.a<.42) discard;
 #endif
   vec3 alb=A.rgb*vC.rgb; float glos=clamp(A.a*glK,0.,1.); float ao=B.b;
+#ifdef MODELO
+  vec3 emA=vec3(0.);
+  if(uAsp.a>0.&&emiK<.05){
+    float lu=dot(alb,vec3(.3,.6,.1)), de=clamp(.62+sqrt(max(lu,0.))*1.05,.6,1.3); int tp=int(uAspB.x+.5); vec2 q=vec2(vB.z+vB.x*.55,vB.y+vB.x*.83)*uAspB.w; vec3 co=uAsp.rgb; float gg=uAspB.z;
+    if(tp==2){ float n1=texture(uRuido,q*.55).r, n2=texture(uRuido,q*.42+.37).g; co=mix(co,uAspC,smoothstep(.55,.57,n1)); co=mix(co,vec3(.018,.024,.014),smoothstep(.56,.58,n2)); }
+    else if(tp==3){ vec2 w=floor(q); float k=mod(w.x+w.y,2.); vec2 f=fract(q); co=mix(uAspC,co,k*(.55+.45*sin(f.x*3.14))+(1.-k)*.30*sin(f.y*3.14)); }
+    else if(tp==4){ float n=abs(texture(uRuido,q*.30).r*2.-1.)+abs(texture(uRuido,q*.75+.21).g*2.-1.)*.35; float g=smoothstep(.18,.0,n); emA=uAspC*g*(2.2+.9*sin(uT*2.2+vB.z*14.)); co*=.6+.8*texture(uRuido,q*1.7).b; }
+    else if(tp==5){ vec2 w=floor(q+.35*sin(q.yx*1.7)); float r=h21(w); co=mix(co,uAspC,r*r*.85); emA=co*.10+uAspC*step(.93,fract(r*17.+uT*.25))*.55; }
+    else if(tp==6){ float l=fract((vB.z+vB.y*.6)*uAspB.w-uT*.55); emA=uAspC*smoothstep(.10,.0,abs(l-.5)-.02)*1.5; }
+    alb=mix(alb,co*de,uAsp.a); metal=mix(metal,uAspB.y,uAsp.a); glos=mix(glos,clamp(gg*(.78+.30*glos),0.,1.),uAsp.a);
+  }
+#endif
   vec3 Ng=normalize(vN);
 #ifdef RECORTE
   if(!gl_FrontFacing) Ng=-Ng;
@@ -1832,6 +1868,9 @@ void main(){
 #endif
 #endif
   vec3 emi=vec3(0.); float dis=length(uCam-vP);
+#ifdef MODELO
+  emi+=emA;
+#endif
 #if !defined(PIEL) && !defined(MODELO) && !defined(TROZOS) && !defined(RECORTE)
   float cha=0.;
   // Suciedad, chorretones y grano fino: rompe la repetición de las texturas
@@ -1865,6 +1904,9 @@ void main(){
   if(uAmb2.x>0.){ float ns=smoothstep(.42,.78,N.y*.8+Ng.y*.35+texture(uRuido,vP.xz*.21).r*.25-.12)*uAmb2.x*step(.001,1.-metal*.0); if(emiK<.05){ alb=mix(alb,vec3(.42,.47,.55)*(.85+.3*A.r),ns); glos=mix(glos,.35,ns); metal*=1.-ns; } }
 #endif
   vec3 V=normalize(uCam-vP); float nv=max(dot(N,V),.001);
+#ifdef MODELO
+  if(uAsp.a>0.&&uAspB.y>0.&&emiK<.05){ vec3 r0=reflect(-V,N); float h=r0.y+(r0.x+r0.z)*.16, mt=mix(.20,.46,smoothstep(-.9,-.05,h)); mt=mix(mt,1.45,smoothstep(-.02,.20,h)); mt=mix(mt,.58,smoothstep(.38,.88,h)); mt+=.55*smoothstep(.90,1.,h); alb*=mix(1.,mt,uAspB.y); } // metal pulido: horizonte claro y zonas oscuras
+#endif
   vec2 um=uvMapa(vP,Ng); vec4 la=texture(uLuzA,um); vec3 lb=texture(uLuzB,um).xyz*2.-1.;
   float ac=1.;
 #ifndef RECORTE
@@ -2058,7 +2100,12 @@ void main(){
   vec2 q=vU-.5; float r2=dot(q,q); float bo=length(q*vec2(min(1.,uRes.x/uRes.y*1.15),1.))*1.42;
   vec3 c; float ab=uFx2.w*(.4+r2*3.);
   if(ab>.0004){ c.r=texture(uTex,vU+q*ab).r; c.g=texture(uTex,vU).g; c.b=texture(uTex,vU-q*ab).b; } else c=texture(uTex,vU).rgb;
-  if(uMej>0.&&ab<=.0004){ vec2 p=1./vec2(textureSize(uTex,0)); vec3 a=texture(uTex,vU+vec2(p.x,0.)).rgb, b=texture(uTex,vU-vec2(p.x,0.)).rgb, d=texture(uTex,vU+vec2(0.,p.y)).rgb, e=texture(uTex,vU-vec2(0.,p.y)).rgb; vec3 mn=min(c,min(min(a,b),min(d,e))), mx=max(c,max(max(a,b),max(d,e))); c=clamp(c+(c-(a+b+d+e)*.25)*uMej,mn-.015,mx+.02); }
+  if(ab<=.0004){
+    vec2 p=1./vec2(textureSize(uTex,0)); vec3 a=texture(uTex,vU+p*vec2(-.75,-.75)).rgb, b=texture(uTex,vU+p*vec2(.75,-.75)).rgb, d=texture(uTex,vU+p*vec2(-.75,.75)).rgb, e=texture(uTex,vU+p*vec2(.75,.75)).rgb; const vec3 K=vec3(.3,.59,.11);
+    float la=dot(a,K), lb=dot(b,K), ld=dot(d,K), le=dot(e,K), lc=dot(c,K), l0=min(lc,min(min(la,lb),min(ld,le))), l1=max(lc,max(max(la,lb),max(ld,le))); vec3 mn=min(c,min(min(a,b),min(d,e))), mx=max(c,max(max(a,b),max(d,e))), me=(a+b+d+e)*.25;
+    if(l1-l0>max(.022,l1*.10)){ vec2 di=vec2((ld+le)-(la+lb),(la+ld)-(lb+le)); float re=max((la+lb+ld+le)*.03125,.0078); di=clamp(di/(min(abs(di.x),abs(di.y))+re),-6.,6.)*p; vec3 s1=.5*(texture(uTex,vU-di*.1667).rgb+texture(uTex,vU+di*.1667).rgb), s2=s1*.5+.25*(texture(uTex,vU-di*.5).rgb+texture(uTex,vU+di*.5).rgb); float l2=dot(s2,K); c=l2<l0||l2>l1?s1:s2; }
+    c=clamp(c+(c-me)*uMej,mn-.015,mx+.02);
+  }
   if(uOpc.x>0.) c+=(texture(uBr,vU).rgb*.80+texture(uBr2,vU).rgb*.85)*uOpc.x*(1.-c*.55);
   float l=dot(c,vec3(.3,.59,.11)); c=mix(vec3(l),c,uGrad.a)*uGrad.rgb; c=mix(c,c*c*(3.-2.*c),.30);
   c*=1.-smoothstep(.45,1.25,bo)*.55;
@@ -2186,7 +2233,7 @@ function crearDestinos(w, h) {
 
 /* ---------- Calidad gráfica ---------- */
 var NIVELES = [
-  { id: "baja", adorno: 9, ao: 0, refl: 0, nitid: 0, hum: 512, dpr: 0.85, msaa: 0, sombra: 0, sombraE: 1024, luces: 2, brillo: 0, part: 0.45, tex: 256, texB: 256, lod: 7, vivos: 14, grano: 0, suave: false },
+  { id: "baja", adorno: 9, ao: 0, refl: 0, nitid: 0.30, hum: 512, dpr: 0.85, msaa: 0, sombra: 0, sombraE: 1024, luces: 2, brillo: 0, part: 0.45, tex: 256, texB: 256, lod: 7, vivos: 14, grano: 0, suave: false },
   { id: "media", adorno: 14, ao: 6, refl: 6, nitid: 0.42, hum: 512, dpr: 1.2, msaa: 2, sombra: 768, sombraE: 2048, luces: 3, brillo: 0.85, part: 0.7, tex: 512, texB: 256, lod: 9, vivos: 19, grano: 0, suave: false },
   { id: "alta", adorno: 22, ao: 9, refl: 12, nitid: 0.40, hum: 1024, dpr: 1.9, msaa: 4, sombra: 1536, sombraE: 2048, luces: 5, brillo: 1.05, part: 1.35, tex: 1024, texB: 512, lod: 17, vivos: 27, grano: 0.014, suave: true }
 ];
@@ -4455,7 +4502,7 @@ function dibujarMundo(dt) {
   gl.bindFramebuffer(gl.FRAMEBUFFER, F); gl.viewport(0, 0, DEST.w, DEST.h); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.depthRange(0, 1); gl.clearColor(0, 0, 0, 1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); atarTexturas(); var am = gl.TRIANGLES;
   // 1. Arma y manos (lo más cercano primero: tapa y ahorra trabajo)
   gl.depthRange(0, 0.05);
-  if (ESCENA.vm.length) { armasTexDibujar(ESCENA.vm, C.vpArma, null); u = usar(PRG.modelo); comunes(u, C.vpArma); ESCENA.vm.forEach(function (p) { if (p.g.tex) return; gl.uniformMatrix4fv(u.uMod, false, p.m); gl.uniform4f(u.uCalor, p.cz || 0, 1, 0, p.calor || 0); gl.bindVertexArray(p.g.vao); gl.drawElements(am, p.g.n, p.g.tipo, 0); }); }
+  if (ESCENA.vm.length) { armasTexDibujar(ESCENA.vm, C.vpArma, null); u = usar(PRG.modelo); comunes(u, C.vpArma); ESCENA.vm.forEach(function (p) { if (p.g.tex) return; gl.uniformMatrix4fv(u.uMod, false, p.m); gl.uniform4f(u.uCalor, p.cz || 0, 1, 0, p.calor || 0); aspPoner(u, p.asp); gl.bindVertexArray(p.g.vao); gl.drawElements(am, p.g.n, p.g.tipo, 0); }); }
   if (ESCENA.brazos.length) { u = usar(PRG.piel); comunes(u, C.vpArma); gl.uniform4f(u.uTinA, 1, 1, 1, 0); gl.uniform4f(u.uTinB, 1, 1, 1, 0); gl.uniform4f(u.uGolpe, 0, 0, 0, 0); gl.uniform4f(u.uBorde, 0, 0, 0, 0); gl.uniform1f(u.uFantasma, 2); ESCENA.brazos.forEach(function (p) { gl.frontFace(p.espejo ? gl.CW : gl.CCW); gl.uniform4fv(u.uH, p.h); gl.bindVertexArray(p.g.vao); gl.drawElements(am, p.g.n, p.g.tipo, 0); }); gl.frontFace(gl.CCW); }
   gl.depthRange(0.05, 1);
   // 2. Personajes
@@ -4466,7 +4513,7 @@ function dibujarMundo(dt) {
   // 3. Escenario, de cerca a lejos
   u = usar(PRG.mundo); comunes(u); _orden.length = 0; MUNDO.mallas.forEach(function (m) { if (visibleCaja(pl, m.caja)) { var b = m.caja, dx = Math.max(b[0] - C.x, 0, C.x - b[3]), dz = Math.max(b[2] - C.z, 0, C.z - b[5]); m.d = dx * dx + dz * dz; _orden.push(m); } }); _orden.sort(function (a, b) { return a.d - b.d; }); for (i = 0; i < _orden.length; i++) { gl.bindVertexArray(_orden[i].vao); gl.drawElements(am, _orden[i].n, _orden[i].tipo, 0); }
   // 4. Barriles, botiquines, granadas en vuelo
-  var mods = ESCENA.modelos; if (mods.length) { armasTexDibujar(mods, null, pl); u = usar(PRG.modelo); comunes(u); mods.forEach(function (p) { if (p.g.tex || !visibleEsfera(pl, p.m[12], p.m[13], p.m[14], 1)) return; gl.uniformMatrix4fv(u.uMod, false, p.m); gl.uniform4f(u.uCalor, 0, 0, 0, 0); gl.bindVertexArray(p.g.vao); gl.drawElements(am, p.g.n, p.g.tipo, 0); }); }
+  var mods = ESCENA.modelos; if (mods.length) { armasTexDibujar(mods, null, pl); u = usar(PRG.modelo); comunes(u); mods.forEach(function (p) { if (p.g.tex || !visibleEsfera(pl, p.m[12], p.m[13], p.m[14], 1)) return; gl.uniformMatrix4fv(u.uMod, false, p.m); gl.uniform4f(u.uCalor, 0, 0, 0, 0); aspPoner(u, p.asp); gl.bindVertexArray(p.g.vao); gl.drawElements(am, p.g.n, p.g.tipo, 0); }); }
   if (TROZOS.length) { u = usar(PRG.trozos); comunes(u); for (var k = 0; k < 2; k++) { var n = 0, f = TRZ.f; for (i = 0; i < TROZOS.length && n < TRZ.max; i++) { var q = TROZOS[i]; if (q.k !== k) continue; var o = n * 16, e = Math.min(1, (q.max - q.t) / 0.6); f[o] = q.x; f[o + 1] = q.y; f[o + 2] = q.z; f[o + 4] = q.ax; f[o + 5] = q.ay; f[o + 6] = q.az; f[o + 7] = q.an; f[o + 8] = q.sx * e; f[o + 9] = q.sy * e; f[o + 10] = q.sz * e; f[o + 11] = q.capa; f[o + 12] = q.r; f[o + 13] = q.g; f[o + 14] = q.b; f[o + 15] = q.emi || 0; n++; } if (!n) continue; var ml = TRZ.mallas[k]; gl.bindVertexArray(ml.vao); gl.bindBuffer(gl.ARRAY_BUFFER, ml.ivb); gl.bufferSubData(gl.ARRAY_BUFFER, 0, f, 0, n * 16); gl.drawElementsInstanced(am, ml.n, ml.tipo, 0, n); } }
   // 5. Cielo
   if (!MUNDO.techo) { u = usar(PRG.cielo); comunes(u); gl.depthMask(false); gl.disable(gl.CULL_FACE); var tf = Math.tan(C.fovReal / 2), as = W / H; gl.uniform3f(u.uCF, C.fx, C.fy, C.fz); gl.uniform3f(u.uCR, C.rx * tf * as, C.ry * tf * as, C.rz * tf * as); gl.uniform3f(u.uCU, C.ux * tf, C.uy * tf, C.uz * tf); var a = MUNDO.amb; gl.uniform3fv(u.uC0, COM.c0); gl.uniform3fv(u.uC1, COM.c1); gl.uniform3fv(u.uC2, COM.c2); gl.uniform4f(u.uAstro, MUNDO.astro[0], MUNDO.astro[1], MUNDO.astro[2], a.astT); gl.uniform4f(u.uAstroC, COM.astC[0], COM.astC[1], COM.astC[2], a.astK); gl.uniform4f(u.uNub, a.nub[0], a.nub[1], a.nub[2], a.est); gl.bindVertexArray(null); gl.drawArrays(am, 0, 3); gl.depthMask(true); }
@@ -4591,7 +4638,7 @@ function humanoDe(t, v) { var L = PERSONAS[t]; if (!L || HUM.roto) return null; 
 function humanosDibujar(pl) {
   if (!HUM.t) return; var u = null, am = gl.TRIANGLES; ESCENA.pers.forEach(function (p) {
     if (!p.mod.humano || !visibleEsfera(pl, p.x, p.y + p.r * 0.5, p.z, p.r)) return; if (!u) { u = usar(PRG.humano); comunes(u); gl.disable(gl.CULL_FACE); } var g = p.r > 1.9 ? 1.7 : 1, L = p.mod.lod[p.d < NIV.lod * 0.6 * g ? 0 : p.d < NIV.lod * 1.7 * g ? 1 : 2], q = p.pelo || BLANCO;
-    gl.uniform4fv(u.uH, p.h); gl.uniform1f(u.uCapaH, p.mod.capa); gl.uniform4f(u.uTinA, p.a[0], p.a[1], p.a[2], p.mod.verde); gl.uniform4f(u.uTinB, p.b[0], p.b[1], p.b[2], p.fuego || 0); gl.uniform4f(u.uPelo, q[0], q[1], q[2], p.mod.ojos); gl.uniform1f(u.uPatr, p.patron || 0); gl.uniform4f(u.uGolpe, p.gc[0], p.gc[1], p.gc[2], p.ga * 0.6); gl.uniform4f(u.uBorde, p.bc[0], p.bc[1], p.bc[2], p.ba * 0.5); gl.uniform1f(u.uFantasma, p.fantasma); gl.bindVertexArray(p.mod.vao); gl.drawElements(am, L[1], p.mod.tipo, L[0] * p.mod.tam);
+    gl.uniform4fv(u.uH, p.h); gl.uniform1f(u.uCapaH, p.mod.capa); gl.uniform4f(u.uTinA, p.a[0], p.a[1], p.a[2], p.mod.verde); gl.uniform4f(u.uTinB, p.b[0], p.b[1], p.b[2], p.fuego || 0); gl.uniform4f(u.uPelo, q[0], q[1], q[2], p.mod.ojos); gl.uniform1f(u.uPatr, p.patron || 0); if (p.mod.corte) gl.uniform2f(u.uCorte, p.mod.corte[0], p.mod.corte[1]); else gl.uniform2f(u.uCorte, 0, 0); gl.uniform1f(u.uHombro, p.mod.hombro || 0); gl.uniform4f(u.uGolpe, p.gc[0], p.gc[1], p.gc[2], p.ga * 0.6); gl.uniform4f(u.uBorde, p.bc[0], p.bc[1], p.bc[2], p.ba * 0.5); gl.uniform1f(u.uFantasma, p.fantasma); gl.bindVertexArray(p.mod.vao); gl.drawElements(am, L[1], p.mod.tipo, L[0] * p.mod.tam);
   }); if (u) gl.enable(gl.CULL_FACE);
 }
 var BLANCO = [1, 1, 1];
@@ -4624,7 +4671,7 @@ function armaRealLeer(u, base, c) {
   for (i = 0; i < n; i++) { f[i * 8 + 4] = w(3, i); f[i * 8 + 5] = w(4, i); } var X = new Uint16Array(c.ni), p = o + 14 * n; for (i = 0; i < c.ni; i++) X[i] = u[p + i * 2] | u[p + i * 2 + 1] << 8; return { v: V, i: X, n: n, ni: c.ni };
 }
 function armasTexDibujar(L, vp, pl) {
-  if (!ARMT.a) return; var u = null; L.forEach(function (p) { if (!p.g || !p.g.tex || pl && !visibleEsfera(pl, p.m[12], p.m[13], p.m[14], 1)) return; if (!u) { u = usar(PRG.armatex); comunes(u, vp || undefined); gl.disable(gl.CULL_FACE); } gl.uniformMatrix4fv(u.uMod, false, p.m); gl.uniform4f(u.uCalor, 0, vp ? 1 : 0, 0, 0); gl.bindVertexArray(p.g.vao); gl.drawElements(gl.TRIANGLES, p.g.n, p.g.tipo, 0); }); if (u) gl.enable(gl.CULL_FACE);
+  if (!ARMT.a) return; var u = null; L.forEach(function (p) { if (!p.g || !p.g.tex || pl && !visibleEsfera(pl, p.m[12], p.m[13], p.m[14], 1)) return; if (!u) { u = usar(PRG.armatex); comunes(u, vp || undefined); gl.disable(gl.CULL_FACE); } gl.uniformMatrix4fv(u.uMod, false, p.m); gl.uniform4f(u.uCalor, 0, vp ? 1 : 0, 0, 0); aspPoner(u, p.asp); gl.bindVertexArray(p.g.vao); gl.drawElements(gl.TRIANGLES, p.g.n, p.g.tipo, 0); }); if (u) gl.enable(gl.CULL_FACE);
 }
 
 /* =====================================================================
@@ -4698,13 +4745,13 @@ function moverJugador(dt) {
   // Pasos con inercia corta: responde al momento pero no "patina"
   var mx = MANDO.mx, mz = MANDO.mz, l = Math.hypot(mx, mz); if (l > 1) { mx /= l; mz /= l; } if (!q) mx = mz = 0; var s = Math.sin(A.yaw), c = Math.cos(A.yaw), ox = (mx * c - mz * s) * vm, oz = (-mx * s - mz * c) * vm, k = 1 - Math.exp(-dt * (l > 0.05 ? 13 : 16));
   A.vx += (ox - A.vx) * k; A.vz += (oz - A.vz) * k; if (A.emp) { A.x += A.empX * A.emp * dt; A.z += A.empZ * A.emp * dt; A.emp = Math.max(0, A.emp - dt * 22); }
-  var ax = A.x, az = A.z; A.x += A.vx * dt; A.z += A.vz * dt;
+  var ax = A.x, az = A.z; var tr = Math.min(4, Math.ceil(Math.hypot(A.vx, A.vz) * dt / 0.16)); for (var pi = 0; pi < tr; pi++) { A.x += A.vx * dt / tr; A.z += A.vz * dt / tr; if (pi < tr - 1) empujarFuera(A, 0.38); }
   MUNDO.barriles.forEach(function (b) { if (!b.vivo) return; var dx = A.x - b.x, dz = A.z - b.z, d = Math.hypot(dx, dz); if (d < 0.68 && d > 0.001) { A.x = b.x + dx / d * 0.68; A.z = b.z + dz / d * 0.68; } });
   J.zombis.forEach(function (z) { if (z.muerte || z.nace > 0.3) return; var dx = A.x - z.x, dz = A.z - z.z, d = Math.hypot(dx, dz), m = 0.34 + z.rad * 0.8; if (d < m && d > 0.001) { var f = (m - d) * Math.min(1, dt * 11); A.x += dx / d * f; A.z += dz / d * f; } });
   if (!(A.y - alturaSuelo(A.x, A.z) > 0.5)) rompChoca(A, 0.34); empujarFuera(A, 0.38); var real = Math.hypot(A.x - ax, A.z - az) / Math.max(dt, 1e-4); A.velReal = lerp(A.velReal || 0, Math.min(real, 9), Math.min(1, dt * 10)); A.moviendo = A.velReal > 0.5;
   var hs = alturaSuelo(A.x, A.z); saltoActualizar(A, hs, dt, q);
   // Balanceo al andar y sonido de pisadas
-  V.paso += A.velReal * dt / 1.55; var n = Math.floor(V.paso * 2); if (n !== V.pasoN) { V.pasoN = n; if (A.moviendo && !A.enAire && real > 0.8) sfx("pasoMio", A.velReal); }
+  V.paso += A.velReal * dt / (1.55 * zancada(A.velReal)); var n = Math.floor(V.paso * 2); if (n !== V.pasoN) { V.pasoN = n; if (A.moviendo && !A.enAire && real > 0.8) sfx("pasoMio", A.velReal); }
   V.incl = lerp(V.incl, clamp(-(A.vx * c - A.vz * s) * 0.0045, -0.03, 0.03), Math.min(1, dt * 7));
 }
 function camaraJuego(dt, dtR) {
@@ -4717,6 +4764,7 @@ function camaraJuego(dt, dtR) {
   CAM.yaw = A.yaw + V.kickY * 0.5 + (Math.sin(tt * 1.13) + Math.sin(tt * 2.31)) * 0.010 * t * t * 2.2 + V.golpeX * V.golpe * 0.05; CAM.pitch = clamp(A.pitch + V.kick * 0.55 + (Math.sin(tt * 0.97 + 2) + Math.sin(tt * 1.93)) * 0.010 * t * t * 2.2 - V.golpe * 0.05 + mu * 0.35, -1.5, 1.5); CAM.roll = V.incl + Math.sin(tt * 0.71) * 0.016 * t * t + V.golpeX * V.golpe * 0.07 + suave(mu) * 0.55;
   CAM.y -= Math.sin(clamp(V.caida || 0, 0, 1) * Math.PI) * 0.09; camaraActualizar(W / H); camaraTercera(dtR, zo, e);
 }
+function zancada(v) { return 1 + Math.max(0, v - 4.6) * 0.17; } // a más velocidad, pasos más largos
 function rot3(o, x, y, z, rx, ry, rz) { m4Giro(o, rx, ry, rz); return m4Pos(o, x, y, z); }
 function piezaMala(o, base, x, y, z, rx, ry, rz, px, py, pz) { // gira una pieza alrededor de un punto propio
   m4Giro(_mD, rx || 0, ry || 0, rz || 0); px = px || 0; py = py || 0; pz = pz || 0; m4Pos(_mD, x + px - (_mD[0] * px + _mD[4] * py + _mD[8] * pz), y + py - (_mD[1] * px + _mD[5] * py + _mD[9] * pz), z + pz - (_mD[2] * px + _mD[6] * py + _mD[10] * pz)); return m4Mul(o, base, _mD);
@@ -4760,10 +4808,10 @@ function vistaArma(dt) {
   if (rt > 0) { rx += 0.34 * sube; rz += 0.42 * sube; ry += -0.10 * sube; y += 0.035 * sube; x -= 0.045 * sube; z += 0.03 * sube; y += Math.sin(clamp((rt - 0.60) / 0.08, 0, 1) * Math.PI) * 0.014; if (rt > 0.62 && !A.recSon2) { A.recSon2 = true; sfx("cargadorDentro"); } if (rt > 0.16 && !A.recSon1) { A.recSon1 = true; sfx("cargadorFuera"); if (mo.p.cargador && !enTercera()) { var cs = [0, -0.12, -0.02]; vistaMundo(x + cs[0], y + cs[1], z + cs[2], _p3); trozo({ k: 1, x: _p3[0], y: _p3[1], z: _p3[2], vx: A.vx, vy: -0.6, vz: A.vz, sx: 0.045, sy: 0.17, sz: 0.045, capa: CAPA.polimero, r: 0.55, g: 0.55, b: 0.6, max: 7, va: 5 }); } } if (rt > 0.72 && !A.recSon3) { A.recSon3 = true; sfx("cerrojo"); } }
   // Granada: se echa la mano atrás y se lanza
   var la = a.modo === "granada" ? A.lanzarT / 0.38 : 0, oculta = false; if (la > 0) { var q = 1 - la; y += Math.sin(q * Math.PI) * 0.16; z -= Math.sin(q * Math.PI) * 0.22; rx += -1.1 * Math.sin(q * Math.PI); oculta = q > 0.35; } else if (a.modo === "granada" && A.cd > 0) { var sb = clamp(A.cd / 0.35, 0, 1); y -= sb * 0.25; }
-  var M = _P[0]; rot3(M, x, y, z, rx, ry, rz);
+  var M = _P[0], asp = aspIdx(a.id); rot3(M, x, y, z, rx, ry, rz);
   // Piezas móviles
   var pz = mo.p, cic = V.ciclo > 0 ? 1 - V.ciclo / V.cicloMax : 0, cy = cic > 0 ? Math.sin(clamp(cic, 0, 1) * Math.PI) : 0, calor = A.calor || 0;
-  function pon(m, base, x, y, z, rx, ry, rz, px, py, pp) { var u = _arL.pop() || { m: m4() }; piezaMala(_mB, base, x || 0, y || 0, z || 0, rx, ry, rz, px, py, pp); m4Mul(u.m, CAM.mundo, _mB); u.g = m; u.calor = 0; u.cz = 0; ESCENA.vm.push(u); return u; }
+  function pon(m, base, x, y, z, rx, ry, rz, px, py, pp) { var u = _arL.pop() || { m: m4() }; piezaMala(_mB, base, x || 0, y || 0, z || 0, rx, ry, rz, px, py, pp); m4Mul(u.m, CAM.mundo, _mB); u.g = m; u.calor = 0; u.cz = 0; u.asp = asp; ESCENA.vm.push(u); return u; }
   if (!oculta) {
     for (var n in pz) {
       var u;
@@ -4815,7 +4863,7 @@ function miraDesde() {
 /* ---------- Tu personaje, con la ropa de tu avatar ---------- */
 function humanoEquipo(p) {
   if (HUM.roto) return null; var pe = PELUCAS[p.peluca] || PELUCAS.sin, n = pe[1] === 3 ? "jugadorLargo" : "jugador", b = HUM.malla[n] || HUM.malla.jugador, go = p.gorra !== "sin", ga = p.gafas !== "sin"; if (!b) { humPedir(n); return null; }
-  var k = "he|" + [b === HUM.malla[n] ? n : "x", p.gorra, p.gafas].join("|"); if (MODELOS[k]) return MODELOS[k]; var m = { vao: b.vao, tipo: b.tipo, tam: b.tam, lod: b.lod, P: b.P, alto: b.alto, capa: b.capa, humano: true, quita: 0, verde: 0, ojos: 0, extra: null };
+  var k = "he|" + [b === HUM.malla[n] ? n : "x", p.gorra, p.gafas].join("|"); if (MODELOS[k]) return MODELOS[k]; var m = { vao: b.vao, tipo: b.tipo, tam: b.tam, lod: b.lod, P: b.P, alto: b.alto, capa: b.capa, humano: true, quita: 0, verde: 0, ojos: 0, extra: null, hombro: b.P.cuello[1], corte: go && b.P.cab && b === HUM.malla.jugadorLargo ? [b.P.ojo[1], b.P.cab.z] : null };
   if (go || ga) { var g = new Geo(true); g.tin = 0; EXTRAS.humano(g, humPiezas(b.P), { gorra: go, idGorra: p.gorra, gafas: ga, idGafas: p.gafas, colGorra: go ? (p.gorra === "deportiva" ? "#c62a20" : (AVATAR_TELAS[p.gorra] || AVATAR_TELAS.louis).base) : null }); m.extra = subirMalla(g); } return MODELOS[k] = m;
 }
 function vestirHumano(e, p) { // colores del avatar sobre la ropa real
@@ -4824,14 +4872,14 @@ function vestirHumano(e, p) { // colores del avatar sobre la ropa real
 function yoDibujar(dt, t) {
   var A = J.A, V = VISTA, p = avatarActual(), m = figuraEquipoLista(p), a = armaActual(); if (!m) return; var e = YO || (YO = { slot: -1, fase: 0, "var": 0.3, tipo: "normal", tam: 1, rad: 0.3, nace: 0, quema: 0, f0: 0.4, ata: 0, gx: 0, gz: 0, gvx: 0, gvz: 0, quita: 0, fuego: 0, ga: 0, h: new Float32Array(240), r: 1.6, boca: -0.03, estilo: "humano", mov: 0, bc: [0.6, 0.75, 1], gc: [1, 0.3, 0.2] });
   e.mod = m; vestirHumano(e, p); e.x = A.x; e.y = A.y; e.z = A.z; e.yaw = A.yaw; e.pitch = A.pitch; e.rumbo = A.yaw + Math.PI; e.arma = A.arma; e.fantasma = V.yoFan; e.ba = J.escudoT > 0 ? 1.4 : 0.22; if (A.hurtT > 0.4) e.ga = 0.3;
-  var c = Math.cos(A.yaw), s = Math.sin(A.yaw), ade = -(A.vx * s + A.vz * c), lat = A.vx * c - A.vz * s, v = A.velReal; e.fase += v * dt / ANDAR.humano.zan * (ade < -0.3 ? -1 : 1); e.mov = lerp(e.mov, A.enAire ? 0 : clamp(v / 1.4, 0, 1), Math.min(1, dt * 9)); e.inc = lerp(e.inc || 0, clamp((v - 4) * 0.12, 0, 0.24), Math.min(1, dt * 7)); e.gz = clamp(lat * 0.02, -0.1, 0.1); e.miraY = -e.pitch * 0.45; e.aire = lerp(e.aire || 0, A.enAire ? 1 : 0, Math.min(1, dt * 12)); e.agacha = (V.caida || 0) * 0.16;
+  var c = Math.cos(A.yaw), s = Math.sin(A.yaw), ade = -(A.vx * s + A.vz * c), lat = A.vx * c - A.vz * s, v = A.velReal; e.fase += v * dt / ANDAR.humano.zan / zancada(v) * (ade < -0.3 ? -1 : 1); e.mov = lerp(e.mov, A.enAire ? 0 : clamp(v / 1.4, 0, 1), Math.min(1, dt * 9)); e.inc = lerp(e.inc || 0, clamp((v - 4) * 0.12, 0, 0.24), Math.min(1, dt * 7)); e.gz = clamp(lat * 0.02, -0.1, 0.1); e.miraY = -e.pitch * 0.45; e.aire = lerp(e.aire || 0, A.enAire ? 1 : 0, Math.min(1, dt * 12)); e.agacha = (V.caida || 0) * 0.16;
   var rt = A.recargaT > 0 ? 1 - A.recargaT / A.recargaMax : 0; e.rec = rt > 0 ? Math.sin(clamp(rt * 1.15, 0, 1) * Math.PI) : 0; e.cor = V.cor || 0; e.lanza = a.modo === "granada" && A.lanzarT > 0 ? Math.sin(A.lanzarT / 0.38 * Math.PI) : 0; if (J.finT > 0) { if (!e.muerte) e.muerte = { t: 0, tipo: 0, dur: 0.8, lado: 1 }; e.muerte.t += dt; } else e.muerte = null;
-  personajeDibujar(e, t, dt); if (!e.hv) return; armaEnMano(e, a, A.retroceso, rt); equipoBoca(e, V.boca); if (V.eye) { V.eye[0] = V.boca[0] - CAM.fx * 0.4; V.eye[1] = V.boca[1]; V.eye[2] = V.boca[2] - CAM.fz * 0.4; }
+  personajeDibujar(e, t, dt); if (!e.hv) return; e.asp = aspIdx(a.id); armaEnMano(e, a, A.retroceso, rt); equipoBoca(e, V.boca); if (V.eye) { V.eye[0] = V.boca[0] - CAM.fx * 0.4; V.eye[1] = V.boca[1]; V.eye[2] = V.boca[2] - CAM.fz * 0.4; }
 }
 function armaEnMano(e, a, retro, rt) { // arma sujeta por la mano derecha, con piezas móviles
   var mo = MODELOS_ARMA[a.id], P = e.mod.P, M; if (e.mod.humano) huesoPunto(e.h, 10, P.manoD[0] - 0.045, P.manoD[1] - 0.075, P.manoD[2] + 0.03, _bq); else huesoPunto(e.h, 10, P.manoD[0], P.manoD[1] - 0.05, P.manoD[2], _bq); M = e.mA = e.mA || m4(); retro = Math.min(retro || 0, 2);
   rot3(M, _bq[0], _bq[1] + 0.03, _bq[2], e.pitch * 0.9 + retro * 0.05 + (rt > 0 ? 0.35 * Math.sin(rt * Math.PI) : 0) - (e.cor || 0) * 0.5, e.yaw + (e.cor || 0) * 0.7, rt > 0 ? 0.4 * Math.sin(rt * Math.PI) : 0); if (!mo) return; var qm = mo.g && mo.g.mano; if (qm && e.mod.humano && e.mod.P.dedosI && !(rt > 0) && !e.lanza && !e.muerte && e.tam === 1) manoAgarra(e, qm, M);
-  for (var n in mo.p) { if (n === "cargador" && rt > 0.2 && rt < 0.55) continue; var q = _mods[_modN] || (_mods[_modN] = { m: m4() }); _modN++; for (var i = 0; i < 16; i++) q.m[i] = M[i]; if ((n === "corredera" || n === "cerrojo") && retro > 0.25) for (i = 0; i < 3; i++) q.m[12 + i] += M[8 + i] * 0.035; q.g = mo.p[n]; ESCENA.modelos.push(q); }
+  for (var n in mo.p) { if (n === "cargador" && rt > 0.2 && rt < 0.55) continue; var q = _mods[_modN] || (_mods[_modN] = { m: m4() }); _modN++; for (var i = 0; i < 16; i++) q.m[i] = M[i]; if ((n === "corredera" || n === "cerrojo") && retro > 0.25) for (i = 0; i < 3; i++) q.m[12 + i] += M[8 + i] * 0.035; q.g = mo.p[n]; q.asp = e.asp | 0; ESCENA.modelos.push(q); }
 }
 /* ---------- Salto ---------- */
 function saltar() { MANDO.salta = 0.14; }
@@ -4860,7 +4908,7 @@ function rompDisparo(ox, oy, oz, fin) { fin.forEach(function (f) { for (var i = 
 var _mVid = null;
 function rompCristales() {
   var u = null; ROMP.forEach(function (b) { if (!b.k || !b.vivo || Math.hypot(b.x - CAM.x, b.z - CAM.z) > 46) return; if (!u) { if (!MALLAS.rompVidrio) { var g = new Geo(); g.mat("polimero", "#ffffff", { glo: 2 }); g.caja(0, 0.08, 0, 1.58, 1.9, 0.015); g.mat("nieve", "#dff4f6", { glo: 1.6 }); [[-0.4, 0.12], [0.05, 0.05]].forEach(function (q) { g.quad([q[0] - 0.35, 0.1, 0.012], [q[0] - 0.35 + q[1], 0.1, 0.012], [q[0] + 0.35 + q[1], 1.95, 0.012], [q[0] + 0.35, 1.95, 0.012]); }); MALLAS.rompVidrio = subirMalla(g); } u = usar(PRG.modelo); comunes(u); gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, 0.30); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA); gl.depthMask(false); }
-    rot3(_mVid = _mVid || m4(), b.x, b.y, b.z, 0, b.a, 0); gl.uniformMatrix4fv(u.uMod, false, _mVid); gl.uniform4f(u.uCalor, 0, 0, 0, 0); gl.bindVertexArray(MALLAS.rompVidrio.vao); gl.drawElements(gl.TRIANGLES, MALLAS.rompVidrio.n, MALLAS.rompVidrio.tipo, 0); });
+    rot3(_mVid = _mVid || m4(), b.x, b.y, b.z, 0, b.a, 0); gl.uniformMatrix4fv(u.uMod, false, _mVid); gl.uniform4f(u.uCalor, 0, 0, 0, 0); aspPoner(u, 0); gl.bindVertexArray(MALLAS.rompVidrio.vao); gl.drawElements(gl.TRIANGLES, MALLAS.rompVidrio.n, MALLAS.rompVidrio.tipo, 0); });
   if (u) { gl.depthMask(true); gl.disable(gl.BLEND); }
 }
 function rompMalla(k) {
@@ -5024,10 +5072,10 @@ function estudioDibujar(w, h, perfil, plano, t, giro) {
     CAM.x = plano.x || 0; CAM.y = Y + plano.y; CAM.z = plano.d; CAM.yaw = 0; CAM.pitch = plano.p || 0; CAM.roll = 0; CAM.fov = plano.fov; camaraActualizar(Math.max(1.0001, w / h)); m4Persp(CAM.proy, plano.fov, w / h, 0.08, 20); m4Mul(CAM.vp, CAM.proy, CAM.vista);
     C.sol = [-0.46, 0.50, 0.73]; C.solC = [1.25, 1.10, 0.94]; C.cielo = [0.20, 0.22, 0.28]; C.suelo = [0.11, 0.08, 0.065]; C.niebla = [0.10, 0.11, 0.14, 0]; C.n2 = [0.1, 0, 0, 0]; C.luz = 0; C.expo = 0.95; C.ventanas = C.mojado = C.nieve = 0; C.linC = [0, 0, 0, 1]; C.nl = 3;
     [[1.3, 1.9, -1.1, 6, 1, 0.62, 0.30, 4.5], [-1.5, 1.7, -1.0, 6, 0.40, 0.62, 1, 4.5], [1.5, 1.4, 1.7, 6, 1, 0.86, 0.72, 0.35]].forEach(function (l, i) { C.LP[i * 4] = l[0]; C.LP[i * 4 + 1] = Y + l[1]; C.LP[i * 4 + 2] = l[2]; C.LP[i * 4 + 3] = l[3]; C.LC[i * 4] = l[4]; C.LC[i * 4 + 1] = l[5]; C.LC[i * 4 + 2] = l[6]; C.LC[i * 4 + 3] = l[7]; });
-    e.mod = m; vestirHumano(e, perfil); e.x = 0; e.y = Y; e.z = 0; e.rumbo = giro; e.yaw = giro - Math.PI + (plano.gy === undefined ? 1.1 : plano.gy); e.pitch = plano.gp === undefined ? -0.35 : plano.gp; e.miraY = 0.03; e.mira = -giro * 0.62 + Math.sin(t * 0.5) * 0.05; e.cor = plano.cor === undefined ? 0 : plano.cor; if (plano.gm) e.giroM = plano.gm; animar(e, t); if (!plano.sinArma) armaEnMano(e, ARMAS[1], 0, 0);
+    e.mod = m; vestirHumano(e, perfil); e.x = 0; e.y = Y; e.z = 0; e.rumbo = giro; e.yaw = giro - Math.PI + (plano.gy === undefined ? 1.1 : plano.gy); e.pitch = plano.gp === undefined ? -0.35 : plano.gp; e.miraY = 0.03; e.mira = -giro * 0.62 + Math.sin(t * 0.5) * 0.05; e.cor = plano.cor === undefined ? 0 : plano.cor; if (plano.gm) e.giroM = plano.gm; animar(e, t); e.asp = aspIdx(ARMAS[1].id); if (!plano.sinArma) armaEnMano(e, ARMAS[1], 0, 0);
     gl.bindFramebuffer(gl.FRAMEBUFFER, E.ms); gl.viewport(0, 0, w, h); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.disable(gl.BLEND); gl.depthRange(0, 1); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); atarTexturas(); humanosDibujar(CAM.planos);
     if (m.extra) { u = usar(PRG.piel); comunes(u); gl.uniform4fv(u.uH, e.h); gl.uniform4f(u.uTinA, 1, 1, 1, 0); gl.uniform4f(u.uTinB, 1, 1, 1, 0); gl.uniform4f(u.uGolpe, 0, 0, 0, 0); gl.uniform4f(u.uBorde, 0, 0, 0, 0); gl.uniform1f(u.uFantasma, 1); gl.disable(gl.CULL_FACE); gl.bindVertexArray(m.extra.vao); gl.drawElements(am, m.extra.n, m.extra.tipo, 0); gl.enable(gl.CULL_FACE); }
-    if (ESCENA.modelos.length) { armasTexDibujar(ESCENA.modelos, null, null); u = usar(PRG.modelo); comunes(u); ESCENA.modelos.forEach(function (p) { if (p.g.tex) return; gl.uniformMatrix4fv(u.uMod, false, p.m); gl.uniform4f(u.uCalor, 0, 0, 0, 0); gl.bindVertexArray(p.g.vao); gl.drawElements(am, p.g.n, p.g.tipo, 0); }); }
+    if (ESCENA.modelos.length) { armasTexDibujar(ESCENA.modelos, null, null); u = usar(PRG.modelo); comunes(u); ESCENA.modelos.forEach(function (p) { if (p.g.tex) return; gl.uniformMatrix4fv(u.uMod, false, p.m); gl.uniform4f(u.uCalor, 0, 0, 0, 0); aspPoner(u, p.asp); gl.bindVertexArray(p.g.vao); gl.drawElements(am, p.g.n, p.g.tipo, 0); }); }
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, E.ms); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, E.res.f); gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.COLOR_BUFFER_BIT, gl.NEAREST);
     gl.bindFramebuffer(gl.FRAMEBUFFER, E.res.f); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, E.pbo); gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, 0); gl.bindBuffer(gl.PIXEL_PACK_BUFFER, null); E.sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush();
   } finally { CAM = cam0; COM = com0; ESCENA = esc0; NIV.ao = ao0; MUNDO.sombraLista = so0; SOMB.activa = sa0; _modN = mn0; gl.bindVertexArray(null); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.depthRange(0, 1); gl.clearColor(0, 0, 0, 1); }
@@ -5152,7 +5200,7 @@ function desmembrar(z, fuente, dx, dy, dz, cabeza, fuerza) { // solo visual: cab
 function morirVisual(z, fuente, dx, dy, dz, cabeza, fuerza, m) { var de = z.derr; z.muerte = m || muerteTipo(z, fuente, dx, dz, cabeza, fuerza); if (de && z.muerte.tipo !== 3) { z.muerte.tipo = de.tipo; z.muerte.lado = de.lado; z.muerte.t = de.t; z.muerte.dur = de.dur; } z.derr = null; z.vida = 0; z.ata = 0; z.ataT = -1; z.oculto = false; z.fantasma = 1; if (fuente === "llama") z.quema = 4; desmembrar(z, fuente, dx, dy, dz, cabeza, fuerza); if (z.tipo !== "jefe") { sfx("muerte", z.tipo, [z.x, z.z]); sfx("splat", 0, [z.x, z.z]); } }
 function matarZombi(z, fuente, dx, dy, dz, cabeza, fuerza) {
   if (z.muerte) return; dx = dx || 0; dy = dy || 0; dz = dz || 0; var d = ZOMBIS[z.tipo], slot = z.ultimoSlot || 0; morirVisual(z, fuente, dx, dy, dz, cabeza, fuerza || 0); if (slot === (MP.activo ? MP.miSlot : 0)) { J.hitKill = 0.3; J.hitT = Math.max(J.hitT, 0.2); } J.zombisMuertos++;
-  J.combo = J.comboT > 0 ? J.combo + 1 : 1; J.comboT = 1.6; if (J.combo > J.mejorCombo) J.mejorCombo = J.combo; var multi = Math.min(1 + Math.floor(J.combo / 5) * 0.5, 4), pts = Math.round(d.pts * multi * (z.tipo === "jefe" ? 1 + J.jefesVencidos : 1) * (z.elite ? 3 : 1)); J.puntos += pts;
+  J.combo = J.comboT > 0 ? J.combo + 1 : 1; J.comboT = 1.6; if (J.combo > J.mejorCombo) J.mejorCombo = J.combo; if (slot === (MP.activo ? MP.miSlot : 0)) retoBaja(z.tipo, fuente, cabeza); var multi = Math.min(1 + Math.floor(J.combo / 5) * 0.5, 4), pts = Math.round(d.pts * multi * (z.tipo === "jefe" ? 1 + J.jefesVencidos : 1) * (z.elite ? 3 : 1)); J.puntos += pts;
   var y = z.y + 1.75 * z.tam;
   if (MP.activo && MP.rol === "anfitrion" && MP.enPartida) { MP.bajas[slot] = (MP.bajas[slot] || 0) + 1; if (MP.jugadores.length > 1) { mpFeedBaja(slot, z.tipo); var au = mpJugadorPorSlot(slot); if (au) texto3(z.x, y + 0.5, z.z, "☠ " + au.nombre, UIEQ[slot], 16, true); mpActualizarEquipo(); } }
   texto3(z.x, y + 0.15, z.z, "+" + pts, UIC.a, z.tipo === "jefe" ? 36 : 19, true); if (J.combo >= 5 && J.combo % 5 === 0) { textoPantalla("¡COMBO x" + multi + "!", UIC.m, 32, 0.27); sfx("combo", J.combo); }
@@ -5263,6 +5311,58 @@ function actualizarJefe(z, dt) {
 function soplo(x, y, z, a, n) { for (var i = 0; i < n; i++) { var b = a + rnd(-0.3, 0.3), v = rnd(8, 12); part({ x: x, y: y, z: z, vx: Math.sin(b) * v, vy: rnd(-2.2, 0.3), vz: Math.cos(b) * v, ro: 1.2, max: rnd(0.5, 0.85), s: 0.2, ds: 1.5, gi: rnd(0, 6), vg: rnd(-3, 3), c: pick([FXI.fuego, FXI.fuego2, FXI.lengua]), a: 0.85, ad: 0.85, gan: 1.8 }); } luzD(x + Math.sin(a) * 2.5, y, z + Math.cos(a) * 2.5, 1, 0.45, 0.12, 13, 11); }
 
 /* =====================================================================
+   TODO AL MÁXIMO DE SERIE, ACABADOS DE LAS ARMAS Y RETOS DEL DÍA
+   ===================================================================== */
+// Armas, mejoras y habilidades vienen al tope para todos los jugadores, sin comprar nada
+function todoDeSerie(s) {
+  s.mejoras = {}; ARMAS.forEach(function (a) { var m = s.mejoras[a.id] = {}; MEJORAS_ARMA.forEach(function (q) { m[q.id] = q.max; }); });
+  s.globales = {}; MEJORAS_GLOBALES.forEach(function (q) { s.globales[q.id] = q.max; }); s.habilidades = {}; HABILIDADES.forEach(function (h) { s.habilidades[h.id] = true; });
+  s.deSerie = 1; return s;
+}
+function guardadoAlMaximo(base, d) { // partidas guardadas de antes: se les suman los corazones y la vida que faltaban
+  var p = base.partida; if (!d.deSerie && p && p.vidas > 0) { p.vidas = Math.min(8, p.vidas + 3 - clamp((d.globales && d.globales.vidas) | 0, 0, 3)); p.vida = 200; } return todoDeSerie(base);
+}
+/* ---------- Acabados: se compran una vez y valen para las 13 armas ---------- */
+// c: color, f: cuánto cubre, t: dibujo (1 liso, 2 camuflaje, 3 carbono, 4 lava, 5 hielo, 6 neón), m: metal, g: brillo, e: tamaño del dibujo, c2: segundo color
+var ASPECTOS = [
+  { id: "serie", nombre: "DE SERIE", desc: "El acabado original de cada arma.", precio: 0, c: [0, 0, 0], f: 0, t: 0, m: 0, g: 0, e: 1, c2: [0, 0, 0], css: ["#5b6270", "#2b2f38"] },
+  { id: "negro", nombre: "NEGRO MATE", desc: "Discreto y elegante.", precio: 150000, c: [0.028, 0.028, 0.032], f: 0.92, t: 1, m: 0.1, g: 0.30, e: 1, c2: [0, 0, 0], css: ["#3a3a42", "#0d0d10"] },
+  { id: "camuflaje", nombre: "CAMUFLAJE", desc: "Verde militar con manchas.", precio: 300000, c: [0.060, 0.090, 0.032], f: 0.94, t: 2, m: 0, g: 0.32, e: 7.5, c2: [0.15, 0.115, 0.058], css: ["#5d6b35", "#2f3a1d", "#8a7348"] },
+  { id: "carbono", nombre: "FIBRA DE CARBONO", desc: "Trenzado negro brillante.", precio: 600000, c: [0.060, 0.064, 0.074], f: 0.96, t: 3, m: 0.45, g: 0.85, e: 210, c2: [0.012, 0.012, 0.014], css: ["#4b4f58", "#15161a", "#4b4f58"] },
+  { id: "cromo", nombre: "CROMO", desc: "Metal pulido como un espejo.", precio: 1000000, c: [0.66, 0.69, 0.74], f: 0.97, t: 1, m: 0.92, g: 0.90, e: 1, c2: [0, 0, 0], css: ["#ffffff", "#7f8894", "#e6ecf2"] },
+  { id: "rosa", nombre: "ROSA NEÓN", desc: "Líneas de luz que se mueven.", precio: 2000000, c: [0.055, 0.008, 0.034], f: 0.95, t: 6, m: 0.4, g: 0.7, e: 9, c2: [1, 0.10, 0.62], css: ["#ff3da8", "#3a0a28", "#ff8ad0"] },
+  { id: "hielo", nombre: "HIELO", desc: "Cristal azul con destellos.", precio: 3500000, c: [0.13, 0.40, 0.64], f: 0.94, t: 5, m: 0.6, g: 0.95, e: 42, c2: [0.62, 0.90, 1], css: ["#dff6ff", "#4aa8dc", "#b5e6ff"] },
+  { id: "lava", nombre: "LAVA", desc: "Roca negra con grietas encendidas.", precio: 5000000, c: [0.035, 0.022, 0.020], f: 0.96, t: 4, m: 0, g: 0.28, e: 9, c2: [1, 0.24, 0.03], css: ["#ff7a1a", "#1c0f0c", "#ffb340"] },
+  { id: "oro", nombre: "ORO 24K", desc: "Oro macizo. El más lujoso.", precio: 10000000, c: [0.95, 0.56, 0.12], f: 0.97, t: 1, m: 0.90, g: 0.80, e: 1, c2: [0, 0, 0], css: ["#fff0a8", "#d99a1c", "#ffe27a"] }
+];
+function aspDatos() { var a = SAVE.asp; if (!a || typeof a !== "object" || !a.tengo || !a.de) a = SAVE.asp = { tengo: { serie: 1 }, de: {} }; return a; }
+function aspIdx(id) { var a = aspDatos(), q = a.de[id]; if (!q || q === "serie" || !a.tengo[q]) return 0; for (var i = 1; i < ASPECTOS.length; i++) if (ASPECTOS[i].id === q) return i; return 0; }
+function aspPoner(u, i) { if (!u.uAsp) return; var q = ASPECTOS[i | 0] || ASPECTOS[0]; gl.uniform4f(u.uAsp, q.c[0], q.c[1], q.c[2], q.f); if (!q.f) return; gl.uniform4f(u.uAspB, q.t, q.m, q.g, q.e); gl.uniform3f(u.uAspC, q.c2[0], q.c2[1], q.c2[2]); }
+function aspTodas(id) { var a = aspDatos(); ARMAS.forEach(function (w) { a.de[w.id] = id; }); aspCambiado(); }
+function aspSiguiente(arma) { var a = aspDatos(), L = ASPECTOS.filter(function (q) { return a.tengo[q.id] || !q.precio; }), i = 0; L.forEach(function (q, k) { if (q.id === (a.de[arma] || "serie")) i = k; }); a.de[arma] = L[(i + 1) % L.length].id; aspCambiado(); }
+function aspCambiado() { slots.forEach(function (s, i) { var c = s.b.querySelector("canvas"); if (c) iconoEn(c, ARMAS[i], aspIdx(ARMAS[i].id)); }); guardar(); }
+function iconoEn(cv, a, k) { // dibujo pequeño del arma con su acabado
+  var c = iconosArma[a.id] || (iconosArma[a.id] = iconoArma(a.id, 58, 30)), x = cv.getContext("2d"), q = ASPECTOS[k | 0] || ASPECTOS[0]; if (cv.width !== c.width || cv.height !== c.height) { cv.width = c.width; cv.height = c.height; } x.setTransform(1, 0, 0, 1, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = "source-over"; x.clearRect(0, 0, cv.width, cv.height); x.drawImage(c, 0, 0); if (!q.f) return cv;
+  var g = x.createLinearGradient(0, 0, cv.width * 0.35, cv.height); q.css.forEach(function (h, i) { g.addColorStop(i / (q.css.length - 1), h); }); x.globalCompositeOperation = "source-atop"; x.globalAlpha = 0.74; x.fillStyle = g; x.fillRect(0, 0, cv.width, cv.height); x.globalAlpha = 0.55; x.globalCompositeOperation = "overlay"; x.drawImage(c, 0, 0); x.globalAlpha = 1; x.globalCompositeOperation = "source-over"; return cv;
+}
+/* ---------- Retos del día: tres distintos cada día, con premio en euros ---------- */
+var RETOS = [
+  ["bajas", "Elimina 120 zombis", 120, 200000], ["cabezas", "Elimina 30 zombis de un tiro en la cabeza", 30, 300000], ["jefes", "Derrota a 2 jefes", 2, 500000], ["olas", "Supera 6 oleadas", 6, 300000], ["explosion", "Elimina 40 zombis con explosiones", 40, 300000],
+  ["perro", "Caza 10 perros infectados", 10, 250000], ["gigante", "Derriba 4 gigantes", 4, 350000], ["llama", "Quema a 40 zombis con el lanzallamas", 40, 250000], ["rayo", "Elimina 40 zombis con el arma eléctrica", 40, 250000], ["combo", "Llega a un combo de 25", 25, 300000], ["blindado", "Elimina 15 zombis blindados", 15, 250000]
+];
+function retosHoy() {
+  var f = new Date(), dia = f.getFullYear() * 10000 + (f.getMonth() + 1) * 100 + f.getDate(), r = SAVE.retos; if (r && r.dia === dia && Array.isArray(r.l) && r.l.length === 3) return r; var L = [], s = dia % 9973; while (L.length < 3) { s = (s * 137 + 71) % 9973; var k = s % RETOS.length; if (!L.some(function (q) { return q[0] === RETOS[k][0]; })) L.push([RETOS[k][0], 0, 0]); } return SAVE.retos = { dia: dia, l: L };
+}
+function retoDatos(id) { for (var i = 0; i < RETOS.length; i++) if (RETOS[i][0] === id) return RETOS[i]; return RETOS[0]; }
+function retoSuma(id, n, tope) { // tope: el valor es una marca que alcanzar, no una suma
+  retosHoy().l.forEach(function (q) { if (q[0] !== id || q[2]) return; var d = retoDatos(id); q[1] = Math.min(d[2], tope ? Math.max(q[1], n) : q[1] + n); if (q[1] < d[2]) return; q[2] = 1; SAVE.monedas += d[3]; SAVE.monedasTotales += d[3]; sfx("desbloqueo"); textoPantalla("★ RETO CUMPLIDO ★", UIC.a, 30, 0.30); toast("Reto cumplido: " + d[1] + " · +" + euros(d[3])); guardar(); });
+}
+function retoBaja(tipo, fuente, cabeza) { retoSuma("bajas", 1); if (cabeza) retoSuma("cabezas", 1); if (tipo === "jefe") retoSuma("jefes", 1); if (fuente === "explosion" || fuente === "bomba") retoSuma("explosion", 1); if (fuente === "llama" || fuente === "rayo") retoSuma(fuente, 1); if (tipo === "perro" || tipo === "gigante" || tipo === "blindado") retoSuma(tipo, 1); retoSuma("combo", J ? J.combo : 0, true); }
+function retosPintar() {
+  var e = $("retos"); if (!e) return; e.innerHTML = "<h3>RETOS DE HOY</h3>" + retosHoy().l.map(function (q) { var d = retoDatos(q[0]); return '<div class="reto' + (q[2] ? " hecho" : "") + '"><span>' + d[1] + "</span><b>" + (q[2] ? "✔ COBRADO" : "+" + euros(d[3])) + '</b><u><i style="width:' + Math.round(q[1] / d[2] * 100) + '%"></i></u><small>' + q[1] + " / " + d[2] + "</small></div>"; }).join("");
+}
+
+/* =====================================================================
    LA PARTIDA: disparos, granadas, habilidades, oleadas y dibujo
    ===================================================================== */
 ZOMBIS.arrastrado = { nombre: "Zombi arrastrado", vida: 26, vel: 20, dano: 8, tam: 1.0, pts: 12, mon: 1, desde: 2 };
@@ -5363,7 +5463,8 @@ function disparar() {
   var A = J.A, V = VISTA, a = armaActual(), C = miraDesde(), dx = C.fx, dy = C.fy, dz = C.fz, quieto = 1 - 0.45 * suave(V.ads), dis = (a.modo === "bala" ? a.dispersion * 0.26 * quieto * (0.55 + Math.min(1, V.calor2 || 0) * 0.9) * (A.moviendo ? 1.25 : 1) : 0), O;
   if (V.ads > 0.7) dis *= 0.35; if (esTactil && a.modo !== "granada" && a.modo !== "llama") { O = zombiCono(C.x, C.y, C.z, dx, dy, dz, a.modo === "cohete" ? 0.05 : 0.075, 45, true); if (O) { var k = O.a <= 0 ? 0 : 1; if (k) { dx = (O.x - C.x) / O.d; dy = (O.y - C.y) / O.d; dz = (O.w - C.z) / O.d; dis *= 0.4; } } }
   if (dis) { var g1 = rnd(0, TAU), g2 = Math.sqrt(Math.random()) * dis; dx += (C.rx * Math.cos(g1) + C.ux * Math.sin(g1)) * g2; dy += C.uy * Math.sin(g1) * g2; dz += (C.rz * Math.cos(g1) + C.uz * Math.sin(g1)) * g2; var l = Math.hypot(dx, dy, dz); dx /= l; dy /= l; dz /= l; }
-  A.cd = Math.max(0, A.cd) * 0 + cadenciaDe(a); A.recargaT = 0; A.fogonazo = 0.055; V.disparos++; V.sinDisparar = 0; V.calor2 = Math.min(1.2, (V.calor2 || 0) + (a.auto ? 0.16 : 0.3)); if (Math.random() < (a.modo === "llama" || a.modo === "laser" ? 0.25 : 1)) J.disparos++;
+  A.cd = Math.max(-0.02, Math.min(0, A.cd)) + cadenciaDe(a); // el resto del fotograma cuenta: así la cadencia máxima es la de verdad
+  A.recargaT = 0; A.fogonazo = 0.055; V.disparos++; V.sinDisparar = 0; V.calor2 = Math.min(1.2, (V.calor2 || 0) + (a.auto ? 0.16 : 0.3)); if (Math.random() < (a.modo === "llama" || a.modo === "laser" ? 0.25 : 1)) J.disparos++;
   A.retroceso = Math.min(2, (a.auto ? A.retroceso * 0.6 : 0) + (a.modo === "llama" || a.modo === "laser" ? 0.12 : 1)); V.kick += Math.min(a.retroceso, 1.7) * 0.030 * (1 - 0.35 * V.ads); V.kickY += rnd(-1, 1) * a.retroceso * 0.012; var b = V.boca, sem = 1 + rndi(0, 99999), R = null, ok = false;
   if (a.modo === "granada") { A.lanzarT = 0.38; sfx("granada"); }
   else if (a.modo === "cohete") { sfx("lanzacohetes"); temblar(6); humo3(C.x - dx * 0.4 + C.rx * 0.2, C.y - 0.05, C.z - dz * 0.4 + C.rz * 0.2, 5, 0.7, 0.5, 0.5, 0.5, 0.5, 0.3, 1); destello3(b[0], b[1], b[2], 1, 0.6, 0.25, 9, 9, 0.12, 0.5); }
@@ -5439,18 +5540,18 @@ function soltarZombi() {
 }
 function empezarOleada(n) {
   J.oleada = n; var esJefe = n % 5 === 0, nj = mpNumJugadores(), mj = 1 + 0.55 * (nj - 1), nueva = (n - 1) % ESCENARIOS.length, cambia = nueva !== J.escena || n === 1 || !MUNDO || MUNDO.idx !== nueva; J.evento = elegirEvento(n); if (J.evento) J.eventoPrev = J.evento;
-  J.porSalir = esJefe ? Math.min(90, Math.round((10 + n * 2) * mj)) : Math.min(170, Math.round((12 + n * 4) * mj * (J.evento === "horda" ? 1.35 : 1))); J.salidaT = n === 1 ? 1.6 : 1.0; J.enOleada = true; J.saleTot = J.porSalir;
+  J.porSalir = esJefe ? Math.min(110, Math.round((12 + n * 3) * mj)) : Math.min(210, Math.round((14 + n * 5) * mj * (J.evento === "horda" ? 1.35 : 1))); J.salidaT = n === 1 ? 1.6 : 1.0; J.enOleada = true; J.saleTot = J.porSalir;
   if (cambia) { J.escena = nueva; mundoPoner(nueva); colocarJugador(); J.fundido = 1; J.zombis.length = 0; J.enem.length = J.proy.length = J.pickups.length = J.acidos.length = J.fuegosS.length = J.retrasos.length = 0; for (var s in EQUIPO) { var q = salidaJugador(+s); EQUIPO[s].x = EQUIPO[s].tx = q.x; EQUIPO[s].z = EQUIPO[s].tz = q.z; } } aplicarEvento(); rompiblesPoner(J.escena, n);
   var ev = EVENTOS[J.evento]; mostrarAviso(ev ? "OLEADA " + n + " · " + ev[0] : "OLEADA " + n, ev ? ev[1] + " · " + J.porSalir + " zombis" : ESCENARIOS[nueva].nombre + " · " + J.porSalir + " zombis" + (nj > 1 ? " · equipo de " + nj : ""), !!ev); sfx("oleada"); if (esJefe) J.esperaJefe = 4; modoMusica("juego"); actualizarHud(); actualizarBarraArmas(); mundoPedir(n % ESCENARIOS.length); svOleada(); guardar();
 }
 function oleadaTerminada() {
-  J.enOleada = false; J.evento = ""; aplicarEvento(); MOD.oR = 0; var bonus = Math.round(10 * J.oleada * (1 + 0.3 * (mpNumJugadores() - 1))), C = CAM; darMonedas(bonus, C.x + C.fx * 3, 1.5, C.z + C.fz * 3); SAVE.mejorOleada = Math.max(SAVE.mejorOleada, J.oleada); guardar();
+  J.enOleada = false; J.evento = ""; aplicarEvento(); MOD.oR = 0; retoSuma("olas", 1); var bonus = Math.round(10 * J.oleada * (1 + 0.3 * (mpNumJugadores() - 1))), C = CAM; darMonedas(bonus, C.x + C.fx * 3, 1.5, C.z + C.fz * 3); SAVE.mejorOleada = Math.max(SAVE.mejorOleada, J.oleada); guardar();
   if (J.oleada % 5 === 0) { J.entreT = 2.6; J.trasJefe = true; sfx("victoria"); } else { mostrarAviso("¡OLEADA SUPERADA!", "+" + bonus + " € de bonificación"); sfx("superada"); J.entreT = 3.6; }
 }
 function oleadasActualizar(dt, dtR) {
   if (J.enOleada) {
     if (J.esperaJefe > 0) { J.esperaJefe -= dt; if (J.esperaJefe <= 0) crearJefe(); }
-    if (J.porSalir > 0) { J.salidaT -= dt; if (J.salidaT <= 0) { if (vivosN() >= mpMaxVivos() || (J.jefe && vivosN() >= mpMaxVivos() * 0.6)) J.salidaT = 0.22; else { var lote = 1, pE = 0.16 + 0.07 * mpNumJugadores() + Math.min(0.22, J.oleada * 0.012) + (J.evento === "horda" ? 0.3 : 0); while (lote < 3 && J.porSalir > lote && Math.random() < pE) lote++; for (var i = 0; i < lote; i++) { soltarZombi(); J.porSalir--; } J.salidaT = Math.max(0.16, 0.92 - J.oleada * 0.04 - 0.09 * (mpNumJugadores() - 1)) * rnd(0.55, 1.15) * (J.evento === "horda" ? 0.55 : 1) * (vivosN() < 4 ? 0.6 : 1); } } }
+    if (J.porSalir > 0) { J.salidaT -= dt; if (J.salidaT <= 0) { if (vivosN() >= mpMaxVivos() || (J.jefe && vivosN() >= mpMaxVivos() * 0.6)) J.salidaT = 0.22; else { var lote = 1, pE = 0.16 + 0.07 * mpNumJugadores() + Math.min(0.22, J.oleada * 0.012) + (J.evento === "horda" ? 0.3 : 0); while (lote < 3 && J.porSalir > lote && Math.random() < pE) lote++; for (var i = 0; i < lote; i++) { soltarZombi(); J.porSalir--; } J.salidaT = Math.max(0.13, 0.74 - J.oleada * 0.035 - 0.09 * (mpNumJugadores() - 1)) * rnd(0.55, 1.15) * (J.evento === "horda" ? 0.55 : 1) * (vivosN() < 4 ? 0.6 : 1); } } }
     else if (vivosN() === 0 && !(J.esperaJefe > 0) && !J.jefe) oleadaTerminada();
   } else if (J.entreT > 0 && J.finT <= 0) { J.entreT -= dtR; if (!J.trasJefe && J.entreT < 0.75) J.fundido = Math.max(J.fundido, 1 - J.entreT / 0.75); if (J.entreT <= 0) { if (J.trasJefe) { J.trasJefe = false; mostrarVictoria(); } else empezarOleada(J.oleada + 1); } }
 }
@@ -5495,7 +5596,7 @@ function actualizar(dtR) {
 function cadaveres() { var n = 0, max = [6, 11, 16][nivelGraf], i, z; for (i = J.zombis.length - 1; i >= 0; i--) { z = J.zombis[i]; if (!z.muerte) continue; n++; if (z.muerte.t > CADAVER_T || n > max && z.muerte.t > 1.6) z.hunde = (z.hunde || 0) + 0.016; if (z.hunde > 0) z.y = alturaSuelo(z.x, z.z) - z.hunde * 0.55; if (z.muerte.t > 50 || z.hunde > 1) { if (MP.zmap) delete MP.zmap[z.id]; J.zombis.splice(i, 1); } } }
 
 /* ---------- Dibujo de un fotograma ---------- */
-var _mods = [], _modN = 0; function modelo3(g, x, y, z, rx, ry, rz) { var o = _mods[_modN] || (_mods[_modN] = { m: m4() }); _modN++; rot3(o.m, x, y, z, rx, ry, rz); o.g = g; ESCENA.modelos.push(o); return o; }
+var _mods = [], _modN = 0; function modelo3(g, x, y, z, rx, ry, rz) { var o = _mods[_modN] || (_mods[_modN] = { m: m4() }); _modN++; rot3(o.m, x, y, z, rx, ry, rz); o.g = g; o.asp = 0; ESCENA.modelos.push(o); return o; }
 function personajeDibujar(z, t, dt) { z.d = Math.hypot(z.x - CAM.x, z.z - CAM.z); var ve = visibleEsfera(CAM.planos, z.x, z.y + z.r * 0.5, z.z, z.r + 0.4); z.sal = (z.sal || 0) + 1; if (ve || z.d < 5) { if (z.d < 16 || z.sal % 2 === 0 || !z.hv) { z.gvx += (-z.gx * 95 - z.gvx * 11) * dt; z.gvz += (-z.gz * 95 - z.gvz * 11) * dt; z.gx += z.gvx * dt; z.gz += z.gvz * dt; animar(z, t); z.hv = true; } } else { z.hv = false; if (z.muerte && !z.pose) { animar(z, t); } } z.ga = Math.max(0, z.ga - dt * 2.6); z.fuego = z.quema > 0 ? 1 : Math.max(0, (z.fuego || 0) - dt); if (ve && (z.fantasma > 0.02)) { ESCENA.pers.push(z); if (z.d < 26 && !(z.muerte && z.muerte.t > 1)) sombraPie(z.x, z.z, (z.tipo === "arrastrado" ? 0.75 : 0.52) * z.tam * (z.rad > 0.6 ? 1.25 : 1), 0.55 * (z.nace > 0.5 ? 0 : 1) / (1 + (z.y - alturaSuelo(z.x, z.z)))); if (z.quema > 0 && Math.random() < 0.6 * NIV.part + 0.1) { var q = huesoPunto(z.h, pick([0, 1, 2, 2, 11, 14]), rnd(-0.12, 0.12), z.mod.P.pecho[1] * rnd(0.5, 1), rnd(-0.1, 0.1), _pt); part({ x: q[0], y: q[1], z: q[2], vy: rnd(0.8, 1.7), vx: rnd(-0.2, 0.2), vz: rnd(-0.2, 0.2), max: rnd(0.3, 0.6), s: rnd(0.16, 0.32), ds: -0.2, gi: rnd(0, 6), vg: rnd(-3, 3), c: pick([FXI.fuego, FXI.fuego2, FXI.lengua]), a: 0.8, ad: 0.88, gan: 1.6, en: 0.15 }); if (z.d < 14) luzD(z.x, 1, z.z, 1, 0.45, 0.1, 3, 5); } if (z.dorado && Math.random() < 0.2) part({ x: z.x + rnd(-0.5, 0.5), y: z.y + rnd(0.3, 1.8), z: z.z + rnd(-0.5, 0.5), vy: 0.4, max: 0.6, s: 0.03, c: FXI.estrella, r: 1, g: 0.8, b: 0.2, ad: 1, gan: 2 }); } }
 function dibujarJuego(dt, dtR) {
   if (!MUNDO || !motorListo) return; var t = tMundo, A = J.A, i; camaraJuego(dt, dtR); ESCENA.pers.length = 0; ESCENA.modelos.length = 0; _modN = 0; ambienteEmitir(dt, t);
@@ -5593,7 +5694,7 @@ function svOleada() { // suministros repartidos por el mapa al empezar cada olea
   if (!svActivo()) return; svRecord(); J.pickups = J.pickups.filter(function (b) { return !b.fijo; }); var L = jugadores3(); for (var i = 0; i < 5; i++) { var p = puntoAparicion(L, 7, 26, false, false); if (p) J.pickups.push({ t: i < 3 ? "municion" : "salud", x: p.x, z: p.z, y: 0, vida: 0, fijo: true }); }
   if (J.oleada === 1) setTimeout(function () { if (svActivo() && estado === "jugando") toast("Supervivencia: compra armas pulsándolas dos veces y busca cajas en el radar"); }, 2600);
 }
-function svMenu() { var r = SAVE.sup, e = $("supInfo"); if (e) e.textContent = r && r.ola ? "Tu récord: oleada " + r.ola + " · " + formato(r.puntos) + " puntos" : "Balas contadas, armas que se ganan y suministros"; }
+function svMenu() { retosPintar(); var r = SAVE.sup, e = $("supInfo"); if (e) e.textContent = r && r.ola ? "Tu récord: oleada " + r.ola + " · " + formato(r.puntos) + " puntos" : "Balas contadas, armas que se ganan y suministros"; }
 avatarRefrescarMenu = (function (ant) { return function () { ant.apply(this, arguments); svMenu(); }; })(avatarRefrescarMenu);
 
 /* =====================================================================
@@ -5784,7 +5885,7 @@ function construirBarraArmas() {
     var b = document.createElement("button");
     b.type = "button"; b.className = "arma-slot"; b.setAttribute("aria-label", a.nombre);
     var c = iconosArma[a.id] || (iconosArma[a.id] = iconoArma(a.id, 58, 30));
-    var cv = document.createElement("canvas"); cv.width = c.width; cv.height = c.height; cv.getContext("2d").drawImage(c, 0, 0);
+    var cv = document.createElement("canvas"); cv.width = c.width; cv.height = c.height; iconoEn(cv, a, aspIdx(a.id));
     b.appendChild(cv);
     var num = document.createElement("span"); num.className = "num"; num.textContent = i < 10 ? (i + 1) % 10 : i + 1; b.appendChild(num);
     var mun = document.createElement("span"); mun.className = "mun"; b.appendChild(mun);
@@ -6225,7 +6326,7 @@ function empezarJuego() {
   if (MP.activo && MP.rol === "invitado") { toast("Espera a que el anfitrión empiece la partida"); return; } iniciarAudio(); entradaRaton();
   conMundo(0, function () {
     if (MP.activo && MP.rol === "invitado") return; if (MP.activo && MP.rol === "anfitrion") { MP.enPartida = true; MP.pausaRemota = false; MP.miras = {}; MP.ultimoDisparo = {}; MP.bajas = {}; var fb = $("mpBajas"); if (fb) fb.innerHTML = ""; mpBroadcast({ t: "inicio", escena: 0 }); } // todos a la misma partida
-    iniciarPartida(); SAVE.partidas++; if (MP.activo) { toast("¡Partida en equipo! Cubríos las espaldas"); mpEnviarSnapshot(true); } else if (SAVE.partidas <= 3) toast(esTactil ? "Mitad izquierda: moverte · mitad derecha: mirar · botón rojo: disparar" : "WASD moverte · ratón mirar · clic disparar · Mayús correr");
+    iniciarPartida(); SAVE.partidas++; if (MP.activo) { toast("¡Partida en equipo! Cubríos las espaldas"); mpEnviarSnapshot(true); } else if (SAVE.partidas <= 3) setTimeout(function () { if (estado === "jugando") toast(esTactil ? "Mitad izquierda: moverte · mitad derecha: mirar · botón rojo: disparar" : "WASD moverte · ratón mirar · clic disparar · Mayús correr"); }, 2600);
   });
 }
 function continuarPartida() {
@@ -6254,19 +6355,24 @@ function dibujarMenu(dt) {
 function flecha(a, b) { return a === b ? "<b>" + a + "</b>" : a + ' <i class="fl">▶</i> <b>' + b + "</b>"; }
 function dec(n) { return n >= 100 ? String(Math.round(n)) : (Math.round(n * 10) / 10).toLocaleString("es-ES"); }
 function nivelesHTML(n, max) { var h = '<div class="niv">'; for (var i = 0; i < max; i++) h += '<i class="' + (i < n ? "on" : "") + '"></i>'; return h + "</div>"; }
-function iconoDe(a) { var c = iconosArma[a.id] || (iconosArma[a.id] = iconoArma(a.id, 58, 30)), cv = document.createElement("canvas"); cv.width = c.width; cv.height = c.height; cv.getContext("2d").drawImage(c, 0, 0); return cv; }
+function iconoDe(a, k) { return iconoEn(document.createElement("canvas"), a, k === undefined ? aspIdx(a.id) : k); }
 var PAPEL = { pistola: "Todo terreno", fusil: "Ráfagas", escopeta: "De cerca", granada: "Grupos", ametralladora: "Arrasar", francotirador: "De lejos", lanzallamas: "Quemar", lanzacohetes: "Jefes", electrica: "Cadena", laser: "En fila", ak: "Mucho daño", subfusil: "Muy rápida", ligera: "Aguantar" };
 function valorMejora(a, id, n) { var g = J ? [J.furiaT, J.potT] : null, r; if (id === "d") r = Math.round(a.dano * (1 + 0.2 * n) * (a.perdigones || 1) * 10) / 10; else if (id === "c") r = Math.round(10 * (1 + 0.09 * n) / a.cadencia) / 10; else r = Math.max(1, Math.round(a.cargador * (1 + 0.2 * n))); return dec(r); }
 function valorGlobal(id, n) { return { vida: (100 + 20 * n) + " de vida", vidas: (3 + n) + " corazones", recarga: (n ? "−" : "") + 10 * n + " % recarga", velocidad: "+" + 11 * n + " % velocidad", monedas: "+" + 15 * n + " % euros", barricada: (n ? "−" : "") + 10 * n + " % daño" }[id]; }
 function pintarTienda() {
   document.querySelectorAll(".monedasTxt").forEach(function (e) { e.textContent = euros(SAVE.monedas); }); document.querySelectorAll(".tab").forEach(function (t) { t.classList.toggle("activa", t.dataset.tab === tabActual); });
-  var lista = $("lista"), sc = lista.scrollTop, ay = { armas: "Las 13 armas ya son tuyas, con balas ilimitadas.", mejoras: "Mejoras permanentes: ves lo que tienes y lo que pasarás a tener.", global: "Mejoras permanentes para ti en todas las partidas.", habilidades: "Se compran una vez y se recargan solas durante la partida." }; $("tiendaAyuda").textContent = ay[tabActual]; lista.innerHTML = "";
+  var lista = $("lista"), sc = lista.scrollTop, ay = { armas: "Las 13 armas son tuyas y vienen de serie al nivel máximo, con balas ilimitadas.", aspectos: "Compra un acabado una vez y ponlo en las armas que quieras. Tus compañeros también lo ven.", mejoras: "Todo viene de serie al nivel máximo, para ti y para todos los jugadores.", global: "Tus mejoras vienen de serie al nivel máximo en todas las partidas.", habilidades: "Las 4 vienen de serie y se recargan solas durante la partida." }; $("tiendaAyuda").textContent = ay[tabActual]; lista.innerHTML = "";
   function tarjeta(cab) { var it = document.createElement("div"); it.className = "item"; if (cab) it.appendChild(cab); lista.appendChild(it); return it; }
   function cabArma(a, txt) { var cab = document.createElement("div"); cab.className = "cab"; cab.appendChild(iconoDe(a)); var tt = document.createElement("div"); tt.innerHTML = "<h4>" + a.nombre + '</h4><small><span class="papel">' + PAPEL[a.id] + "</span> " + txt + "</small>"; cab.appendChild(tt); return cab; }
   function falta(it, precio) { if (SAVE.monedas < precio) { var f = document.createElement("div"); f.className = "req"; f.textContent = "Te faltan " + euros(precio - SAVE.monedas); it.appendChild(f); } }
   if (tabActual === "armas") ARMAS.forEach(function (a) {
     var it = tarjeta(cabArma(a, a.desc)), st = document.createElement("div"), d = Number(a.dano * (1 + 0.2 * nivelMejora(a.id, "d")) * (a.perdigones || 1)), c = (1 + 0.09 * nivelMejora(a.id, "c")) / a.cadencia, dps = d * c; st.className = "barras"; st.innerHTML = [["Daño", dec(d), Math.pow(d / 280, 0.5)], ["Disparos/s", dec(c), Math.pow(c / 32, 0.5)], ["Daño/s", dec(dps), Math.pow(dps / 420, 0.7)]].map(function (q) { return "<div><span>" + q[0] + '</span><u><i style="width:' + Math.round(clamp(q[2], 0.05, 1) * 100) + '%"></i></u><b>' + q[1] + "</b></div>"; }).join(""); it.appendChild(st);
-    var n = nivelMejora(a.id, "d") + nivelMejora(a.id, "c") + nivelMejora(a.id, "m"), f = document.createElement("div"); f.className = "pie"; f.innerHTML = '<span class="tuya">✔ TUYA · BALAS ∞</span>'; var b = document.createElement("button"); b.type = "button"; b.className = "comprar mini"; b.textContent = n >= 15 ? "AL MÁXIMO" : "MEJORAR (" + n + "/15)"; b.addEventListener("click", function () { sfx("clic"); tabActual = "mejoras"; pintarTienda(); var q = $("lista").children[a.idx]; if (q) $("lista").scrollTop = q.offsetTop - $("lista").offsetTop; }); f.appendChild(b); it.appendChild(f);
+    var n = nivelMejora(a.id, "d") + nivelMejora(a.id, "c") + nivelMejora(a.id, "m"), f = document.createElement("div"); f.className = "pie"; f.innerHTML = '<span class="tuya">★ NIVEL ' + (n >= 15 ? "MÁXIMO" : n + "/15") + ' · BALAS ∞</span>'; var b = document.createElement("button"); b.type = "button"; b.className = "comprar mini"; b.textContent = ASPECTOS[aspIdx(a.id)].nombre + " ▸"; b.setAttribute("aria-label", "Cambiar el acabado de " + a.nombre); b.addEventListener("click", function () { sfx("clic"); if (Object.keys(aspDatos().tengo).length < 2) { tabActual = "aspectos"; pintarTienda(); $("lista").scrollTop = 0; return; } aspSiguiente(a.id); pintarTienda(); }); f.appendChild(b); it.appendChild(f);
+  });
+  else if (tabActual === "aspectos") ASPECTOS.forEach(function (q, k) {
+    var D = aspDatos(), mia = !q.precio || !!D.tengo[q.id], puesta = ARMAS.every(function (a) { return aspIdx(a.id) === k; }), it = tarjeta(), cab = document.createElement("div"), mu = document.createElement("div"); it.className = "item acabado"; cab.innerHTML = "<h4>" + q.nombre + "</h4><small>" + q.desc + "</small>"; mu.className = "muestra"; [1, 10, 5].forEach(function (i) { mu.appendChild(iconoDe(ARMAS[i], k)); }); it.appendChild(mu); it.appendChild(cab);
+    if (!mia) { it.appendChild(botonCompra(q.precio, false, "", function () { D.tengo[q.id] = 1; aspTodas(q.id); })); falta(it, q.precio); return; }
+    var b = document.createElement("button"); b.type = "button"; b.className = "comprar" + (puesta ? " hecho" : " mini"); b.textContent = puesta ? "✔ PUESTO EN TODAS" : "PONER EN TODAS"; b.disabled = puesta; b.addEventListener("click", function () { sfx("sacar"); aspTodas(q.id); pintarTienda(); }); it.appendChild(b);
   });
   else if (tabActual === "mejoras") ARMAS.forEach(function (a) {
     var it = tarjeta(cabArma(a, a.idx < 10 ? "Tecla " + (a.idx + 1) % 10 : ["1.ª tecla tras el 0", "2.ª tecla tras el 0", "Tecla retroceso"][a.idx - 10])); MEJORAS_ARMA.forEach(function (mj) {
@@ -7959,12 +8065,12 @@ var EQ_PREP = 0; // en la sala ya se van cosiendo los trajes, para que nadie apa
 function equipoPreparar(ahora) { if (!MP.activo || ahora - EQ_PREP < 400) return; EQ_PREP = ahora; MP.jugadores.forEach(function (j) { if (j.slot !== MP.miSlot) figuraEquipo(perfilDeSlot(j.slot)); }); }
 function figuraEquipoLista(p) { var h = humanoEquipo(p); if (h) return h; var m = figuraEquipo(p); if (m) return m; for (var k in MODELOS) if (k.indexOf("eq|") === 0) return MODELOS[k]; return null; }
 function perfilDeSlot(slot) { var j = mpJugadorPorSlot(slot); if (!j) return avatarDefecto(); if (j.__cl !== j.perfil) { j.__cl = j.perfil; j.__pf = avatarSanear(j.perfil || { nombre: j.nombre }, true); if (!j.__pf.nombre) j.__pf.nombre = j.nombre; } return j.__pf || avatarDefecto(); }
-function equipoPoner(slot, x, z, y, yaw, pitch, arma, corre) { // llega la posición de un compañero
+function equipoPoner(slot, x, z, y, yaw, pitch, arma, corre, asp) { // llega la posición de un compañero
   var e = EQUIPO[slot]; if (!e) { e = EQUIPO[slot] = { slot: slot, x: x, z: z, y: y, yaw: yaw, pitch: pitch, tx: x, tz: z, ty: y, fase: 0, mov: 0, vel: 0, "var": 0.3, camisa: "#888888", pantalon: "#444444", tipo: "normal", tam: 1, rad: 0.3, nace: 0, quema: 0, fogT: 0, arma: arma, rumbo: yaw + Math.PI }; e.f0 = 0.4 + slot * 0.2; e.ata = 0; e.gx = e.gz = e.gvx = e.gvz = 0; e.muerte = null; e.quita = 0; e.fuego = 0; e.fantasma = 1; e.ga = 0; e.ba = 0.5; e.h = new Float32Array(240); e.r = 1.6; e.boca = 0.02; e.estilo = "humano"; e.d = 99; }
-  if (Math.hypot(e.x - x, e.z - z) > 5) { e.x = x; e.z = z; e.y = y; } e.tx = x; e.tz = z; e.ty = y; e.tyaw = yaw; e.tpitch = pitch; e.arma = arma; e.corre = corre; e.visto = tiempo; return e;
+  if (Math.hypot(e.x - x, e.z - z) > 5) { e.x = x; e.z = z; e.y = y; } e.tx = x; e.tz = z; e.ty = y; e.tyaw = yaw; e.tpitch = pitch; e.arma = arma; e.asp = clamp(asp | 0, 0, ASPECTOS.length - 1); e.corre = corre; e.visto = tiempo; return e;
 }
 function equipoActualizar(dt) {
-  if (!MP.activo) return; var f = 1 - Math.exp(-dt * 13); for (var s in EQUIPO) { var e = EQUIPO[s]; if (+s === MP.miSlot || !mpJugadorPorSlot(+s) || tiempo - e.visto > 5) { delete EQUIPO[s]; continue; } var x0 = e.x, z0 = e.z; e.x += (e.tx - e.x) * f; e.z += (e.tz - e.z) * f; e.y += (e.ty - e.y) * f; e.yaw += difAng(e.tyaw, e.yaw) * f; e.pitch += (e.tpitch - e.pitch) * f; e.vel = lerp(e.vel, Math.hypot(e.x - x0, e.z - z0) / Math.max(dt, 1e-4), Math.min(1, dt * 9)); e.fogT = Math.max(0, e.fogT - dt); if (e.laser) { e.laser.t -= dt; if (e.laser.t <= 0) e.laser = null; } var dv = Math.cos(Math.atan2(e.x - x0, e.z - z0) - e.yaw - Math.PI); e.fase += e.vel * dt / 1.5 * (dv < -0.3 ? -1 : 1); e.mov = lerp(e.mov, clamp(e.vel / 1.4, 0, 1), Math.min(1, dt * 9)); e.rumbo = e.yaw + Math.PI; }
+  if (!MP.activo) return; var f = 1 - Math.exp(-dt * 13); for (var s in EQUIPO) { var e = EQUIPO[s]; if (+s === MP.miSlot || !mpJugadorPorSlot(+s) || tiempo - e.visto > 5) { delete EQUIPO[s]; continue; } var x0 = e.x, z0 = e.z; e.x += (e.tx - e.x) * f; e.z += (e.tz - e.z) * f; e.y += (e.ty - e.y) * f; e.yaw += difAng(e.tyaw, e.yaw) * f; e.pitch += (e.tpitch - e.pitch) * f; e.vel = lerp(e.vel, Math.hypot(e.x - x0, e.z - z0) / Math.max(dt, 1e-4), Math.min(1, dt * 9)); e.fogT = Math.max(0, e.fogT - dt); if (e.laser) { e.laser.t -= dt; if (e.laser.t <= 0) e.laser = null; } var dv = Math.cos(Math.atan2(e.x - x0, e.z - z0) - e.yaw - Math.PI); e.fase += e.vel * dt / 1.5 / zancada(e.vel) * (dv < -0.3 ? -1 : 1); e.mov = lerp(e.mov, clamp(e.vel / 1.4, 0, 1), Math.min(1, dt * 9)); e.rumbo = e.yaw + Math.PI; }
 }
 function equipoBoca(e, o) { var a = ARMA3D[ARMAS[e.arma].id], b = a.boca, m = e.mA; if (!m) { o[0] = e.x - Math.sin(e.yaw) * 0.6; o[1] = e.y + 1.4; o[2] = e.z - Math.cos(e.yaw) * 0.6; return o; } o[0] = m[0] * b[0] + m[4] * b[1] + m[8] * b[2] + m[12]; o[1] = m[1] * b[0] + m[5] * b[1] + m[9] * b[2] + m[13]; o[2] = m[2] * b[0] + m[6] * b[1] + m[10] * b[2] + m[14]; return o; }
 var _bq = [0, 0, 0];
@@ -7991,7 +8097,7 @@ function equipoEtiquetas(t, k) {
 var TIPOS3 = ["normal", "rapido", "blindado", "explosivo", "toxico", "gigante", "mutante", "mini", "jefe", "arrastrado", "perro", "gritona"];
 function q1(v) { return Math.round(v * 10) / 10; } function q2(v) { return Math.round(v * 100) / 100; }
 function mpEnviarSnapshot(forzar) {
-  if (!MP.activo || MP.rol !== "anfitrion" || !MP.enPartida || !J) return; var ahora = performance.now(); if (!forzar && ahora - MP.ultimoSnap < 66) return; MP.ultimoSnap = ahora; var A = J.A, eq = [[0, q2(A.x), q2(A.z), q2(A.y), q2(A.yaw), q2(A.pitch), A.arma, MANDO.corre ? 1 : 0]]; for (var s in EQUIPO) { var e = EQUIPO[s]; if (+s) eq.push([+s, q2(e.tx), q2(e.tz), q2(e.ty), q2(e.tyaw), q2(e.tpitch), e.arma, e.corre ? 1 : 0]); }
+  if (!MP.activo || MP.rol !== "anfitrion" || !MP.enPartida || !J) return; var ahora = performance.now(); if (!forzar && ahora - MP.ultimoSnap < 66) return; MP.ultimoSnap = ahora; var A = J.A, eq = [[0, q2(A.x), q2(A.z), q2(A.y), q2(A.yaw), q2(A.pitch), A.arma, MANDO.corre ? 1 : 0, aspIdx(ARMAS[A.arma].id)]]; for (var s in EQUIPO) { var e = EQUIPO[s]; if (+s) eq.push([+s, q2(e.tx), q2(e.tz), q2(e.ty), q2(e.tyaw), q2(e.tpitch), e.arma, e.corre ? 1 : 0, e.asp | 0]); }
   var b = []; MUNDO.barriles.forEach(function (q, i) { if (!q.vivo) b.push(i); });
   var snap = { t: "snap", d3: 1, seq: ++MP.seq, estado: estado, oleada: J.oleada, puntos: J.puntos, vida: Math.round(J.vida), vidaMax: J.vidaMax, vidas: J.vidas, vidasTot: J.vidasTot, rb: ROMP.map(function (q, i) { return q.vivo ? -1 : i; }).filter(function (i) { return i >= 0; }), escena: J.escena, evento: J.evento, escudoT: q1(J.escudoT), furiaT: q1(J.furiaT), potT: q1(J.potT), invulT: q1(J.invulT), combo: J.combo, comboT: q1(J.comboT), enOleada: !!J.enOleada, entreT: q2(J.entreT), trasJefe: !!J.trasJefe, finT: q2(J.finT), porSalir: J.porSalir, zombisMuertos: J.zombisMuertos, cd: { aereo: q1(J.cd.aereo), escudo: q1(J.cd.escudo), furia: q1(J.cd.furia), botiquin: q1(J.cd.botiquin) }, eq: eq, br: b,
     zombis: J.zombis.filter(function (z) { return !z.muerte; }).map(function (z) { var j = z.tipo === "jefe"; return [z.id, TIPOS3.indexOf(z.tipo), q2(z.x), q2(z.z), q2(z.y), q2(z.rumbo), q2(clamp(z.vida / Math.max(1, z.vidaMax), 0, 1)), (z.quema > 0 ? 1 : 0) | (z.aturdido > 0 ? 2 : 0) | (z.elite ? 4 : 0) | (z.dorado ? 8 : 0) | (z.oculto ? 16 : 0) | (z.rabia ? 32 : 0) | (z.mecha > 0 ? 64 : 0) | (z.mano ? 128 : 0) | (z.derr && z.derr.suelo > 0 ? 256 : 0), q2(z.ata || 0), q2(z.nace || 0), Math.max(0, CAMISAS.indexOf(z.camisa)), Math.max(0, PANTALONES.indexOf(z.pantalon)), q2(z["var"]), q2(z.tam), j ? JEFES.indexOf(z.jefe) : -1, z.escudoMax ? q2(clamp(z.escudo / z.escudoMax, 0, 1)) : 0, q2(j ? z.fantasma : 1), q2(z.boca || 0), q2(Math.max(z.grita || 0, z.lanza || 0)), q2(z.agacha || 0)]; }),
@@ -8004,8 +8110,8 @@ function mpZombiNuevo(d) { var t = TIPOS3[d[1]] || "normal", f = d[7]; var z = {
 function mpAplicarSnapshot(s) {
   if (!J || !MP.enPartida || !s.d3) return; if (s.seq && s.seq <= MP.ultimoSeq) return; MP.ultimoSeq = s.seq || MP.ultimoSeq;
   if (s.escena !== J.escena || !MUNDO || MUNDO.idx !== s.escena) { J.fundido = 1; if (MP.cambiando === s.escena) return; MP.cambiando = s.escena; mundoPedir(s.escena, function () { MP.cambiando = -1; if (!J || !MP.enPartida) return; J.escena = s.escena; mundoPoner(s.escena); J.zombis.length = J.proy.length = J.enem.length = J.pickups.length = J.acidos.length = J.fuegosS.length = 0; MP.zmap = {}; colocarJugador(); J.fundido = 1; mundoPedir((s.escena + 1) % ESCENARIOS.length); }); return; }
-  J.oleada = s.oleada; J.puntos = s.puntos; J.vida = s.vida; J.vidaMax = s.vidaMax; J.vidas = s.vidas; J.vidasTot = s.vidasTot; J.escudoT = s.escudoT; J.furiaT = s.furiaT; J.potT = s.potT || 0; J.invulT = s.invulT || 0; J.combo = s.combo; J.comboT = s.comboT || 1; J.enOleada = !!s.enOleada; J.entreT = s.entreT; J.trasJefe = !!s.trasJefe; J.porSalir = s.porSalir | 0; J.zombisMuertos = s.zombisMuertos; if (s.finT > 0 && J.finT <= 0) { sfx("caigo"); buclesOff(); } J.finT = s.finT || 0; if (s.cd) for (var k in J.cd) J.cd[k] = s.cd[k] || 0; if ((s.evento || "") !== J.evento) { J.evento = s.evento || ""; aplicarEvento(); }
-  (s.eq || []).forEach(function (m) { if (m[0] !== MP.miSlot) equipoPoner(m[0], m[1], m[2], m[3], m[4], m[5], clamp(m[6] | 0, 0, ARMAS.length - 1), !!m[7]); }); MUNDO.barriles.forEach(function (b, i) { if (b.vivo && (s.br || []).indexOf(i) >= 0) b.vivo = false; });
+  J.oleada = s.oleada; J.puntos = s.puntos; J.vida = s.vida; J.vidaMax = s.vidaMax; J.vidas = s.vidas; J.vidasTot = s.vidasTot; J.escudoT = s.escudoT; J.furiaT = s.furiaT; J.potT = s.potT || 0; J.invulT = s.invulT || 0; J.combo = s.combo; J.comboT = s.comboT || 1; if (J.enOleada && !s.enOleada && s.entreT > 0) retoSuma("olas", 1); J.enOleada = !!s.enOleada; J.entreT = s.entreT; J.trasJefe = !!s.trasJefe; J.porSalir = s.porSalir | 0; J.zombisMuertos = s.zombisMuertos; if (s.finT > 0 && J.finT <= 0) { sfx("caigo"); buclesOff(); } J.finT = s.finT || 0; if (s.cd) for (var k in J.cd) J.cd[k] = s.cd[k] || 0; if ((s.evento || "") !== J.evento) { J.evento = s.evento || ""; aplicarEvento(); }
+  (s.eq || []).forEach(function (m) { if (m[0] !== MP.miSlot) equipoPoner(m[0], m[1], m[2], m[3], m[4], m[5], clamp(m[6] | 0, 0, ARMAS.length - 1), !!m[7], m[8]); }); MUNDO.barriles.forEach(function (b, i) { if (b.vivo && (s.br || []).indexOf(i) >= 0) b.vivo = false; });
   if (J.rompK !== s.escena + "-" + s.oleada) { J.rompK = s.escena + "-" + s.oleada; rompiblesPoner(s.escena, s.oleada); } (s.rb || []).forEach(function (i) { if (ROMP[i]) rompRomper(ROMP[i]); });
   var vistos = {}; (s.zombis || []).forEach(function (d) {
     vistos[d[0]] = true; var z = MP.zmap[d[0]]; if (!z) { if (!figuraLista(TIPOS3[d[1]] === "jefe" ? JEFES[Math.max(0, d[14])].id : TIPOS3[d[1]])) figuraPedir(TIPOS3[d[1]] === "jefe" ? JEFES[Math.max(0, d[14])].id : TIPOS3[d[1]], 0, true); z = MP.zmap[d[0]] = mpZombiNuevo(d); J.zombis.push(z); } if (z.muerte) return;
@@ -8036,8 +8142,8 @@ function golpeInvitado(a, R) { // sangre, destello y marcador en tu pantalla; el
 function mpMandarDisparo(a, R, dx, dy, dz, sem) {
   var m = { t: "disparo", arma: J.A.arma, d: [mpRedondea(dx, 4), mpRedondea(dy, 4), mpRedondea(dz, 4)], s: sem, o: [q2(miraDesde().x), q2(miraDesde().y), q2(miraDesde().z)], mejoraD: nivelMejora(a.id, "d"), mejoraC: nivelMejora(a.id, "c") }; if (R) { m.g = R.h.filter(function (h) { return h.z; }).slice(0, 24).map(function (h) { return [h.z.id, h.c ? 1 : 0, q2(h.m)]; }); m.b = R.h.filter(function (h) { return h.b !== undefined; }).map(function (h) { return h.b; }); m.r = R.h.some(function (h) { return h.e; }) ? 1 : 0; } mpEnviarAlAnfitrion(m);
 }
-function mpEnviarMira(ahora) { if (!MP.activo || MP.rol !== "invitado" || !MP.enPartida || !J || estado !== "jugando" || ahora - (MP.ultimaMira || 0) < 62) return; MP.ultimaMira = ahora; var A = J.A; mpEnviarAlAnfitrion({ t: "mira", p: [q2(A.x), q2(A.z), q2(A.y), q2(A.yaw), q2(A.pitch)], arma: A.arma, c: MANDO.corre && A.velReal > 4 ? 1 : 0 }); }
-function mpMiraRecibida(j, msg) { var p = msg.p; if (!Array.isArray(p) || !J) return; equipoPoner(j.slot, num(p[0], -MITAD, MITAD), num(p[1], -MITAD, MITAD), num(p[2], -2, 8), num(p[3], -7, 7), num(p[4], -1.5, 1.5), clamp(msg.arma | 0, 0, ARMAS.length - 1), !!msg.c); }
+function mpEnviarMira(ahora) { if (!MP.activo || MP.rol !== "invitado" || !MP.enPartida || !J || estado !== "jugando" || ahora - (MP.ultimaMira || 0) < 62) return; MP.ultimaMira = ahora; var A = J.A; mpEnviarAlAnfitrion({ t: "mira", p: [q2(A.x), q2(A.z), q2(A.y), q2(A.yaw), q2(A.pitch)], arma: A.arma, s: aspIdx(ARMAS[A.arma].id), c: MANDO.corre && A.velReal > 4 ? 1 : 0 }); }
+function mpMiraRecibida(j, msg) { var p = msg.p; if (!Array.isArray(p) || !J) return; equipoPoner(j.slot, num(p[0], -MITAD, MITAD), num(p[1], -MITAD, MITAD), num(p[2], -2, 8), num(p[3], -7, 7), num(p[4], -1.5, 1.5), clamp(msg.arma | 0, 0, ARMAS.length - 1), !!msg.c, msg.s); }
 
 /* ---------- El disparo de un compañero, visto por los demás ---------- */
 function mpVisualDisparo(slot, armaIdx, d, sem) {
@@ -8046,8 +8152,9 @@ function mpVisualDisparo(slot, armaIdx, d, sem) {
   equipoBoca(e, _bq); var bx = _bq[0], by = _bq[1], bz = _bq[2], R = calcularDisparo(a, e.x, e.y + ALTO_OJOS, e.z, dx, dy, dz, sem | 0, 0.05); if (a.modo === "laser") { var f = R.f[0]; e.laser = { t: 0.12, f: f }; } else pintarDisparo(a, R, bx, by, bz, dx, dy, dz, false); if (MP.rol === "invitado") R.h.slice(0, 5).forEach(function (h) { if (h.z && Math.random() < 0.7) sangrar(h.x, h.y, h.w, h.dx, h.dy, h.dz, con ? 1 : 4, colorSangre(h.z.tipo, h.z.jefe && h.z.jefe.id), 0.7); });
 }
 function mpDisparoRemoto(jugador, msg) { // el anfitrión comprueba cadencia, alcance y daño
-  if (!MP.enPartida || !J || estado !== "jugando" || J.finT > 0) return; var idx = msg.arma | 0; if (idx < 0 || idx >= ARMAS.length || !Array.isArray(msg.d)) return; var a = ARMAS[idx], ahora = performance.now(); if (ahora - (jugador.ultimoDisparo || 0) < Math.max(25, a.cadencia * 1000 * 0.6)) return; jugador.ultimoDisparo = ahora;
-  var e = EQUIPO[jugador.slot]; if (!e) return; var dx = num(msg.d[0], -1, 1), dy = num(msg.d[1], -1, 1), dz = num(msg.d[2], -1, 1), l = Math.hypot(dx, dy, dz); if (l < 0.5) return; dx /= l; dy /= l; dz /= l; var dano = a.dano * (1 + 0.2 * clamp(msg.mejoraD | 0, 0, 5)) * (J.furiaT > 0 ? 2 : 1) * (J.potT > 0 ? 1.35 : 1), o = Array.isArray(msg.o) ? msg.o : [], ox = num(o[0], e.tx - 1.5, e.tx + 1.5, e.tx), oy = num(o[1], e.ty + 0.3, e.ty + 2.2, e.ty + ALTO_OJOS), oz = num(o[2], e.tz - 1.5, e.tz + 1.5, e.tz); J.disparos++;
+  if (!MP.enPartida || !J || estado !== "jugando" || J.finT > 0) return; var idx = msg.arma | 0; if (idx < 0 || idx >= ARMAS.length || !Array.isArray(msg.d)) return; var a = ARMAS[idx], ahora = performance.now(); var cada = cadenciaDe(a) * 1000 * 0.88, q = jugador.cubo || (jugador.cubo = { t: ahora, n: 16 }); q.n = Math.min(16, q.n + (ahora - q.t) / cada); q.t = ahora; MP.dRec = (MP.dRec | 0) + 1; if (q.n < 1) return; q.n--; MP.dOk = (MP.dOk | 0) + 1; jugador.ultimoDisparo = ahora; // internet los trae a tandas: se cuentan por media, no uno a uno
+ 
+  var e = EQUIPO[jugador.slot]; if (!e) return; var dx = num(msg.d[0], -1, 1), dy = num(msg.d[1], -1, 1), dz = num(msg.d[2], -1, 1), l = Math.hypot(dx, dy, dz); if (l < 0.5) return; dx /= l; dy /= l; dz /= l; var dano = danoDe(a), /* nivel máximo para todos */ o = Array.isArray(msg.o) ? msg.o : [], ox = num(o[0], e.tx - 1.5, e.tx + 1.5, e.tx), oy = num(o[1], e.ty + 0.3, e.ty + 2.2, e.ty + ALTO_OJOS), oz = num(o[2], e.tz - 1.5, e.tz + 1.5, e.tz); J.disparos++;
   if (a.modo === "granada" || a.modo === "cohete") lanzar(a, ox, oy, oz, dx, dy, dz, dano, jugador.slot);
   else { var R = { h: [], f: [], a: a }, max = a.modo === "perdigon" ? a.perdigones : a.modo === "bala" ? 1 : a.modo === "rayo" ? a.saltos : 24, alc = a.modo === "llama" ? 11 : a.modo === "rayo" ? 40 : 92; (Array.isArray(msg.g) ? msg.g : []).slice(0, max).forEach(function (g) { if (!Array.isArray(g)) return; var z = null, i; for (i = 0; i < J.zombis.length; i++) if (J.zombis[i].id === g[0]) z = J.zombis[i]; if (!z || z.muerte) return; var p = g[1] ? cabezaZ(z, [0, 0, 0]) : pechoZ(z, [0, 0, 0]), x = p[0] - ox, y = p[1] - oy, w = p[2] - oz, d = Math.hypot(x, y, w) || 1; if (d > alc) return; R.h.push({ z: z, c: !!g[1], m: num(g[2], 0, 1.35, 1), x: p[0] - x / d * 0.15, y: p[1], w: p[2] - w / d * 0.15, dx: x / d, dy: y / d, dz: w / d }); });
     (Array.isArray(msg.b) ? msg.b : []).slice(0, 3).forEach(function (b) { b = b | 0; if (MUNDO.barriles[b] && MUNDO.barriles[b].vivo) { var q = MUNDO.barriles[b]; R.h.push({ b: b, m: 1, x: q.x, y: q.y + 0.5, w: q.z }); } }); if (msg.r) { var r = rayoRocas(ox, oy, oz, dx, dy, dz, 60); if (r) R.h.push({ e: r.e, m: 1, x: r.e.x, y: r.e.y, w: r.e.z }); } if (R.h.length && aplicarDisparo(a, R, dano, jugador.slot)) J.aciertos++; }
@@ -8079,7 +8186,7 @@ function mpDatosInvitado(msg) {
     case "hab": if (J) { sfx("habilidad"); if (msg.id === "aereo") avionSalir(0, J.A.yaw); else if (msg.id === "botiquin") curaVista(); } break;
     case "muerte":
       if (msg.bajas) MP.bajas = msg.bajas; if (msg.slot !== undefined && MP.jugadores.length > 1) { mpFeedBaja(msg.slot, msg.tipo); mpActualizarEquipo(); }
-      if (J) { var x = num(msg.x, -40, 40), z = num(msg.z, -40, 40), q = MP.zmap && MP.zmap[msg.id], y = (q ? q.y + 1.75 * q.tam : 1.8), au = msg.slot !== undefined ? mpJugadorPorSlot(msg.slot) : null; if (au && MP.jugadores.length > 1) texto3(x, y + 0.5, z, "☠ " + au.nombre, UIEQ[msg.slot] || UIC.b, 16, true); if (msg.pts) texto3(x, y + 0.15, z, "+" + (msg.pts | 0), UIC.a, msg.tipo === "jefe" ? 36 : 19, true); if (msg.slot === MP.miSlot) { J.hitKill = 0.3; J.hitT = 0.2; } if (q && !q.muerte) { var d = Array.isArray(msg.d) ? msg.d : [0, 0]; q.x = x; q.z = z; morirVisual(q, String(msg.f || "bala"), num(d[0], -1, 1), 0, num(d[1], -1, 1), !!msg.c, msg.c ? 99 : 10, msg.m && typeof msg.m === "object" ? msg.m : null); if (q.tipo === "jefe") { temblar(20); sfx("jefeMuere", 0, [x, z]); for (var i = 0; i < 6; i++) J.retrasos.push({ t: 0.25 + i * 0.22, f: explosionVista, a: [x + rnd(-1.4, 1.4), rnd(0.6, 2.4), z + rnd(-1.4, 1.4), 2.6, { aire: true }] }); ocultarBarraJefe(); } } } break;
+      if (J) { var x = num(msg.x, -40, 40), z = num(msg.z, -40, 40), q = MP.zmap && MP.zmap[msg.id], y = (q ? q.y + 1.75 * q.tam : 1.8), au = msg.slot !== undefined ? mpJugadorPorSlot(msg.slot) : null; if (au && MP.jugadores.length > 1) texto3(x, y + 0.5, z, "☠ " + au.nombre, UIEQ[msg.slot] || UIC.b, 16, true); if (msg.pts) texto3(x, y + 0.15, z, "+" + (msg.pts | 0), UIC.a, msg.tipo === "jefe" ? 36 : 19, true); if (msg.slot === MP.miSlot) { J.hitKill = 0.3; J.hitT = 0.2; retoBaja(msg.tipo, String(msg.f || ""), !!msg.c); } if (q && !q.muerte) { var d = Array.isArray(msg.d) ? msg.d : [0, 0]; q.x = x; q.z = z; morirVisual(q, String(msg.f || "bala"), num(d[0], -1, 1), 0, num(d[1], -1, 1), !!msg.c, msg.c ? 99 : 10, msg.m && typeof msg.m === "object" ? msg.m : null); if (q.tipo === "jefe") { temblar(20); sfx("jefeMuere", 0, [x, z]); for (var i = 0; i < 6; i++) J.retrasos.push({ t: 0.25 + i * 0.22, f: explosionVista, a: [x + rnd(-1.4, 1.4), rnd(0.6, 2.4), z + rnd(-1.4, 1.4), 2.6, { aire: true }] }); ocultarBarraJefe(); } } } break;
     case "pausa": if (msg.on) mpPausaRemota(); else if (MP.pausaRemota) mpReanudarRemoto(); break;
     case "seguir": mpReanudarRemoto(); break; case "victoria": mpVictoriaRemota(msg); break; case "derrota": mpDerrotaRemota(msg); break;
     case "llena": mpEstado("Esa sala ya está llena (máximo " + MP_MAX + " jugadores).", "error"); break; case "cerrada": mpSalaCerrada(); break;
@@ -8622,6 +8729,7 @@ window.__AZ = {
   avatar: function () { return avatarGuardado ? JSON.parse(JSON.stringify(avatarGuardado)) : null; }, equipo: function () { return EQUIPO; },
   mp: function () { return { activo: MP.activo, rol: MP.rol, codigo: MP.codigo, enPartida: MP.enPartida, slot: MP.miSlot, jugadores: MP.jugadores.map(function (j) { return j.nombre; }), perfiles: MP.jugadores.map(function (j) { return { nombre: j.nombre, perfil: j.perfil || null }; }), estado: estado,
     oleada: J ? J.oleada : 0, puntos: J ? J.puntos : 0, zombis: J ? J.zombis.length : 0, porSalir: J ? J.porSalir : 0, maxVivos: mpMaxVivos(), bajas: MP.bajas, voz: { estado: VOZ.estado, silenciado: VOZ.silenciado, hablando: VOZ.hablando, llamadas: Object.keys(VOZ.llamadas).length }, saldo: SAVE.monedas, ganados: J ? J.monedas : 0 }; },
+  disparosRemotos: function () { return [MP.dRec | 0, MP.dOk | 0]; }, aspectos: function () { return Object.keys(EQUIPO).map(function (k) { return [k, EQUIPO[k].arma, EQUIPO[k].asp]; }); }, retos: function (id, n) { if (id) retoSuma(id, n); return SAVE.retos; },
   invitacion: function () { return { modo: mpModoInvitacion, codigoInvitacion: MP_CODIGO_INVITACION, borrador: avatarEdit ? { nombre: avatarEdit.nombre, ropa: avatarEdit.ropa, zapatos: avatarEdit.zapatos, gorra: avatarEdit.gorra, gafas: avatarEdit.gafas, peluca: avatarEdit.peluca, foto: !!avatarFuente } : null, enlace: MP.codigo ? mpEnlaceInvitacion() : "", mensaje: MP.codigo ? mpMensajeInvitacion() : "", whatsapp: $("btnMpWhatsApp").href }; },
   invitarConCodigo: function (c) { MP_CODIGO_INVITACION = String(c || "").toUpperCase(); mpModoInvitacion = true; mpFalloInvitacion = false; $("mpCodigoInput").value = MP_CODIGO_INVITACION; mpAbrirPantalla(); }
 };
