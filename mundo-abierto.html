@@ -43,9 +43,15 @@ input[type=range]{width:100%}select{width:100%;padding:10px;border-radius:10px;f
 #btnSaltar{right:22px;bottom:104px}#btnCorrer{right:100px;bottom:56px}#btnCoche{right:22px;bottom:186px;width:74px;height:74px;font-size:15px}
 #joy{position:absolute;left:24px;bottom:28px;width:128px;height:128px;border-radius:50%;border:2px solid rgba(255,255,255,.45);background:rgba(8,18,38,.35);pointer-events:auto}
 #joy i{position:absolute;left:39px;top:39px;width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.75)}
+#carga{position:fixed;inset:0;z-index:40;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;background:linear-gradient(180deg,#0a1830,#123a6e);font-size:26px;font-weight:900;text-align:center;padding:24px}
+#carga small{font-size:16px;font-weight:600;color:#cfe1ff}
+#carga .giro{width:54px;height:54px;border-radius:50%;border:6px solid rgba(255,255,255,.25);border-top-color:#ffd23f;animation:gira 1s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+#version{margin-top:14px;color:#ffd23f;font-weight:800;font-size:14px;text-shadow:0 2px 8px #000}
 @media(pointer:fine){.tbtn,#joy{display:none}}
 </style></head><body>
 <div id="gl"></div>
+<div id="carga" class="oculto"><div class="giro"></div>Cargando ciudad…<small>Personas reales, tráfico y armas</small></div>
 <div id="menu"><div class="caja">
 <h1><span class="a">ADRIÁN</span><span class="b">MUNDO ABIERTO</span></h1>
 <p>Ciudad viva con personas reales, tráfico, coches para conducir y armas como en el juego de zombis. El modo zombis sigue en el menú principal del juego.</p>
@@ -54,6 +60,7 @@ input[type=range]{width:100%}select{width:100%;padding:10px;border-radius:10px;f
 <button class="mm" id="btnPerso">PERSONALIZACIÓN</button>
 <button class="mm" id="btnConfig">CONFIGURACIÓN</button>
 </div>
+<div id="version">Versión 3 · personas reales y armas</div>
 <button class="mm" id="btnZombis">🧟 MODO ZOMBIS<small>Volver al juego de zombis</small></button>
 </div></div>
 
@@ -234,6 +241,22 @@ function crearPersonaReal(nombre,tinte,lod){
    br.position.set(l*.34,1.24,0);br.rotation.z=l*.18;grupo.add(br);
    const pi=new THREE.Mesh(new THREE.CylinderGeometry(.1,.075,.92,10),matPa);
    pi.position.set(l*.14,.47,0);grupo.add(pi);});
+  const matPelo=new THREE.MeshStandardMaterial({color:tinte.pelo,roughness:.95});
+  const pelo=new THREE.Mesh(new THREE.SphereGeometry(.255,20,14),matPelo);
+  pelo.position.set(0,2.02,-.035);pelo.scale.set(1,.82,1);grupo.add(pelo);
+  const matOjo=new THREE.MeshBasicMaterial({color:0x1a120c});
+  [-1,1].forEach(l=>{const ojo=new THREE.Mesh(new THREE.SphereGeometry(.028,10,8),matOjo);
+   ojo.position.set(l*.085,1.95,.225);grupo.add(ojo);
+   const mano=new THREE.Mesh(new THREE.SphereGeometry(.07,12,10),matP);
+   mano.position.set(l*.40,.88,0);grupo.add(mano);
+   const zap=new THREE.Mesh(new THREE.BoxGeometry(.15,.09,.30),
+    new THREE.MeshStandardMaterial({color:0x222222,roughness:.8}));
+   zap.position.set(l*.14,.045,.05);grupo.add(zap);});
+  const nariz=new THREE.Mesh(new THREE.SphereGeometry(.035,10,8),matP);
+  nariz.position.set(0,1.89,.24);grupo.add(nariz);
+  const cinturon=new THREE.Mesh(new THREE.CylinderGeometry(.265,.265,.09,14),
+   new THREE.MeshStandardMaterial({color:0x2b2b2b,roughness:.8}));
+  cinturon.position.y=.90;grupo.add(cinturon);
   grupo.traverse(o=>{if(o.isMesh)o.castShadow=true;});per.listo=true;});
  return per;}
 const _e=new THREE.Euler();
@@ -893,11 +916,17 @@ function aplicarCalidad(){const q=SAVE.calidad;
  renderer.setPixelRatio(q==="alta"?Math.min(devicePixelRatio,2):q==="media"?Math.min(devicePixelRatio,1.4):1);
  sol.castShadow=q!=="baja";}
 aplicarCalidad();
-$("btnJugar").onclick=()=>{jugando=true;$("menu").classList.add("oculto");$("hud").classList.remove("oculto");
- actualizarHudArma();
- aviso(innerWidth<820?"Joystick para moverte · botón rojo para disparar":"WASD para moverte · clic disparar · botón derecho apuntar · R recargar · Q cambiar arma",5200);};
+$("btnJugar").onclick=()=>{$("menu").classList.add("oculto");$("carga").classList.remove("oculto");
+ const t0=Date.now();
+ const esperar=()=>{const listos=peatones.filter(q=>q.p&&q.p.listo).length;
+  if((jugador.listo&&listos>=6)||Date.now()-t0>8000){
+   $("carga").classList.add("oculto");jugando=true;$("hud").classList.remove("oculto");
+   actualizarHudArma();
+   aviso(innerWidth<820?"Joystick para moverte · botón rojo para disparar":"WASD para moverte · clic disparar · botón derecho apuntar · R recargar · Q cambiar arma",5200);
+  }else setTimeout(esperar,120);};
+ esperar();};
 $("btnSalir").onclick=()=>{jugando=false;$("menu").classList.remove("oculto");$("hud").classList.add("oculto");};
-$("btnZombis").onclick=()=>{location.href="index.html";};
+$("btnZombis").onclick=()=>{location.href="index.html?v=3";};
 
 /* ---------- minimapa ---------- */
 const mini=$("mini").getContext("2d");
