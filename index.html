@@ -721,7 +721,7 @@ body.duelo #acciones .abtn:not(#btnRecargar){display:none}
         <div class="logo"><span class="a">ADRIÁN</span><span class="b">contra los</span><span class="c">ZOMBIS</span></div>
         <nav class="ini-nav" aria-label="Menú principal">
           <button type="button" class="mm" id="btnIrDuelo"><b>MULTIJUGADOR</b><small id="mmDuelo">1 contra 1 en línea o contra un bot</small></button>
-          <button type="button" class="mm" id="btnIrZombis"><b>MODO ZOMBIS</b><small id="mmZombis">Oleadas, jefes y cooperativo</small></button>
+          <button type="button" class="mm" id="btnIrZombis"><b>MODO ZOMBIS</b><small id="mmZombis">Oleadas, jefes y cooperativo</small></button><button type="button" class="mm" id="btnIrMundoAbierto"><b>MUNDO ABIERTO</b><small>Ciudad viva: personas, tráfico y coches para conducir</small></button>
           <button type="button" class="mm" id="btnIrTaller"><b>ARMAMENTO</b><small>Miras, silenciadores, cargadores y más</small></button>
           <button type="button" class="mm" id="btnIrConfig"><b>CONFIGURACIÓN</b><small>Controles, gráficos, sonido y servidor</small></button>
         </nav>
@@ -9630,5 +9630,5 @@ if (document.fonts && document.fonts.ready) { var listo = false; Promise.all([do
 
 </script>
 <script data-goatcounter="https://adrian-contra-zombis.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-</body>
+<script>document.getElementById("btnIrMundoAbierto").addEventListener("click",function(){location.href="mundo-abierto.html";});</script></body>
 </html>
