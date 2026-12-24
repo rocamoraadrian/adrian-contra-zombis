@@ -1,8 +1,10 @@
 # Servidor de «Adrián contra los zombis»
 
-Es el programa que une a los jugadores en las salas: **Node.js + Socket.IO**.
-En el 1 contra 1 el servidor es el árbitro: él lleva la vida, las muertes, el tiempo y el marcador.
-En el cooperativo de zombis, el móvil del anfitrión mueve a los zombis y el servidor reparte los datos.
+Es el programa que une a los jugadores en las salas: **Node.js + Socket.IO**. Sirve para los tres juegos:
+
+- **Combate** (1 contra 1 y todos contra todos): el servidor es el árbitro. Lleva la vida, las muertes, el tiempo y el marcador. Si hay bots en la sala, el árbitro es el dispositivo del anfitrión.
+- **Zombis en cooperativo**: el dispositivo del anfitrión mueve a los zombis y el servidor reparte los datos.
+- **Mundo abierto**: todos comparten la misma ciudad. Si quien creó la sala se va, los demás siguen jugando.
 
 ## Encenderlo en tu ordenador
 
@@ -38,13 +40,27 @@ Si no hay ningún servidor encendido, el juego sigue teniendo salas: conecta los
 | --- | --- |
 | `server.js` | Enciende el servidor, entrega el juego y recibe los mensajes |
 | `salas.js` | Salas privadas: códigos, quién entra, quién sale, y el reloj de los duelos |
-| `arbitro.js` | Reglas del 1 contra 1. |
+| `arbitro.js` | Reglas del 1 contra 1. Es una copia automática de `src/81_arbitro.js`: no se edita aquí |
 | `prueba.js` | Comprobación rápida: `npm test` |
 
-El juego se busca en `servidor/publico/index.html`, o en la carpeta de encima.
+El juego se busca en `servidor/publico/index.html`, en la carpeta de encima o en `web/index.html`.
+
+## Dónde va cada archivo del juego
+
+Los tres van juntos, en la misma carpeta:
+
+| Archivo o carpeta | Qué es |
+| --- | --- |
+| `index.html` | El panel con los tres juegos, más Zombis y Combate |
+| `mundo-abierto.html` | La página de la ciudad |
+| `mundo/` | Lo que necesita la ciudad: programa, personas, armas y sonidos |
+
+Si falta la carpeta `mundo/`, Zombis y Combate funcionan igual, pero la ciudad no se abre.
+La ciudad necesita una dirección web o este servidor: no funciona abriendo el archivo con doble clic.
 
 ## Límites
 
-- 1 contra 1: 2 jugadores por sala. Zombis: hasta 4.
+- Jugadores por sala: 1 contra 1, 2. Todos contra todos, 6. Zombis, 4. Mundo abierto, 8.
 - No hay cuentas ni base de datos: las salas se borran al vaciarse. Tus victorias y derrotas se guardan en tu dispositivo.
+- La voz se enciende sola al entrar en una sala. La primera vez, el navegador pide permiso para usar el micrófono: hay que pulsar **Permitir**. Eso lo exige el navegador y ningún juego puede saltárselo.
 - El micrófono solo funciona en `https://` o en `localhost`: por la Wi-Fi con `http://` el juego va, pero sin voz.
