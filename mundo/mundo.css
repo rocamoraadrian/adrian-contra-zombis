@@ -51,3 +51,5 @@ body:after{content:"";position:fixed;inset:0;background:#000;opacity:0;pointer-e
 #rgHud,.rg,.vitrina,.md-t{--rgf:var(--f)}#rgHud b,.rg b,.vitrina b,.vitrina h4,.vitrina em{font-stretch:75%}.p-rango .vitrina{max-height:none}
 @media (min-width:900px) and (max-height:860px) and (min-height:641px){#menu nav{grid-template-columns:1fr 1fr;width:min(620px,60vw);gap:4px 10px}}
 @media (max-height:500px){#tFuego2{left:calc(env(safe-area-inset-left) + 166px);bottom:196px}}
+
+#mini .bar{position:relative}body.salud-inf #bVida{background:linear-gradient(90deg,#3fcf74,#a8ffc4)}body.salud-inf #mini .bar:has(#bVida){box-shadow:0 0 0 1px #6fffa0}

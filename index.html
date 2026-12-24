@@ -685,6 +685,9 @@ body.duelo #duFeed{top:calc(var(--sat) + 122px)}@media (max-height:500px) and (o
 .panel .avatar-fila{width:min(560px,100%);gap:12px}.panel .avatar-fila .quien{flex:1 1 60px}.panel .avatar-fila .quien b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.panel .avatar-fila .rg{flex:0 1 auto;width:172px}.panel .avatar-fila .mon-ind{flex:none}#vitrina .rg{margin-bottom:6px}#vitrina h3{margin:14px 0 6px;text-align:left}
 @media (max-height:500px) and (orientation:landscape){.panel .avatar-fila{gap:8px}.panel .avatar-fila .quien span{display:none}.panel .avatar-fila .quien{flex:0 1 74px}.panel .avatar-fila .rg{width:auto;flex:1 1 0;min-width:0}.panel .avatar-fila .rgo{width:30px;height:30px}.panel .rg-t b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.panel .rg-t small{font-size:11px}.panel .mon-ind{font-size:15px}.panel .avatar-fila .quien b{font-size:15px}}
 @media (max-width:520px){.panel .avatar-fila{flex-wrap:wrap;row-gap:6px}.panel .avatar-fila .rg{order:5;flex:1 1 100%;width:100%}}
+
+/* Salud infinita */
+#barraVida{position:relative}body.salud-inf:not(.duelo) #barraVida::after{content:"∞";position:absolute;right:4px;top:50%;transform:translateY(-52%);font:700 15px/1 system-ui,sans-serif;color:#0b2a14}body.salud-inf:not(.duelo) #vidaFill{background:#5fe08a}
 </style>
 </head>
 <body>
@@ -767,6 +770,7 @@ body.duelo #duFeed{top:calc(var(--sat) + 122px)}@media (max-height:500px) and (o
         <button class="btn modo superv" id="btnSuperv" type="button"><b>SUPERVIVENCIA</b><small id="supInfo"></small></button>
         <button class="btn modo multi" id="btnMulti" type="button"><b>COOPERATIVO ONLINE</b><small>Sala privada con código, de 2 a 4 jugadores</small></button>
       </div>
+      <div class="ajustes"><div class="dos"><button type="button" class="todo btnSalud">SALUD INFINITA: NO</button></div><p class="nota">Los zombis no te quitan vida. En cooperativo vale para todo el equipo si la activa quien crea la sala.</p></div>
       <div class="bloque" id="zomMapas"><h3>ESCENARIO</h3><div class="tira" id="zomMapa"></div></div>
       <div class="dos-col">
         <div id="retos" class="retos"></div>
@@ -828,6 +832,7 @@ body.duelo #duFeed{top:calc(var(--sat) + 122px)}@media (max-height:500px) and (o
     <div class="card">
       <div class="cabeza"><button class="atras" type="button" data-atras aria-label="Volver al menú">‹</button><h2>CONFIGURACIÓN</h2></div>
       <div id="cfgHueco"></div>
+      <div class="ajustes"><div class="dos"><button type="button" class="todo btnSalud">SALUD INFINITA: NO</button></div><p class="nota">Funciona en la ciudad y en Zombis. En Combate no, para que las partidas sean justas.</p></div>
       <div class="ajustes"><div class="dos"><button type="button" class="todo" id="btnAyudaPunt">AYUDA AL APUNTAR (MÓVIL): SÍ</button></div></div>
       <div class="bloque"><h3>SERVIDOR PARA JUGAR EN LÍNEA</h3><p class="nota" id="cfgRed"></p><input class="mp-input" id="cfgServidor" type="url" inputmode="url" maxlength="120" placeholder="Dirección del servidor (opcional)" autocomplete="off" aria-label="Dirección del servidor" /><button class="btn osc" id="btnCfgServidor" type="button">GUARDAR Y COMPROBAR</button></div>
       <button class="btn osc" id="btnCfgAyuda" type="button">VER LOS CONTROLES</button>
@@ -844,6 +849,7 @@ body.duelo #duFeed{top:calc(var(--sat) + 122px)}@media (max-height:500px) and (o
         <b>📱 Móvil:</b> pon el pulgar izquierdo en la pantalla para la <b>palanca de moverte</b> (empuja a tope hacia delante para correr) · <b>desliza</b> el derecho para mirar · <b>botón rojo grande</b> para disparar (mantenlo para ráfagas y arrástralo sin soltar para apuntar a la vez) · botón de mira para apuntar mejor · un toque corto en la pantalla también dispara.<br />
         <b>💻 Ordenador:</b> <b>W A S D</b> moverte · <b>ratón</b> mirar · <b>clic</b> disparar · <b>clic derecho o C</b> apuntar (con el rifle, mira telescópica) · <b>Mayús</b> correr · <b>X</b> agacharte · <b>R</b> recargar · <b>1-0, las dos teclas siguientes, retroceso o la rueda</b> cambiar entre las 13 armas · <b>V</b> cambia entre <b>primera y tercera persona</b> · <b>Espacio o Z</b> saltar (con el ratón sin capturar, Espacio dispara) · también valen las flechas.<br />
         <b>Disparo a la cabeza:</b> doble de daño. Dispara a los <b>barriles rojos</b> cuando haya zombis cerca: explotan.<br />
+        <b>💚 Salud infinita:</b> actívala en <b>ZOMBIS</b> o en <b>CONFIGURACIÓN</b> y nada te quita vida. Vale también en la ciudad. En COMBATE no funciona.<br />
         <b>🎁 Premios que sueltan los zombis:</b> pasa por encima para cogerlos. Hay cuatro: puntos y euros dobles, baja instantánea, bomba total y vida al máximo. Desaparecen si tardas.<br />
         <b>🎖️ Rango y medallas:</b> tu rango es el mismo en la ciudad, en COMBATE y en ZOMBIS. Sube con lo que haces en los tres juegos y cada nivel trae un premio en euros. Lo ves en <b>ESTADÍSTICAS</b>.<br />
         <b>🔥 Supervivencia:</b> otro modo, para un jugador. Empiezas con la pistola, las balas se acaban y las armas se compran con lo que ganas en esa partida: pulsa un arma <b>dos veces</b> para comprarla y pulsa la que llevas para comprar balas. En cada oleada hay cajas de balas y botiquines por el mapa: míralos en el radar. No gasta tu saldo.<br />
@@ -5594,6 +5600,10 @@ function previaPintar(t) { // en MI AVATAR se ve al momento cada prenda que elig
    No usa nada de los demás archivos: tools/build.js lo mete en Zombis y
    Combate y tools/mundo.js en la ciudad. Se guarda en este dispositivo.
    ===================================================================== */
+/* Salud infinita: un solo interruptor para la ciudad y Zombis, guardado en este dispositivo. En Combate no actúa */
+var SALUD = { clave: "adrian-salud-v1", on: false }; try { SALUD.on = localStorage.getItem(SALUD.clave) === "1"; } catch (e) { /* sin almacenamiento */ }
+function saludInf() { return SALUD.on; }
+function saludPoner(v) { SALUD.on = !!v; try { localStorage.setItem(SALUD.clave, v ? "1" : "0"); } catch (e) { /* sin almacenamiento */ } if (typeof document !== "undefined") document.body.classList.toggle("salud-inf", SALUD.on); return SALUD.on; }
 var RANGO_CLAVE = "adrian-rango-v1", RANGO_MAX = 60;
 var RANGO_NOMBRES = ["RECLUTA", "SOLDADO", "SOLDADO DE PRIMERA", "CABO", "CABO PRIMERO", "SARGENTO", "SARGENTO PRIMERO", "BRIGADA", "SUBTENIENTE", "TENIENTE", "CAPITÁN", "COMANDANTE", "CORONEL", "GENERAL", "LEYENDA"];
 // id: [nombre, cómo se gana, experiencia, dibujo, color, juego]
@@ -6021,6 +6031,7 @@ function recargaDe(a) { return a.recarga * (enDuelo() ? 1 : 1 - 0.1 * nivelGloba
 function danarJugador(slot, d, x, z) {
   if (!J || J.duelo || estado !== "jugando" || J.finT > 0) return; var mio = slot === (MP.activo ? MP.miSlot : 0);
   if (J.escudoT > 0 || J.invulT > 0) { if (mio) { FXP.escudo = 1; sfx("escudoGolpe"); } return; }
+  if (saludInf()) { J.vida = J.vidaMax; if (mio) { FXP.escudo = 0.6; sfx("escudoGolpe"); } return; } /* en cooperativo la vida es de todos: vale para el equipo de quien crea la sala */
   d *= (1 - 0.1 * nivelGlobal("barricada")) / (1 + 0.22 * (mpNumJugadores() - 1)); J.vida -= d; if (mio) golpeLocal(d, x, z); else mpEnviarA(slot, { t: "golpe", d: mpRedondea(d, 1), x: mpRedondea(x, 1), z: mpRedondea(z, 1) });
   if (J.vida <= 0) {
     J.vidas--;
@@ -8528,7 +8539,7 @@ function salaModoPintar() { // la misma sala sirve para los dos modos
 
 /* ---------- Zombis ---------- */
 function mapaZombisPintar() { tira("zomMapa", [["", "TODOS, UNO POR OLEADA"]].concat(ESCENARIOS.map(function (e) { return [e.id, e.nombre]; })), escenaIdx(SAVE.mapaZ) >= 0 ? SAVE.mapaZ : "", function (v) { SAVE.mapaZ = v; guardar(); mapaZombisPintar(); }); }
-function zombisMenuPintar() { var m = $("zomMapas"), r = document.querySelector("#ovZombis .dos-col"); if (m.parentNode !== r.parentNode) r.parentNode.insertBefore(m, r); mapaZombisPintar(); refrescarMenu(); }
+function zombisMenuPintar() { var m = $("zomMapas"), r = document.querySelector("#ovZombis .dos-col"); if (m.parentNode !== r.parentNode) r.parentNode.insertBefore(m, r); mapaZombisPintar(); saludPintar(); refrescarMenu(); }
 function escenaDeOleada(n) { var f = J && J.fijo !== undefined && J.fijo !== null ? J.fijo : -1; return f >= 0 && f < ESCENARIOS.length ? f : (n - 1) % ESCENARIOS.length; }
 function escenaElegida() { return MODO_SV && !MP.activo ? -1 : escenaIdx(SAVE.mapaZ); }
 
@@ -8547,13 +8558,14 @@ function tallerDibujar(t) { // el arma gira despacio y se puede mover con el ded
   var c = $("taLienzo"), L = estudioRecoger(), x; if (L && L.width === 960) { x = c.getContext("2d"); x.clearRect(0, 0, 960, 480); x.drawImage(L, 0, 0); } if (!TALLER.arr && t - TALLER.toca > 2.5) TALLER.giro += 0.05; var id = TALLER.id, g = ARMA3D[id], lar = Math.max(0.34, Math.abs(g.boca[2]) + 0.30 + (accIdx(id, "boca") === 1 ? 0.12 : 0)); estudioDibujar(960, 480, null, { arma: id, y: 0, d: lar * 1.06, fov: 0.62, rx: 0.10, cz: -(lar * 0.5 - 0.27), cy: 0.02 }, t, TALLER.giro);
 }
 /* ---------- Configuración ---------- */
-function configPintar() { ajustesPintar(); $("btnAyudaPunt").textContent = "AYUDA AL APUNTAR (MÓVIL): " + (SAVE.ayudaPunt === false ? "NO" : "SÍ"); $("btnAyudaPunt").classList.toggle("apagado", SAVE.ayudaPunt === false); $("cfgServidor").value = SAVE.servidor || ""; redComprobar(); }
+function saludPintar() { saludPoner(saludInf()); document.querySelectorAll(".btnSalud").forEach(function (b) { b.textContent = "SALUD INFINITA: " + (saludInf() ? "SÍ" : "NO"); b.classList.toggle("apagado", !saludInf()); b.setAttribute("aria-pressed", saludInf()); }); }
+function configPintar() { ajustesPintar(); saludPintar(); $("btnAyudaPunt").textContent = "AYUDA AL APUNTAR (MÓVIL): " + (SAVE.ayudaPunt === false ? "NO" : "SÍ"); $("btnAyudaPunt").classList.toggle("apagado", SAVE.ayudaPunt === false); $("cfgServidor").value = SAVE.servidor || ""; redComprobar(); }
 function ajustesSitio() { var a = $("ajustes"), s = estado === "menu" ? $("cfgHueco") : null; if (s) { if (a.parentNode !== s) s.appendChild(a); } else { var b = $("btnSalir"); if (a.nextElementSibling !== b) b.parentNode.insertBefore(a, b); } }
 function redComprobar() { var p = $("cfgRed"); p.textContent = "Buscando servidor…"; p.className = "nota"; redBuscar(function (si) { p.className = "nota " + (si ? "bien" : ""); p.textContent = si ? "● Conectado a " + RED.url + ". Las salas usan este servidor." : (SAVE.servidor ? "No responde " + SAVE.servidor + ". " : "") + "Sin servidor propio: las salas conectan los dispositivos directamente entre sí por Internet."; }, true); }
 
 /* ---------- Botones ---------- */
 $("btnIrDuelo").addEventListener("click", clicUI(function () { menuIr("ovDuelo"); })); $("btnIrZombis").addEventListener("click", clicUI(function () { menuIr("ovZombis"); })); $("btnIrTaller").addEventListener("click", clicUI(function () { tallerAbrir("ovInicio"); })); $("btnIrConfig").addEventListener("click", clicUI(function () { menuIr("ovConfig"); }));
-$("btnIrMundoAbierto").addEventListener("click", clicUI(function () { if (MP.activo) { toast("Sal de la sala antes de cambiar de juego"); return; } guardar(); cargandoPoner("ABRIENDO LA CIUDAD…"); location.href = "mundo-abierto.html?v=5"; }));
+$("btnIrMundoAbierto").addEventListener("click", clicUI(function () { if (MP.activo) { toast("Sal de la sala antes de cambiar de juego"); return; } guardar(); cargandoPoner("ABRIENDO LA CIUDAD…"); location.href = "mundo-abierto.html?v=6"; }));
 function menuDesdeURL() { // la ciudad enlaza aquí con ?ir=duelo, todos, salaDuelo, salaTodos o zombis
   var m = /[?&]ir=(\w+)/.exec(location.search || ""), v = m && m[1]; if (/[?&](ir|panel)=/.test(location.search || "")) try { history.replaceState(null, "", location.pathname); } catch (e) {} if (!v) return; if (v === "zombis") { menuIr("ovZombis"); return; }
   var q = /^(sala)?(duelo|todos)$/i.exec(v); if (!q) return; duDatos().modo = q[2].toLowerCase(); guardar(); menuIr("ovDuelo"); if (q[1]) salaAbrir(duDatos().modo);
@@ -8565,6 +8577,7 @@ $("btnDfOtra").addEventListener("click", clicUI(dueloRevancha)); $("btnDfSala").
 $("btnTaAtras").addEventListener("click", clicUI(function () { if (TALLER.desde === "ovMulti") { mostrarOverlay("ovMulti"); mpPintarSala(); } else menuIr(TALLER.desde); })); $("btnTaSerie").addEventListener("click", clicUI(function () { ACC_RANURAS.forEach(function (r) { accPonerA(TALLER.id, r[0], 0); }); tallerPintar(); }));
 $("btnTaTodas").addEventListener("click", clicUI(function () { ARMAS.forEach(function (a) { ACC_RANURAS.forEach(function (r) { var i = accIdx(TALLER.id, r[0]), L = ACC_ARMA[a.id][r[0]]; if (a.id !== TALLER.id && ACC_ARMA[TALLER.id][r[0]] && L && L.indexOf(i) >= 0) accPonerA(a.id, r[0], i); }); }); toast("Puestos en todas las armas que los admiten"); }));
 (function () { var c = $("taLienzo"); c.addEventListener("pointerdown", function (e) { TALLER.arr = { x: e.clientX, g: TALLER.giro }; try { c.setPointerCapture(e.pointerId); } catch (er) {} }); c.addEventListener("pointermove", function (e) { if (TALLER.arr) TALLER.giro = TALLER.arr.g + (e.clientX - TALLER.arr.x) * 0.012; }); ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (n) { c.addEventListener(n, function () { TALLER.arr = null; TALLER.toca = tiempo; }); }); })();
+document.querySelectorAll(".btnSalud").forEach(function (b) { b.addEventListener("click", clicUI(function () { saludPoner(!saludInf()); saludPintar(); })); }); saludPintar();
 $("btnAyudaPunt").addEventListener("click", clicUI(function () { SAVE.ayudaPunt = SAVE.ayudaPunt === false; guardar(); configPintar(); })); $("btnCfgAyuda").addEventListener("click", clicUI(function () { mostrarOverlay("ovAyuda"); }));
 $("btnCfgServidor").addEventListener("click", clicUI(function () { var u = redDireccion($("cfgServidor").value); if (u === null) { toast("Escribe una dirección que empiece por https:// o http://"); sfx("error"); return; } if (MP.activo) { toast("Sal de la sala antes de cambiar de servidor"); return; } SAVE.servidor = u; guardar(); configPintar(); }));
 /* =====================================================================
