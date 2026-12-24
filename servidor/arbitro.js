@@ -13,7 +13,7 @@ var DUELO_ARMAS = [
   { id: "lanzallamas", d: 4, cab: 1, cad: 0.045, a0: 99, a1: 99, min: 1, n: 1, cono: 0.75, lejos: 12 }, { id: "lanzacohetes", ex: 135, r: 5, cad: 1, tope: 4 }, { id: "electrica", d: 30, cab: 1, cad: 0.36, a0: 99, a1: 99, min: 1, n: 1, cono: 0.35, lejos: 28 }, { id: "laser", d: 4.6, cab: 1.2, cad: 0.05, a0: 99, a1: 99, min: 1, n: 1 },
   { id: "ak", d: 24, cab: 1.5, cad: 0.115, a0: 22, a1: 50, min: 0.7, n: 1 }, { id: "subfusil", d: 14, cab: 1.35, cad: 0.066, a0: 10, a1: 30, min: 0.5, n: 1 }, { id: "ligera", d: 19, cab: 1.4, cad: 0.092, a0: 24, a1: 55, min: 0.7, n: 1 }
 ];
-var DUELO_VIDA = 100, DUELO_REAPARECE = 3, DUELO_PROTEGE = 1.6, DUELO_MITAD = 36, DUELO_BARRIL = { ex: 105, r: 4.6 };
+var DUELO_VIDA = 100, DUELO_CHALECO = 150, DUELO_REAPARECE = 3, DUELO_PROTEGE = 1.6, DUELO_MITAD = 36, DUELO_BARRIL = { ex: 105, r: 4.6 };
 function arbNum(v, a, b, d) { v = +v; return v === v && v !== Infinity && v !== -Infinity ? Math.min(b, Math.max(a, v)) : d || 0; }
 function arbR(v, d) { var f = Math.pow(10, d); return Math.round(v * f) / f; }
 // op: { mapa, meta (eliminaciones), tiempo (segundos), salidas: [[x, z, rumbo], ...] } · enviar(slot, mensaje) hace llegar un mensaje a un jugador
@@ -36,8 +36,8 @@ function crearArbitro(op, enviar, aTodos) {
   function danar(de, a, d, arma, cab) { // de y a son números de jugador
     var j = G[a], q = G[de]; if (!j || !j.vivo || fase !== "juego" || j.prot > 0 && de !== a || !(d > 0)) return; d = Math.min(d, j.vida); j.vida -= d; j.golpeT = 0; if (q && de !== a) q.dano += d;
     enviar(a, { k: "g", d: arbR(d, 1), v: Math.ceil(j.vida), x: q ? arbR(q.x, 1) : arbR(j.x, 1), z: q ? arbR(q.z, 1) : arbR(j.z, 1) }); if (de !== a && q) enviar(de, { k: "h", s: a, d: arbR(d, 1), c: cab ? 1 : 0 });
-    if (j.vida > 0.01) return; j.vida = 0; j.vivo = false; j.muertes++; j.rT = DUELO_REAPARECE; if (q && de !== a) { q.bajas++; if (cab) q.cabezas++; } else j.bajas = Math.max(0, j.bajas - 1);
-    todos({ k: "b", de: de, a: a, w: arma, c: cab ? 1 : 0 }); if (q && de !== a && (oro || q.bajas >= meta)) acabar(oro ? "oro" : "meta", de);
+    if (j.vida > 0.01) return; j.vida = 0; j.vivo = false; j.muertes++; j.racha = 0; j.rT = DUELO_REAPARECE; if (q && de !== a) { q.bajas++; q.racha++; if (cab) q.cabezas++; if (q.racha === 5 && q.vivo) q.vida = Math.min(DUELO_CHALECO, q.vida + 50); } else j.bajas = Math.max(0, j.bajas - 1);
+    todos({ k: "b", de: de, a: a, w: arma, c: cab ? 1 : 0, r: q && de !== a ? q.racha : 0 }); if (q && de !== a && (oro || q.bajas >= meta)) acabar(oro ? "oro" : "meta", de);
   }
   function mirar(j, m) { // posición que manda cada jugador, con control de velocidad
     var p = m.p; if (!Array.isArray(p) || !j.vivo || fase === "cuenta" || fase === "fin") { if (Array.isArray(p) && fase === "cuenta") { j.yaw = arbNum(p[3], -7, 7); j.pitch = arbNum(p[4], -1.6, 1.6); } return; }
@@ -61,7 +61,7 @@ function crearArbitro(op, enviar, aTodos) {
     cada(function (v, a) { if (!v.vivo) return; var d = Math.sqrt((v.x - x) * (v.x - x) + (v.z - z) * (v.z - z) + (v.y + 0.9 - y) * (v.y + 0.9 - y)); if (d >= w.r) return; danar(s, a, w.ex * (1 - 0.8 * d / w.r) * (ve.indexOf(a) >= 0 ? 1 : 0.3) * (a === s ? 0.55 : 1), m.b === undefined ? m.a | 0 : -1, false); });
   }
   return {
-    entrar: function (s, nombre) { if (!G[s]) G[s] = { nombre: String(nombre || "Jugador").slice(0, 14), x: 0, z: 0, y: 0, yaw: 0, pitch: 0, vida: DUELO_VIDA, vivo: false, bajas: 0, muertes: 0, dano: 0, cabezas: 0, arma: 1, asp: 0, corre: 0, agacha: 0, acc: 0, rT: 0, prot: 0, golpeT: 9, hist: [], proy: [], cubo: {}, usado: {}, listo: false, posT: 0, saltos: 0, tarde: fase !== "espera", espT: 0 }; },
+    entrar: function (s, nombre) { if (!G[s]) G[s] = { nombre: String(nombre || "Jugador").slice(0, 14), x: 0, z: 0, y: 0, yaw: 0, pitch: 0, vida: DUELO_VIDA, vivo: false, bajas: 0, muertes: 0, racha: 0, dano: 0, cabezas: 0, arma: 1, asp: 0, corre: 0, agacha: 0, acc: 0, rT: 0, prot: 0, golpeT: 9, hist: [], proy: [], cubo: {}, usado: {}, listo: false, posT: 0, saltos: 0, tarde: fase !== "espera", espT: 0 }; },
     salir: function (s, sustituye) { if (!G[s]) return; var quedan = []; cada(function (j, q) { if (q !== s) quedan.push(q); }); if (!sustituye && fase !== "fin" && quedan.length === 1) acabar("abandono", quedan[0]); delete G[s]; },
     recibir: function (s, m) {
       var j = G[s]; if (!j || !m || typeof m !== "object") return; if (m.k === "p") { if (mirar(j, m) === "vuelve") enviar(s, { k: "v", x: arbR(j.x, 2), z: arbR(j.z, 2) }); } else if (m.k === "d") disparo(j, s, m); else if (m.k === "x") explota(j, s, m); else if (m.k === "listo") j.listo = true; else if (m.k === "caer" && j.vivo && fase === "juego") danar(s, s, 999, -1, false);

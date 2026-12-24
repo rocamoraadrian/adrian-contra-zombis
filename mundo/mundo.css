@@ -43,3 +43,11 @@ body:after{content:"";position:fixed;inset:0;background:#000;opacity:0;pointer-e
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 .capa,.capa *{scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.28) transparent}
 .capa ::-webkit-scrollbar{width:8px;height:8px}.capa ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.28);border-radius:4px}.capa ::-webkit-scrollbar-track{background:transparent}
+
+/* Tu foto, tal cual, en una medalla */
+.medalla{width:44px;height:44px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 18%;border:2px solid var(--am);vertical-align:middle;margin-right:10px}.fila .medalla{margin-right:12px}@media (max-height:640px){#menu .tit p .medalla{width:30px;height:30px}}
+/* Rango */
+#menu .tit button.rg{width:min(330px,86vw);background:none;border:0;color:inherit;padding:0;margin:0 0 clamp(10px,2.2vh,20px);cursor:pointer}#menu .tit button.rg small{opacity:.85}#menu .tit p.yo{margin-bottom:8px}@media (max-height:640px){#menu .tit button.rg{margin:0 0 6px}#menu .tit .rgo{width:32px;height:32px}}
+#rgHud,.rg,.vitrina,.md-t{--rgf:var(--f)}#rgHud b,.rg b,.vitrina b,.vitrina h4,.vitrina em{font-stretch:75%}.p-rango .vitrina{max-height:none}
+@media (min-width:900px) and (max-height:860px) and (min-height:641px){#menu nav{grid-template-columns:1fr 1fr;width:min(620px,60vw);gap:4px 10px}}
+@media (max-height:500px){#tFuego2{left:calc(env(safe-area-inset-left) + 166px);bottom:196px}}
