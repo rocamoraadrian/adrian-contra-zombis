@@ -26,7 +26,7 @@ class Salas {
   }
   empezarDuelo(id, cfg, nombres) {
     const s = this.deJugador.get(id); if (!s || s.modo !== "duelo" && s.modo !== "todos" || s.anfitrion !== id || s.puestos.size < 2 || !cfg || typeof cfg !== "object") return false; this.parar(s);
-    const c = { mapa: Math.max(0, Math.min(99, cfg.mapa | 0)), meta: Math.max(1, Math.min(100, cfg.meta | 0)), tiempo: Math.max(30, Math.min(3600, cfg.tiempo | 0)), salidas: Array.isArray(cfg.salidas) ? cfg.salidas.slice(0, 40) : [], modo: s.modo }, quien = p => { for (const [q, n] of s.puestos) if (n === p) return q; return null; };
+    const c = { mapa: Math.max(0, Math.min(99, cfg.mapa | 0)), meta: Math.max(1, Math.min(100, cfg.meta | 0)), tiempo: Math.max(30, Math.min(3600, cfg.tiempo | 0)), salidas: Array.isArray(cfg.salidas) ? cfg.salidas.slice(0, 40) : [], modo: s.modo, car: cfg.car ? 1 : 0 }, quien = p => { for (const [q, n] of s.puestos) if (n === p) return q; return null; };
     s.cfg = c; const arb = s.arbitro = crearArbitro(c, (p, m) => { const q = quien(p); if (q) this.enviar(q, "duelo", m, m.k === "e"); }); for (const [q, p] of s.puestos) { arb.entrar(p, nombres && nombres.get(q)); this.enviar(q, "duelo", { k: "inicio", cfg: c }); }
     let antes = Date.now(); s.reloj = setInterval(() => { const ya = Date.now(); arb.tic((ya - antes) / 1000); antes = ya; if (arb.fuera()) this.parar(s, true); }, TIC); return true;
   }

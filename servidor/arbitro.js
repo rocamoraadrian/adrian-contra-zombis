@@ -16,7 +16,7 @@ var DUELO_ARMAS = [
 var DUELO_VIDA = 100, DUELO_CHALECO = 150, DUELO_REAPARECE = 3, DUELO_PROTEGE = 1.6, DUELO_MITAD = 36, DUELO_BARRIL = { ex: 105, r: 4.6 };
 function arbNum(v, a, b, d) { v = +v; return v === v && v !== Infinity && v !== -Infinity ? Math.min(b, Math.max(a, v)) : d || 0; }
 function arbR(v, d) { var f = Math.pow(10, d); return Math.round(v * f) / f; }
-// op: { mapa, meta (eliminaciones), tiempo (segundos), salidas: [[x, z, rumbo], ...] } · enviar(slot, mensaje) hace llegar un mensaje a un jugador
+// op: { car (1 = carrera de armas: los cohetes no se acaban), mapa, meta (eliminaciones), tiempo (segundos), salidas: [[x, z, rumbo], ...] } · enviar(slot, mensaje) hace llegar un mensaje a un jugador
 // aTodos(mensaje, menos), si se da, manda de una vez el mismo mensaje a todos menos a uno. Vale para 2 jugadores o para todos contra todos
 function crearArbitro(op, enviar, aTodos) {
   var meta = arbNum(op.meta, 1, 100, 10) | 0, total = arbNum(op.tiempo, 30, 3600, 300), G = {}, fase = "espera", t = total, cuenta = 0, oro = false, reloj = 0, envio = 0, esperaT = 0, barriles = {};
@@ -47,7 +47,7 @@ function crearArbitro(op, enviar, aTodos) {
   function disparo(j, s, m) {
     var w = DUELO_ARMAS[m.a | 0], D = m.d; if (!w || !j.vivo || fase !== "juego" || !Array.isArray(D)) return; var dx = arbNum(D[0], -1, 1), dy = arbNum(D[1], -1, 1), dz = arbNum(D[2], -1, 1), l = Math.sqrt(dx * dx + dy * dy + dz * dz); if (l < 0.5) return; dx /= l; dy /= l; dz /= l;
     var c = j.cubo[w.id] || (j.cubo[w.id] = { t: reloj, n: 8 }); c.n = Math.min(8, c.n + (reloj - c.t) / (w.cad * 0.88)); c.t = reloj; if (c.n < 1) return; c.n--; // más rápido de lo que permite el arma: no cuenta
-    if (w.tope) { if ((j.usado[w.id] | 0) >= w.tope) return; j.usado[w.id] = (j.usado[w.id] | 0) + 1; j.proy.push({ w: w, t: reloj }); } j.prot = 0; j.arma = m.a | 0;
+    if (w.tope && op.car) j.proy.push({ w: w, t: reloj }); else if (w.tope) { if ((j.usado[w.id] | 0) >= w.tope) return; j.usado[w.id] = (j.usado[w.id] | 0) + 1; j.proy.push({ w: w, t: reloj }); } j.prot = 0; j.arma = m.a | 0;
     todos({ k: "d", s: s, a: m.a | 0, d: [arbR(dx, 3), arbR(dy, 3), arbR(dz, 3)], n: arbNum(m.n, 0, 1e6) | 0, q: m.q ? 1 : 0 }, s); if (w.tope || !Array.isArray(m.g)) return;
     var suma = {}; m.g.slice(0, w.n).forEach(function (g) {
       if (!Array.isArray(g)) return; var a = g[0] | 0, v = G[a]; if (!v || a === s || !v.vivo) return; var L = v.hist.length ? v.hist : [[0, v.x, v.z]], ok = false, dist = 99, h = Math.sqrt(dx * dx + dz * dz) || 1;
