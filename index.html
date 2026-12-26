@@ -376,11 +376,10 @@ body.jugando #toast{bottom:auto;top:calc(var(--hud-arriba,70px) + 118px);font-si
 @media (min-width:521px){.item h4{font-size:13.5px;letter-spacing:.2px}}
 
 /* Mira telescópica del rifle */
-#visor{position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent min(41vh,41vw),rgba(0,0,0,.9) calc(min(41vh,41vw) + 2px),#000 calc(min(41vh,41vw) + 16px))}
-#visor:before,#visor:after{content:"";position:absolute;background:rgba(0,0,0,.85)}
-#visor:before{left:50%;top:calc(50% - min(41vh,41vw));height:calc(2*min(41vh,41vw));width:1.6px;margin-left:-.8px}
-#visor:after{top:50%;left:calc(50% - min(41vh,41vw));width:calc(2*min(41vh,41vw));height:1.6px;margin-top:-.8px}
-#visor i{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#ff2a1e;box-shadow:0 0 8px #ff2a1e}
+#visor{position:absolute;inset:0;z-index:3;pointer-events:none;--rv:min(41vh,41vw);background:radial-gradient(circle at 50% 50%,transparent calc(var(--rv)*.86),rgba(0,0,0,.3) calc(var(--rv)*.93),rgba(0,0,0,.9) var(--rv),#000 calc(var(--rv) + 12px))}
+#visor svg{position:absolute;left:50%;top:50%;width:calc(2*var(--rv));height:calc(2*var(--rv));transform:translate(-50%,-50%);filter:drop-shadow(0 0 1px rgba(255,120,95,.7))}
+#zoomBox{position:absolute;left:50%;bottom:calc(var(--hud-abajo,84px) + 14px);transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:12px;pointer-events:none}#zoomBox.oculto{display:none}
+#zoomBox b{min-width:56px;text-align:center;font-size:21px;padding:3px 9px;border-radius:9px;background:rgba(0,0,0,.6);color:#ffd84a}#zoomBox button{display:none;width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,.5);background:rgba(16,20,36,.68);color:#fff;font-size:28px;line-height:1;padding:0;touch-action:none}body.tactil #zoomBox button{display:grid;place-items:center;pointer-events:auto}
 
 /* Menú sobre el escenario vivo */
 #ovInicio{background:linear-gradient(180deg,rgba(6,5,14,.30),rgba(6,5,14,.62))}
@@ -691,12 +690,15 @@ body.duelo #duFeed{top:calc(var(--sat) + 122px)}@media (max-height:500px) and (o
 
 /* En ordenador caben las 13 armas en la barra */
 @media (min-width:1100px){body:not(.tactil) .arma-slot{flex:0 1 68px;min-width:48px}body:not(.tactil) .arma-slot canvas{width:calc(100% - 8px);height:auto}}
+
+body.tactil #zoomBox{bottom:calc(var(--hud-abajo,84px) + 46px)}
 </style>
 </head>
 <body>
 <div id="app">
   <canvas id="game" aria-label="Mundo 3D del juego. Muévete, mira a tu alrededor y dispara a los zombis."></canvas>
-  <div id="visor" class="oculto"><i></i></div>
+  <div id="visor" class="oculto"><svg viewBox="-100 -100 200 200" aria-hidden="true"><g stroke="#050505" stroke-linecap="butt" fill="none"><path stroke-width="2.6" d="M-100 0H-52M52 0H100M0 52V100"/><path stroke-width=".55" d="M-52 0H-3M3 0H52M0-100V-3M0 3V52"/><path stroke-width=".7" d="M8-1.6V1.6M-8-1.6V1.6M-1.6-8H1.6M-1.6 8H1.6M16-3V3M-16-3V3M-3-16H3M-3 16H3M24-1.6V1.6M-24-1.6V1.6M-1.6-24H1.6M-1.6 24H1.6M32-3V3M-32-3V3M-3-32H3M-3 32H3M40-1.6V1.6M-40-1.6V1.6M-1.6-40H1.6M-1.6 40H1.6M48-3V3M-48-3V3M-3-48H3M-3 48H3"/><path stroke-width=".5" d="M-7 14H7M-6 24H6M-5 34H5M-4 44H4"/></g><circle r="1.15" fill="#ff2a1e"/></svg></div>
+  <div id="zoomBox" class="oculto"><button id="btnZoomMenos" type="button" aria-label="Menos aumento">−</button><b id="zoomTxt">×4</b><button id="btnZoomMas" type="button" aria-label="Más aumento">+</button></div>
   <div id="flash"></div>
 
   <div id="hudTop" class="oculto">
@@ -853,7 +855,7 @@ body.duelo #duFeed{top:calc(var(--sat) + 122px)}@media (max-height:500px) and (o
       <div class="ayuda">
         <b>Mundo 3D libre:</b> anda por donde quieras, rodea edificios y coches y gira la vista. Los zombis salen por todo el escenario y vienen a por ti: mira el <b>radar</b> para saber por dónde.<br />
         <b>📱 Móvil:</b> pon el pulgar izquierdo en la pantalla para la <b>palanca de moverte</b> (empuja a tope hacia delante para correr) · <b>desliza</b> el derecho para mirar · <b>botón rojo grande</b> para disparar (mantenlo para ráfagas y arrástralo sin soltar para apuntar a la vez) · botón de mira para apuntar mejor · un toque corto en la pantalla también dispara.<br />
-        <b>💻 Ordenador:</b> <b>W A S D</b> moverte · <b>ratón</b> mirar · <b>clic</b> disparar · <b>clic derecho o C</b> apuntar (con el rifle, mira telescópica) · <b>Mayús</b> correr · <b>X</b> agacharte · <b>R</b> recargar · <b>1-0, las dos teclas siguientes, retroceso o la rueda</b> cambiar entre las 13 armas · <b>V</b> cambia entre <b>primera y tercera persona</b> · <b>Espacio o Z</b> saltar (con el ratón sin capturar, Espacio dispara) · también valen las flechas.<br />
+        <b>💻 Ordenador:</b> <b>W A S D</b> moverte · <b>ratón</b> mirar · <b>clic</b> disparar · <b>clic derecho o C</b> apuntar (con mira: <b>rueda o B</b> cambia el aumento ×2, ×4, ×6, ×10 y ×20) · <b>Mayús</b> correr · <b>X</b> agacharte · <b>R</b> recargar · <b>1-0, las dos teclas siguientes, retroceso o la rueda</b> cambiar entre las 13 armas · <b>V</b> cambia entre <b>primera y tercera persona</b> · <b>Espacio o Z</b> saltar (con el ratón sin capturar, Espacio dispara) · también valen las flechas.<br />
         <b>Disparo a la cabeza:</b> doble de daño. Dispara a los <b>barriles rojos</b> cuando haya zombis cerca: explotan.<br />
         <b>💚 Salud infinita:</b> actívala en <b>ZOMBIS</b> o en <b>CONFIGURACIÓN</b> y nada te quita vida. Vale también en la ciudad. En COMBATE no funciona.<br />
         <b>🎁 Premios que sueltan los zombis:</b> pasa por encima para cogerlos. Hay cuatro: puntos y euros dobles, baja instantánea, bomba total y vida al máximo. Desaparecen si tardas.<br />
@@ -5126,8 +5128,14 @@ function accMods(id) {
   ACC_RANURAS.forEach(function (r) { var i = accIdx(id, r[0]), a = ACC[r[0]][i]; if (i) M.n++; for (var k in a.m) M[k] *= a.m[k]; if (a.sil) M.sil = true; if (a.laser) M.laser = true; }); return M;
 }
 function accSilencio(id) { return accMods(id).sil; }
-function accZoom(a) { var z = accMods(a.id).mira.zo; return z || (a.id === "francotirador" ? 0.34 : a.modo === "granada" ? 0.95 : 0.66); }
-function accVisor(id) { return id === "francotirador" || !!accMods(id).mira.visor; }
+function accZoomBase(a) { var z = accMods(a.id).mira.zo; return z || (a.id === "francotirador" ? 0.34 : a.modo === "granada" ? 0.95 : 0.66); }
+// Aumentos que se pueden elegir mientras se apunta: rueda del ratón, tecla B o botones − y +
+var AUM_LARGA = [2, 4, 6, 10, 20], AUM_CORTA = [2, 4]; function accNiveles(id) { var m = accMods(id).mira; return id === "francotirador" || m.visor ? AUM_LARGA : m.zo || ACC_ARMA[id] && ACC_ARMA[id].mira && ACC_ARMA[id].mira.indexOf(3) >= 0 ? AUM_CORTA : null; }
+function accNivel(id) { var L = accNiveles(id); if (!L) return 0; var v = SAVE.zoom && SAVE.zoom[id], m = accMods(id).mira.id; return L.indexOf(v) >= 0 ? v : m === "x12" ? 10 : L === AUM_LARGA ? 4 : 2; }
+function accZoom(a) { var n = accNivel(a.id), b = accZoomBase(a); return n && (n > 2 || accNiveles(a.id) === AUM_LARGA) ? 2 * Math.atan(Math.tan(0.59) / n) / 1.18 : b; }
+function zoomCambiar(d, gira) { if (!J || estado !== "jugando" || !VISTA.apuntar) return false; var id = armaActual().id, L = accNiveles(id); if (!L) return false; var i = L.indexOf(accNivel(id)), n = gira ? (i + 1) % L.length : clamp(i + d, 0, L.length - 1); if (n !== i) { if (!SAVE.zoom || typeof SAVE.zoom !== "object") SAVE.zoom = {}; SAVE.zoom[id] = L[n]; guardar(); sfx("clic"); } return true; }
+function zoomVer() { var on = !!J && estado === "jugando" && VISTA.ads > 0.35 && VISTA.apuntar && accNiveles(armaActual().id), t = on ? "×" + accNivel(armaActual().id) : ""; if (VISTA.zTxt !== t) { VISTA.zTxt = t; $("zoomBox").classList.toggle("oculto", !on); if (on) $("zoomTxt").textContent = t; } }
+function accVisor(id) { return id === "francotirador" || !!accMods(id).mira.visor || accNivel(id) >= 4; }
 function accMiraY(id, g) { var i = accIdx(id, "mira"), s = ACC_SITIO[id]; return i && s && s.r && ACC_ALTO[i] && id !== "francotirador" ? s.r[0] + ACC_ALTO[i] : g.mira; }
 var _accB = [0, 0, 0]; function accBoca(id, g, cod) { var b = g.boca, i = accDe(id, cod, 1); if (!i) return b; _accB[0] = b[0]; _accB[1] = b[1]; _accB[2] = b[2] - (i === 1 ? 0.155 : 0.055); return _accB; }
 /* ---------- Modelos ---------- */
@@ -5242,7 +5250,7 @@ function moverJugador(dt) {
   V.incl = lerp(V.incl, clamp(-(A.vx * c - A.vz * s) * 0.0045, -0.03, 0.03), Math.min(1, dt * 7));
 }
 function camaraJuego(dt, dtR) {
-  var A = J.A, V = VISTA, a = armaActual(), am = Math.min(A.velReal / 3.5, 1.5), w = V.paso * TAU, zo = accZoom(a), ra = accMods(a.id).ads;
+  var A = J.A, V = VISTA, a = armaActual(), am = Math.min(A.velReal / 3.5, 1.5), w = V.paso * TAU, zo = V.zo = (V.zo && V.ads > 0.3 ? V.zo + (accZoom(a) - V.zo) * Math.min(1, dtR * 13) : accZoom(a)), ra = accMods(a.id).ads;
   V.ads = clamp(V.ads + (V.apuntar && A.recargaT <= 0 && J.finT <= 0 ? dtR * 6.5 * ra : -dtR * 7), 0, 1); var e = suave(V.ads); V.zoom = 1 / lerp(1, zo, e);
   V.kick = Math.max(0, V.kick - (V.kick * 9 + 0.12) * dtR); V.kickY *= Math.exp(-dtR * 9); V.golpe *= Math.exp(-dtR * 6);
   var t = J.temblor / 22, tt = tMundo * 38, mu = J.finT > 0 ? 1 - J.finT / 1.6 : 0;
@@ -6262,13 +6270,13 @@ function dibujarJuego(dt, dtR) {
   J.proy.forEach(function (p) { if (p.t === "cohete") modelo3(MALLAS.cohete, p.x, p.y, p.z, Math.asin(clamp(p.dy, -1, 1)), Math.atan2(-p.dx, -p.dz), t * 6); else modelo3(p.bomba ? MALLAS.cohete : MALLAS.granada, p.x, p.y, p.z, p.bomba ? -1.45 : p.rot, p.bomba ? Math.atan2(-p.vx, -p.vz) : p.rot * 0.7, 0); }); proyEstela(dt);
   J.enem.forEach(function (e) { if (e.t === "roca") { var o = modelo3(TRZ.mallas[0], e.x, e.y, e.z, e.rot, e.rot * 0.7, 0), k; for (k = 0; k < 11; k++) o.m[k] *= 1.05; } });
   if (J.avion && MALLAS.avion) modelo3(MALLAS.avion, J.avion.x, 24, J.avion.z, 0, Math.atan2(-J.avion.dx, -J.avion.dz), Math.sin(J.avion.t * 2) * 0.08);
-  var visor = accVisor(armaActual().id) && VISTA.ads > 0.82; visorPoner(visor); if (J.finT <= 0 || J.finT > 0.6) { vistaArma(dtR); if (visor || enTercera()) { vistaReciclar(); ESCENA.brazos.length = 0; } } else { vistaReciclar(); ESCENA.brazos.length = 0; }
+  var visor = accVisor(armaActual().id) && VISTA.ads > 0.82; visorPoner(visor); zoomVer(); if (J.finT <= 0 || J.finT > 0.6) { vistaArma(dtR); if (visor || enTercera()) { vistaReciclar(); ESCENA.brazos.length = 0; } } else { vistaReciclar(); ESCENA.brazos.length = 0; }
   if (enTercera()) yoDibujar(dt, t); rompDibujar(dt, t); enemDibujar(t); efectosDibujar(dt, t); fogonazoDibujar(t); accLaserDibujar(); climaDibujar(t);
   // Efectos de pantalla
   var pv = J.vida / J.vidaMax; FXP.sangre = Math.max(0, J.sangre); FXP.baja = pv < 0.3 && J.finT <= 0 ? (1 - pv / 0.3) * (0.6 + 0.4 * Math.sin(t * 6)) + 0.25 : 0; FXP.escudo = J.escudoT > 0 ? Math.min(1, J.escudoT * 2) : J.invulT > 0 ? 0.6 : Math.max(0, FXP.escudo - dtR * 3); FXP.furia = J.furiaT > 0 ? Math.min(1, J.furiaT * 2) : 0; FXP.acido = clamp(J.acido, 0, 1); FXP.fundido = clamp(J.fundido, 0, 1); FXP.destello = Math.max(0, FXP.destello - dtR * 4); FXP.aberr = Math.max(J.A.hurtT > 0 ? 0.012 : 0, FXP.aberr - dtR * 0.03);
   if (estado === "jugando") hudDibujar(t); efectosTexto(); dibujarMundo(dt);
 }
-function visorPoner(v) { if (VISTA.visor !== v) { VISTA.visor = v; $("visor").classList.toggle("oculto", !v); } }
+function visorPoner(v) { if (VISTA.visor !== v) { VISTA.visor = v; $("visor").classList.toggle("oculto", !v); } if (!v && estado !== "jugando") zoomVer(); }
 function fogonazoDibujar(t) {
   var A = J.A, a = armaActual(), b = VISTA.boca, C = CAM; if (A.laser) { var f = A.laser.f, c = COLTRAZA.laser, p = 0.85 + Math.sin(t * 70) * 0.15, d = Math.hypot(f[0] - b[0], f[1] - b[1], f[2] - b[2]); fxLinea(FXI.traza, b[0], b[1], b[2], f[0], f[1], f[2], 0.16 * p, c[0], c[1], c[2], 0.6, 1, 0, 2); fxLinea(FXI.traza, b[0], b[1], b[2], f[0], f[1], f[2], 0.045 * p, 1, 0.9, 1, 1, 1, 0, 5); fxBill(FXI.brillo, f[0], f[1], f[2], 0.7 * p, 0, c[0], c[1], c[2], 1, 1, 0, 2.5); fxBill(FXI.brillo, b[0], b[1], b[2], 0.16 * p, 0, c[0], c[1], c[2], 1, 1, 0, 2); luzD(f[0] + f[3] * 0.2, f[1] + f[4] * 0.2, f[2] + f[5] * 0.2, c[0], c[1], c[2], 6, 7); if (f[6] && Math.random() < 0.7) { chispas3(f[0], f[1], f[2], f[3], f[4], f[5], 2, 1, 0.5, 0.95, 5); if (Math.random() < 0.2) mancha(FXI.quemado, f[0], f[1], f[2], f[3], f[4], f[5], 0.13, 0.03, 0.01, 0.02, 0.9, 12); } }
   if (A.fogonazo <= 0 || a.modo === "granada" || a.modo === "laser") return; var k = A.fogonazo / 0.055, s = { ak: 0.20, subfusil: 0.13, ligera: 0.23, pistola: 0.13, fusil: 0.17, escopeta: 0.27, ametralladora: 0.22, francotirador: 0.32, lanzallamas: 0.09, lanzacohetes: 0.34, electrica: 0.17 }[a.id] * (0.75 + Math.random() * 0.5) * (accSilencio(a.id) ? 0.25 : 1), e = a.modo === "rayo" ? [0.45, 0.85, 1] : [1, 0.72, 0.32]; if (VISTA.visor) return;
@@ -7252,6 +7260,7 @@ function dedoFuera(e) {
 }
 ["pointerup", "pointercancel", "lostpointercapture"].forEach(function (n) { canvas.addEventListener(n, dedoFuera); });
 [["btnSaltar", saltar], ["btnAgachar", agachar], ["btnVista", vistaCambiar]].forEach(function (q) { var b = $(q[0]); b.addEventListener("pointerdown", function (e) { e.preventDefault(); e.stopPropagation(); iniciarAudio(); if (estado === "jugando") q[1](); }); b.addEventListener("contextmenu", function (e) { e.preventDefault(); }); });
+[["btnZoomMas", 1], ["btnZoomMenos", -1]].forEach(function (q) { var b = $(q[0]); b.addEventListener("pointerdown", function (e) { e.preventDefault(); e.stopPropagation(); zoomCambiar(q[1]); }); b.addEventListener("contextmenu", function (e) { e.preventDefault(); }); });
 // Botón grande de disparo: mantener para ráfagas y arrastrar sin soltar para apuntar
 (function () {
   var b = $("btnFuego"), d = null; b.addEventListener("pointerdown", function (e) { e.preventDefault(); e.stopPropagation(); iniciarAudio(); if (e.pointerType !== "mouse") RATON.ultToque = performance.now(); d = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), rec: 0, fuego: true }; puntero.abajo = true; puntero.usado = false; puntero.pendiente = 0.25; b.classList.add("pulsado"); try { b.setPointerCapture(e.pointerId); } catch (er) {} });
@@ -7276,7 +7285,7 @@ document.addEventListener("mousemove", function (e) {
 });
 document.addEventListener("mouseleave", function () { RATON.dentro = false; });
 canvas.addEventListener("contextmenu", function (e) { e.preventDefault(); });
-window.addEventListener("wheel", function (e) { if (estado === "jugando" && e.cancelable) { var t = performance.now(); if (t - (RATON.rueda || 0) > 70) { RATON.rueda = t; siguienteArma(e.deltaY > 0 ? 1 : -1); } e.preventDefault(); } }, { passive: false });
+window.addEventListener("wheel", function (e) { if (estado === "jugando" && e.cancelable) { var t = performance.now(); if (t - (RATON.rueda || 0) > 70) { RATON.rueda = t; if (!zoomCambiar(e.deltaY > 0 ? -1 : 1)) siguienteArma(e.deltaY > 0 ? 1 : -1); } e.preventDefault(); } }, { passive: false });
 document.addEventListener("gesturestart", function (e) { e.preventDefault(); });
 
 /* ---------- Teclado ---------- */
@@ -7286,7 +7295,7 @@ window.addEventListener("keydown", function (e) {
   if (estado === "jugando") {
     if (/^Digit[0-9]$/.test(c)) { var n = parseInt(c.slice(5), 10); cambiarArma(n === 0 ? 9 : n - 1); e.preventDefault(); return; }
     var mas = c === "Minus" ? 10 : c === "Equal" ? 11 : c === "Backspace" ? 12 : 0; if (mas) { cambiarArma(mas); e.preventDefault(); return; }
-    if (!e.repeat) { if (c === "KeyR") recargar(); if (c === "KeyV") vistaCambiar(); if (c === "KeyX") agachar(); if (c === "KeyZ" || c === "Space" && RATON.preso) saltar(); if (c === "KeyQ") usarHabilidad("aereo"); if (c === "KeyE") usarHabilidad("escudo"); if (c === "KeyF") usarHabilidad("furia"); if (c === "KeyH") usarHabilidad("botiquin"); }
+    if (!e.repeat) { if (c === "KeyR") recargar(); if (c === "KeyV") vistaCambiar(); if (c === "KeyB") zoomCambiar(1, true); if (c === "KeyX") agachar(); if (c === "KeyZ" || c === "Space" && RATON.preso) saltar(); if (c === "KeyQ") usarHabilidad("aereo"); if (c === "KeyE") usarHabilidad("escudo"); if (c === "KeyF") usarHabilidad("furia"); if (c === "KeyH") usarHabilidad("botiquin"); }
     if (c === "KeyP" || c === "Escape") { pausar(); e.preventDefault(); return; } if (c === "Space" || c === "Tab" || c.indexOf("Arrow") === 0) e.preventDefault(); if (c === "Space" && !teclas.Space) puntero.usado = false;
   } else if (estado === "pausa" && (c === "KeyP" || c === "Escape")) { if (!$("ovPausa").classList.contains("oculto")) reanudar(); return; }
   else if (estado === "menu" && c === "Enter" && !$("ovInicio").classList.contains("oculto") && (!document.activeElement || document.activeElement === document.body)) { empezarJuego(); return; }
@@ -8653,7 +8662,7 @@ function redComprobar() { var p = $("cfgRed"); p.textContent = "Buscando servido
 
 /* ---------- Botones ---------- */
 $("btnIrDuelo").addEventListener("click", clicUI(function () { menuIr("ovDuelo"); })); $("btnIrZombis").addEventListener("click", clicUI(function () { menuIr("ovZombis"); })); $("btnIrTaller").addEventListener("click", clicUI(function () { tallerAbrir("ovInicio"); })); $("btnIrConfig").addEventListener("click", clicUI(function () { menuIr("ovConfig"); }));
-$("btnIrMundoAbierto").addEventListener("click", clicUI(function () { if (MP.activo) { toast("Sal de la sala antes de cambiar de juego"); return; } guardar(); cargandoPoner("ABRIENDO LA CIUDAD…"); location.href = "mundo-abierto.html?v=7"; }));
+$("btnIrMundoAbierto").addEventListener("click", clicUI(function () { if (MP.activo) { toast("Sal de la sala antes de cambiar de juego"); return; } guardar(); cargandoPoner("ABRIENDO LA CIUDAD…"); location.href = "mundo-abierto.html?v=8"; }));
 function menuDesdeURL() { // la ciudad enlaza aquí con ?ir=duelo, todos, salaDuelo, salaTodos o zombis
   var m = /[?&]ir=(\w+)/.exec(location.search || ""), v = m && m[1]; if (/[?&](ir|panel)=/.test(location.search || "")) try { history.replaceState(null, "", location.pathname); } catch (e) {} if (!v) return; if (v === "zombis") { menuIr("ovZombis"); return; }
   var q = /^(sala)?(duelo|todos)$/i.exec(v); if (!q) return; duDatos().modo = q[2].toLowerCase(); guardar(); menuIr("ovDuelo"); if (q[1]) salaAbrir(duDatos().modo);
