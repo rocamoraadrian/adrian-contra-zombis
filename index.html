@@ -8680,7 +8680,7 @@ function redComprobar() { var p = $("cfgRed"); p.textContent = "Buscando servido
 
 /* ---------- Botones ---------- */
 $("btnIrDuelo").addEventListener("click", clicUI(function () { menuIr("ovDuelo"); })); $("btnIrZombis").addEventListener("click", clicUI(function () { menuIr("ovZombis"); })); $("btnIrTaller").addEventListener("click", clicUI(function () { tallerAbrir("ovInicio"); })); $("btnIrConfig").addEventListener("click", clicUI(function () { menuIr("ovConfig"); }));
-$("btnIrMundoAbierto").addEventListener("click", clicUI(function () { if (MP.activo) { toast("Sal de la sala antes de cambiar de juego"); return; } guardar(); cargandoPoner("ABRIENDO LA CIUDAD…"); location.href = "mundo-abierto.html?v=8"; }));
+$("btnIrMundoAbierto").addEventListener("click", clicUI(function () { if (MP.activo) { toast("Sal de la sala antes de cambiar de juego"); return; } guardar(); cargandoPoner("ABRIENDO LA CIUDAD…"); location.href = "mundo-abierto.html?v=9"; }));
 function menuDesdeURL() { // la ciudad enlaza aquí con ?ir=duelo, todos, salaDuelo, salaTodos o zombis
   var m = /[?&]ir=(\w+)/.exec(location.search || ""), v = m && m[1]; if (/[?&](ir|panel)=/.test(location.search || "")) try { history.replaceState(null, "", location.pathname); } catch (e) {} if (!v) return; if (v === "zombis") { menuIr("ovZombis"); return; }
   var q = /^(sala)?(duelo|todos)$/i.exec(v); if (!q) return; duDatos().modo = q[2].toLowerCase(); guardar(); menuIr("ovDuelo"); if (q[1]) salaAbrir(duDatos().modo);
