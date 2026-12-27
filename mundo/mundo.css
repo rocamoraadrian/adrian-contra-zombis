@@ -63,3 +63,9 @@ body:after{content:"";position:fixed;inset:0;background:#000;opacity:0;pointer-e
 #velo2{position:fixed;inset:0;opacity:0;pointer-events:none;z-index:3}#viajeT{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font-family:var(--f);font-size:26px;letter-spacing:.04em;pointer-events:none;z-index:60}
 #astros div{position:absolute;left:0;top:0;display:none;text-align:center;white-space:nowrap;font-family:var(--f);color:#dfe8f2;text-shadow:0 1px 4px #000,0 0 2px #000;pointer-events:none;opacity:.85}#astros b{display:block;font-size:14px;letter-spacing:.05em}#astros small{font-size:13px;opacity:.85}#astros .va{color:#ffd84a;opacity:1}#astros .gal{color:#8fd0ff;opacity:1}
 #tMach{display:none}.mach #tMach{display:grid;right:calc(var(--d) + 226px*var(--bt));bottom:calc(134px*var(--bt));background:rgba(40,110,200,.5);color:#fff;font:700 13px var(--f);letter-spacing:.03em}.vert.mach #tMach{right:calc(var(--d) + 200px*var(--bt));bottom:calc(236px*var(--bt))}.mach #velo b{font-size:50px;white-space:nowrap}.tactil.mach #velo b{font-size:30px}
+
+/* Cohete y platillos en móvil: subir/bajar/nitro visibles */
+body.nave #tSube,body.nave #tBaja{display:grid!important;width:calc(70px*var(--bt));height:calc(70px*var(--bt));right:calc(var(--d) + 154px*var(--bt))}
+body.nave #tSube{bottom:calc(92px*var(--bt))}
+body.nave #tBaja{bottom:calc(170px*var(--bt))}
+body.nave.veh #tNitro{display:grid!important}
