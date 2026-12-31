@@ -700,6 +700,56 @@ body.tactil #zoomBox{bottom:calc(var(--hud-abajo,84px) + 46px)}
 body.tactil.jugando #btnFuegoIzq{display:grid;place-items:center}
 @media (orientation:portrait){#btnFuegoIzq{width:60px;height:60px;bottom:calc(var(--hud-abajo,84px) + 118px)}}
 @media (max-height:500px) and (orientation:landscape){#btnFuegoIzq{width:58px;height:58px;bottom:calc(var(--sab) + 104px)}}
+
+/* ---------- Panel de Zombis: limpio, sin cajas ni dibujos ---------- */
+#hudOla{display:none;position:absolute;left:50%;top:calc(var(--sat) + 9px);transform:translateX(-50%);z-index:5;pointer-events:none;text-align:center;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.9)}
+body.jugando:not(.duelo) #hudOla{display:block}
+#hudOla b{display:block;font:700 23px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:1.5px}
+#hudOla i{display:block;width:150px;height:3px;margin:5px auto 4px;background:rgba(255,255,255,.24);overflow:hidden}
+#hudOla u{display:block;height:100%;width:0;background:var(--yellow);transition:width .35s}
+#hudOla span{font:500 12px/1 "Space Grotesk",sans-serif;opacity:.86}
+body.jugando:not(.duelo) #hudTop{background:linear-gradient(rgba(4,6,10,.60),transparent);padding-bottom:18px}
+body:not(.duelo) #hudTop .chip{background:none;padding:0;min-height:0;text-shadow:0 1px 5px rgba(0,0,0,.9)}
+body:not(.duelo) #chipOleada{display:none}
+body:not(.duelo) #retrato{border:0;border-radius:3px}
+body:not(.duelo) #vidaBox{order:0;flex:0 0 200px;max-width:200px;min-width:0;align-self:flex-start;margin:3px 0 0 3px}
+body:not(.duelo) #barraVida{height:9px;border:0;border-radius:1px;background:rgba(0,0,0,.5);box-shadow:none}
+body:not(.duelo) #barraVida>i{border-radius:1px}
+#corazones{gap:4px;margin-bottom:3px}#corazones svg{width:20px;height:4px;background:#fff;animation:none;filter:none}#corazones svg use{display:none}#corazones svg.perdido{background:rgba(255,255,255,.22)}
+body:not(.duelo) #chipMonedas,body:not(.duelo) #chipPuntos{position:absolute;top:calc(var(--sat) + 38px);left:calc(var(--sal) + 70px)}
+body:not(.duelo) #chipMonedas .ico,body:not(.duelo) #chipPuntos .ico,body:not(.duelo) #chipMonedas .lab{display:none}
+body:not(.duelo) #hudTop #chipMonedas .val{font-size:18px;color:#8fe3a4}
+body:not(.duelo) #chipPuntos{left:calc(var(--sal) + 172px)}
+body:not(.duelo) #chipPuntos .col{flex-direction:row-reverse;align-items:baseline;gap:5px}body:not(.duelo) #hudTop #chipPuntos .val{font-size:18px}#chipPuntos .lab{letter-spacing:.4px}
+body:not(.duelo) #armasBar:not(.abierta) .arma-slot:not(.activa):not(.vecina){display:none}
+body:not(.duelo) #armasBar:not(.abierta) .vecina{opacity:.55;transform:scale(.9)}
+body:not(.duelo) #armasBar .arma-slot::after{content:none}
+#aviso{top:27%}#aviso .t{font-size:clamp(26px,5.2vw,46px);letter-spacing:1px}#aviso .d{font-size:clamp(12px,2.6vw,15px);padding:4px 11px}
+@media (max-width:520px){
+  body:not(.duelo) #hudTop::after{content:none}
+  body:not(.duelo) #retrato{order:-1}
+  body:not(.duelo) #vidaBox{flex:0 0 128px;max-width:128px}#corazones svg{width:15px}
+  body:not(.duelo) #chipMonedas,body:not(.duelo) #chipPuntos{left:calc(var(--sal) + 60px);top:calc(var(--sat) + 32px)}body:not(.duelo) #chipPuntos{top:calc(var(--sat) + 48px)}
+  body:not(.duelo) #hudTop #chipMonedas .val,body:not(.duelo) #hudTop #chipPuntos .val{font-size:15px}
+  #hudOla{left:auto;right:calc(var(--sar) + 118px);top:calc(var(--sat) + 60px);transform:none;text-align:right}#hudOla b{font-size:19px}#hudOla i{width:88px;margin-right:0}
+  body:not(.duelo) #armasBar{flex-wrap:nowrap;justify-content:center}body:not(.duelo) #armasBar .arma-slot{flex:0 1 96px}
+  body:not(.duelo) #armasBar.abierta{position:absolute;left:8px;right:8px;bottom:calc(var(--sab) + 8px);flex-wrap:wrap;background:rgba(6,8,12,.92);padding:8px;border-radius:6px;z-index:9}
+  body:not(.duelo) #armasBar.abierta .arma-slot{flex:1 1 17%}
+}
+@media (max-height:500px) and (orientation:landscape){
+  #hudOla{top:calc(var(--sat) + 6px)}#hudOla b{font-size:19px}#hudOla i{width:120px;margin:3px auto}#hudOla span{font-size:11px}
+  body:not(.duelo) #vidaBox{flex:0 0 160px;max-width:160px}
+  body:not(.duelo) #chipMonedas,body:not(.duelo) #chipPuntos{left:calc(var(--sal) + 51px);top:calc(var(--sat) + 28px)}body:not(.duelo) #chipPuntos{left:calc(var(--sal) + 142px)}
+  body:not(.duelo) #hudTop #chipMonedas .val,body:not(.duelo) #hudTop #chipPuntos .val{font-size:15px}
+  body.tactil:not(.duelo) #armasBar{justify-content:center}body.tactil:not(.duelo) #armasBar:not(.abierta) .arma-slot{flex:0 0 78px}body.tactil:not(.duelo) #armasBar:not(.abierta) .arma-slot canvas{width:62px}
+  body.tactil:not(.duelo) #armasBar.abierta{flex-wrap:wrap;background:rgba(6,8,12,.9);padding:7px;border-radius:6px}body.tactil:not(.duelo) #armasBar.abierta .arma-slot{flex:1 1 12%}
+  #aviso{top:29%}#aviso .t{font-size:28px}
+}
+#corazones{line-height:0;height:4px}
+#hudBottom:has(.abierta){z-index:9}
+
+/* Medallas y ascensos en Zombis: más pequeños y sin tapar el centro */
+body:not(.duelo) #rgMed b{font-size:20px}body:not(.duelo) #rgMed small{font-size:13px}body:not(.duelo) #rgMed .mdl{width:40px;height:40px}body:not(.duelo) #rgMed .rgo{width:46px;height:46px}body:not(.duelo) #rgMed.sube{padding:5px 14px 5px 9px}body:not(.duelo) #rgMed.sube b{font-size:22px}body:not(.duelo) #rgXp{font-size:18px}
 </style>
 </head>
 <body>
@@ -1416,13 +1466,13 @@ function rombo(x, cx, cy, r, color) {
   for (var i = 0; i < 8; i++) { var a = i / 8 * TAU, rr = i % 2 ? r * 0.14 : r * 0.42; x.lineTo(cx + Math.cos(a) * rr, cy + Math.sin(a) * rr); }
   x.closePath(); x.fill();
 }
-function crearPatronLV(fondo, oro) {
-  var t = 36, c = crearLienzo(t, t), x = c.getContext("2d");
+function crearPatronLV(fondo, oro, esc) {
+  var t = 36, k = esc || 1, c = crearLienzo(Math.round(t * k), Math.round(t * k)), x = c.getContext("2d"); x.scale(c.width / t, c.height / t);
   x.fillStyle = fondo; x.fillRect(0, 0, t, t);
   // Grano del cuero
-  for (var i = 0; i < 90; i++) {
+  for (var i = 0; i < 90 * k * k; i++) {
     x.fillStyle = Math.random() < 0.5 ? "rgba(0,0,0,0.12)" : "rgba(255,220,160,0.06)";
-    x.fillRect(Math.random() * t, Math.random() * t, 1.2, 1.2);
+    x.fillRect(Math.random() * t, Math.random() * t, 1.2 / k, 1.2 / k);
   }
   flor(x, 9, 9, 4.2, oro);
   rombo(x, 27, 27, 5, oro);
@@ -1929,7 +1979,7 @@ function compilar(tipo, src) {
   var s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); return s;
 }
 function programa(vs, fs, defs) {
-  var cab = "#version 300 es\n" + (defs || "").split(" ").filter(Boolean).map(function (d) { d = d.split("="); return "#define " + d[0] + " " + (d[1] || 1) + "\n"; }).join("");
+  var cab = "#version 300 es\n#define MONOG " + CAPA.monograma + ".\n" + (defs || "").split(" ").filter(Boolean).map(function (d) { d = d.split("="); return "#define " + d[0] + " " + (d[1] || 1) + "\n"; }).join("");
   var a = compilar(gl.VERTEX_SHADER, cab + vs), b = compilar(gl.FRAGMENT_SHADER, cab + fs), p = gl.createProgram();
   gl.attachShader(p, a); gl.attachShader(p, b); gl.linkProgram(p);
   return { p: p, a: a, b: b, u: null, listo: false };
@@ -2070,7 +2120,7 @@ void main(){
 #ifdef PIEL
 #ifndef HUMANO
   uint eje=vM.y&3u; uint tin=(vM.y>>2)&3u; emiK=float(vM.y>>4)/2.;
-  uv=(eje==0u?vB.zy:eje==1u?vB.xz:vB.xy)*2.2;
+  uv=(eje==0u?vB.zy:eje==1u?vB.xz:vB.xy)*2.2; bool mono=abs(capa-MONOG)<.5; if(mono) uv*=2.909;
 #endif
 #endif
 #ifdef HUMANO
@@ -2089,6 +2139,9 @@ void main(){
   vec4 A=texture(uArmA,vec3(uv,capa)), B=texture(uArmB,vec3(uv,capa)); metal=clamp((A.a-.235)/.765,0.,1.)*.8; A.rgb*=A.rgb; A=vec4(mix(vec3(dot(A.rgb,vec3(.3,.6,.1))),A.rgb,.72)*.50+.006,clamp(.95-B.b*.8,.10,.72)); B.b=1.; emiK=0.; glK=1.;
 #else
   vec4 A=texture(uTexA,vec3(uv,capa)), B=texture(uTexB,vec3(uv,capa));
+#ifdef PIEL
+  if(mono){ vec3 mo=mix(vec3(.30,.185,.11),A.rgb,.62); A.rgb=mo*mo*.72; }
+#endif
 #endif
 #ifdef RECORTE
   if(B.a<.42) discard;
@@ -2596,8 +2649,8 @@ function materialesEmpezar() {
   var tH = textura(n, n, gl.RGBA8, gl.RGBA, gl.UNSIGNED_BYTE, null, gl.NEAREST, true);
   var fA = gl.createFramebuffer(), fB = gl.createFramebuffer();
   // Lienzos 2D que se convierten en material: monograma y letreros
-  var mono = crearLienzo(256, 256), mx = mono.getContext("2d"), pat = crearPatronLV("#5a3519", "rgba(222,186,92,0.95)");
-  mx.imageSmoothingQuality = "high"; for (var a = 0; a < 2; a++) for (var b = 0; b < 2; b++) mx.drawImage(pat, a * 128, b * 128, 128, 128);
+  var mono = crearLienzo(512, 512), mx = mono.getContext("2d"), pat = crearPatronLV("#5a3519", "rgba(222,186,92,0.95)", 256 / 36);
+  mx.imageSmoothingQuality = "high"; for (var a = 0; a < 2; a++) for (var b = 0; b < 2; b++) mx.drawImage(pat, a * 256, b * 256, 256, 256);
   var tMono = texturaDeLienzo(mono, true, true), tLet = texturaDeLienzo(lienzoLetreros(), true, false);
   // Todos los programas se piden a la vez: el navegador los compila en paralelo
   var progs = CAPAS.map(function (c) { return programa(VS_PANT, MAT_CAB + c[3] + "\n sal(c,g,h,m); }"); }), pn = programa(VS_PANT, FS_NORMAL);
@@ -3896,7 +3949,7 @@ function arbusto(x, z, s, col) { var r = geoEn(x, z, 1); for (var i = 0; i < 5; 
 function mata(x, z, s, col) { var g = geoEn(x, z); g.mat("hierba", col || "#e8f0b8"); for (var i = 0; i < 6; i++) { var a = srnd() * TAU, q = srnd() * 0.14 * s, bx = x + Math.cos(a) * q, bz = z + Math.sin(a) * q, h = srng(0.18, 0.46) * s, w = 0.016 * s + 0.006, lx = Math.cos(a) * h * srng(0.2, 0.7), lz = Math.sin(a) * h * srng(0.2, 0.7), c = Math.cos(a + 1.57) * w, e = Math.sin(a + 1.57) * w, u = srnd(), i0 = g.v(bx - c, 0, bz - e, Math.cos(a) * 0.4, 0.8, Math.sin(a) * 0.4, u, 0, 0.45); g.v(bx + c, 0, bz + e, Math.cos(a) * 0.4, 0.8, Math.sin(a) * 0.4, u + 0.03, 0, 0.45); g.v(bx + lx, h, bz + lz, Math.cos(a) * 0.4, 0.8, Math.sin(a) * 0.4, u + 0.015, 0.2, 1); g.tri(i0, i0 + 1, i0 + 2); var i1 = g.v(bx - c, 0, bz - e, -Math.cos(a) * 0.4, 0.8, -Math.sin(a) * 0.4, u, 0, 0.45); g.v(bx + lx, h, bz + lz, -Math.cos(a) * 0.4, 0.8, -Math.sin(a) * 0.4, u + 0.015, 0.2, 1); g.v(bx + c, 0, bz + e, -Math.cos(a) * 0.4, 0.8, -Math.sin(a) * 0.4, u + 0.03, 0, 0.45); g.tri(i1, i1 + 1, i1 + 2); } }
 function sembrar(n, fn, margen) { for (var i = 0, t = 0; i < n && t < n * 6; t++) { var x = srng(-35, 35), z = srng(-35, 35); if (libreCM(x, z, margen === undefined ? 0.3 : margen)) { fn(x, z); i++; } } }
 function libreCM(x, z, m) { for (var i = 0; i < CM.col.length; i++) { var c = CM.col[i], dx = x - c.x, dz = z - c.z; if (dx * dx + dz * dz > (c.r + m) * (c.r + m)) continue; if (!c.t) return false; var lx = Math.abs(dx * c.c - dz * c.s), lz = Math.abs(dx * c.s + dz * c.c); if (lx < c.hx + m && lz < c.hz + m) return false; } for (i = 0; i < CM.libres.length; i++) { var q = CM.libres[i]; if (x > q[0] && x < q[2] && z > q[1] && z < q[3]) return false; } return true; }
-function roca(x, z, s, col) { var g = geoEn(clamp(x, -50, 50), clamp(z, -50, 50)), k = srnd() * 50, i0 = g.n; g.mat("roca", col); g.guardar().mover(x, s * 0.28, z, srnd() * 6); g.esfera(0, 0, 0, s, s * 0.72, s * 0.85, 12, 9); g.volver(); for (var i = i0; i < g.n; i++) { var o = i * 8, dx = g.f[o] - x, dy = g.f[o + 1] - s * 0.28, dz = g.f[o + 2] - z, m = 0.72 + 0.5 * ruido3(dx / s * 1.5 + k, dy / s * 1.5, dz / s * 1.5); g.f[o] = x + dx * m; g.f[o + 1] = s * 0.28 + dy * m; g.f[o + 2] = z + dz * m; } if (s > 0.45 && Math.abs(x) < 37 && Math.abs(z) < 37) colCirc(x, z, s * 0.80, 0, s * 0.8); }
+function roca(x, z, s, col) { var g = geoEn(clamp(x, -50, 50), clamp(z, -50, 50)), k = srnd() * 50, i0 = g.n; g.mat("roca", col); g.guardar().mover(x, s * 0.28, z, srnd() * 6); g.esfera(0, 0, 0, s, s * 0.72, s * 0.85, 12, 9); g.volver(); var mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9], e; for (var i = i0; i < g.n; i++) for (e = 0; e < 3; e++) { mn[e] = Math.min(mn[e], g.f[i * 8 + e]); mx[e] = Math.max(mx[e], g.f[i * 8 + e]); } var cX = (mn[0] + mx[0]) / 2, cY = (mn[1] + mx[1]) / 2, cZ = (mn[2] + mx[2]) / 2; /* centro real: la pieza puede estar movida o en lo alto de un monte */ for (i = i0; i < g.n; i++) { var o = i * 8, dx = g.f[o] - cX, dy = g.f[o + 1] - cY, dz = g.f[o + 2] - cZ, m = 0.72 + 0.5 * ruido3(dx / s * 1.5 + k, dy / s * 1.5, dz / s * 1.5); g.f[o] = cX + dx * m; g.f[o + 1] = cY + dy * m; g.f[o + 2] = cZ + dz * m; } if (s > 0.45 && Math.abs(x) < 37 && Math.abs(z) < 37) colCirc(x, z, s * 0.80, 0, s * 0.8); }
 
 /* ---------- Cementerio ---------- */
 function tronco(g, x, z, y0, y1, w0, d0, w1, d1) { // pirámide truncada
@@ -5719,7 +5772,9 @@ function partidaHtml() { var p = RANGO.partida, L = Object.keys(p.m).sort(functi
 function rangoCaja() { var c = document.getElementById("rgHud"); if (c) return c; var s = document.createElement("style"); s.textContent = RANGO_CSS; document.head.appendChild(s); c = document.createElement("div"); c.id = "rgHud"; c.setAttribute("aria-live", "polite"); c.innerHTML = '<div id="rgMed"></div><div id="rgXp"></div>'; document.body.appendChild(c); return c; }
 function rangoXpVer() { rangoCaja(); var x = document.getElementById("rgXp"); x.textContent = "+" + Math.round(RANGO.xp); x.className = ""; void x.offsetWidth; x.className = "on"; }
 function rangoCola() {
-  if (RANGO.t || !RANGO.cola.length) return; var c = RANGO.cola.shift(), e, h; rangoCaja(); e = document.getElementById("rgMed");
+  if (RANGO.t || !RANGO.cola.length) return;
+  var av = document.getElementById("aviso"); if (av && RANGO.cola.length < 5 && (RANGO.esp = (RANGO.esp || 0) + 1) < 14 && +getComputedStyle(av).opacity > 0.05) { RANGO.t = setTimeout(function () { RANGO.t = 0; rangoCola(); }, 200); return; } RANGO.esp = 0; // espera a que se quite el cartel de la oleada: nunca dos textos a la vez
+  var c = RANGO.cola.shift(), e, h; rangoCaja(); e = document.getElementById("rgMed");
   if (c.sube) { h = rangoSvg(c.sube.g, 64) + "<span><b>" + (c.asc ? "ASCENSO: " + c.sube.nombre : "NIVEL " + c.sube.n) + "</b><small>" + (c.asc ? "Nivel " + c.sube.n : c.sube.nombre) + " · +" + String(c.premio).replace(/\B(?=(\d{3})+$)/g, ".") + " €</small></span>"; if (RANGO.son) RANGO.son("sube"); } else { h = medallaSvg(c.id, 54) + "<span><b>" + MEDALLAS[c.id][0] + "</b><small>+" + MEDALLAS[c.id][2] + " de experiencia</small></span>"; if (RANGO.son) RANGO.son("medalla"); }
   e.innerHTML = h; e.className = ""; void e.offsetWidth; e.className = c.sube ? "on sube" : "on"; RANGO.t = setTimeout(function () { RANGO.t = 0; e.className = ""; rangoCola(); }, c.sube ? 2600 : RANGO.cola.length ? 850 : 1500);
 }
@@ -6297,7 +6352,7 @@ function hudDibujar(t) {
   if (!V.visor && J.finT <= 0 && !accReticula(cx, cy, k, e)) { var g = (a.modo === "perdigon" ? 19 : a.modo === "llama" ? 15 : 6 + (V.calor2 || 0) * 9 + Math.min(A.velReal, 5) * 1.2) * k * (1 - 0.72 * e), l = 8 * k, al = (1 - e * 0.55) * 0.92; [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { uiLinea(cx + d[0] * (g - 1), cy + d[1] * (g - 1), cx + d[0] * (g + l + 1), cy + d[1] * (g + l + 1), 4.2 * k, UIC.n, al * 0.65); uiLinea(cx + d[0] * g, cy + d[1] * g, cx + d[0] * (g + l), cy + d[1] * (g + l), 2.0 * k, col, al); }); uiRect(cx - 1.6 * k, cy - 1.6 * k, 3.2 * k, 3.2 * k, col, al); }
   if (J.hitT > 0 || J.hitKill > 0) { var m = J.hitKill > 0, r0 = (m ? 9 : 7) * k, r1 = r0 + (m ? 12 : 7) * k, ah = m ? J.hitKill / 0.3 : J.hitT / 0.16, ch = m ? UIC.r : J.hitCabeza ? UIC.a : UIC.b; [0.785, 2.356, 3.927, 5.498].forEach(function (q) { var c = Math.cos(q), s = Math.sin(q); uiLinea(cx + c * r0, cy + s * r0, cx + c * r1, cy + s * r1, (m ? 3.4 : 2.4) * k, ch, ah); }); }
   J.indic.forEach(function (q) { var an = Math.atan2(q.x - A.x, q.z - A.z) - (A.yaw + Math.PI), R = Math.min(W, H) * 0.30, d = -an - Math.PI / 2; for (var i = -3; i < 3; i++) uiLinea(cx + Math.cos(d + i * 0.09) * R, cy + Math.sin(d + i * 0.09) * R, cx + Math.cos(d + (i + 1) * 0.09) * R, cy + Math.sin(d + (i + 1) * 0.09) * R, (8 - Math.abs(i + 0.5) * 2) * k, UIC.r, q.t * 0.9); });
-  if (J.finT <= 0) { var mu = J.mun[a.id], ty = esTactil ? cy + (W < H ? 52 : 96) * k : cy + H * 0.5 - 96, tx = esTactil ? cx : W - 108; uiTexto(a.modo === "granada" ? (J.real ? String(mu.c + mu.r) : "∞") : J.real ? mu.c + " / " + (isFinite(mu.r) ? mu.r : "∞") : Math.max(0, cargadorDe(a) - (V.disparos % cargadorDe(a))) + " / ∞", tx, ty, 24 * k, J.real && mu.c <= cargadorDe(a) * 0.2 ? UIC.r : UIC.b, 0.95); }
+  if (J.finT <= 0) { var mu = J.mun[a.id], ty = esTactil ? cy + (W < H ? 52 : 96) * k : cy + H * 0.5 - 96, tx = esTactil ? cx : W - 108; uiTexto(a.modo === "granada" ? (J.real ? String(mu.c + mu.r) : "∞") : J.real ? mu.c + " / " + (isFinite(mu.r) ? mu.r : "∞") : Math.max(0, cargadorDe(a) - (V.disparos % cargadorDe(a))) + " / ∞", tx, ty, (esTactil ? 19 : 26) * k, J.real && mu.c <= cargadorDe(a) * 0.2 ? UIC.r : UIC.b, 0.95); if (!esTactil && !J.duelo) uiTexto(a.nombre.toUpperCase(), tx, ty - 24 * k, 12 * k, UIC.b, 0.8); }
   var yP = J.duelo ? 0 : potHud(cx, k); if (J.combo >= 3) uiTexto("COMBO x" + J.combo, cx, Math.max(H * 0.19, yP + 8 * k), 25 * k, UIC.m, Math.min(1, J.comboT * 2.5));
   // Flechas a los últimos zombis y al jefe
   var L = J.zombis.filter(function (z) { return !z.muerte && !z.oculto && (z.tipo === "jefe" || J.porSalir === 0 && z.nace <= 0); }); if (L.length <= 4 || J.jefe) L.forEach(function (z) { if (L.length > 4 && z.tipo !== "jefe") return; var p = aPantalla(z.x, z.y + 2.05 * z.tam, z.z), d = Math.hypot(z.x - A.x, z.z - A.z), c = z.tipo === "jefe" ? UIC.m : UIC.r; if (p && p[0] > 26 && p[0] < W - 26 && p[1] > 20 && p[1] < H - 20) { if (d > 7) { uiFlecha(p[0], p[1] - 10 - Math.sin(t * 6) * 3, Math.PI / 2, 9 * k, c, 0.9); uiTexto(Math.round(d) + " m", p[0], p[1] - 36 * k, 13 * k, UIC.b, 0.85); } } else { var an = -(Math.atan2(z.x - A.x, z.z - A.z) - (A.yaw + Math.PI)) - Math.PI / 2, rx = W * 0.5 - 44, ry = H * 0.5 - Math.max(80, H * 0.19), c1 = Math.cos(an), s1 = Math.sin(an), f = Math.min(rx / Math.abs(c1 || 1e-6), ry / Math.abs(s1 || 1e-6)); uiFlecha(cx + c1 * f, cy + s1 * f, an, 13 * k, c, 0.75 + 0.25 * Math.sin(t * 8)); uiTexto(Math.round(d) + " m", cx + c1 * (f - 26), cy + s1 * (f - 26) - 6, 12 * k, UIC.b, 0.85); } });
@@ -6843,6 +6898,13 @@ function botVe(B, T, ojoY) { // ¿lo tiene a la vista?
   var dx = T.x - B.x, dz = T.z - B.z, d = Math.hypot(dx, dz); if (d > 62 || !(Math.abs(difAng(Math.atan2(-dx, -dz), B.yaw)) < 1.05 || d < 3.5 || B.alerta > 0)) return false;
   return seVen(B.x, ojoY, B.z, T.x, T.y + 1.52 - 0.5 * (T.ag || 0), T.z) || seVen(B.x, ojoY, B.z, T.x, T.y + 1.12 - 0.42 * (T.ag || 0), T.z);
 }
+function botHueco(x, z) { _bh.x = x; _bh.z = z; _bh.y = alturaSuelo(x, z); empujarFuera(_bh, 0.42); return Math.hypot(_bh.x - x, _bh.z - z) < 0.12 && Math.abs(x) < 34 && Math.abs(z) < 34; } var _bh = { x: 0, y: 0, z: 0 };
+function botCubierta(B, A) { // el parapeto más cercano desde el que el rival no lo ve
+  var mj = null, mp = 1e9, oy = (A.y || 0) + 1.55, g0 = Math.random() * 6.28; for (var i = 0; i < 26; i++) { var an = g0 + i * 2.4, r = 1.6 + i * 0.34, x = B.x + Math.cos(an) * r, z = B.z + Math.sin(an) * r, da = Math.hypot(x - A.x, z - A.z), p = r + (da < 6 ? 9 : 0) + Math.max(0, da - 24) * 0.3; if (p >= mp || !botHueco(x, z)) continue; if (seVen(A.x, oy, A.z, x, alturaSuelo(x, z) + 0.95, z)) continue; mp = p; mj = [x, z]; } return mj;
+}
+function botFlanco(B, u) { // en vez de volver por el mismo sitio, rodea al rival por un lado
+  var dx = u.x - B.x, dz = u.z - B.z, d = Math.hypot(dx, dz); if (d < 7) return null; for (var i = 0; i < 6; i++) { var l = (i % 2 ? -1 : 1) * B.lado * rnd(6, 11), x = u.x - dz / d * l - dx / d * 2, z = u.z + dx / d * l - dz / d * 2; if (botHueco(x, z)) return { x: x, z: z }; } return null;
+}
 var BOT_NADIE = { slot: -1, x: 0, y: 0, z: 0, ag: 0, vel: 0 };
 function botActualizar(B, dt) {
   var D = J.duelo, Q = B.D, R = botRivales(B), A = null, a = ARMAS[B.arma], viva = B.vivo && D.fase === "juego"; if (!viva) { botManda(B, dt); return; }
@@ -6852,23 +6914,24 @@ function botActualizar(B, dt) {
   if (!A) { A = BOT_NADIE; B.ve = false; if (R.length) A = R.reduce(function (p, q) { return Math.hypot(p.x - B.x, p.z - B.z) < Math.hypot(q.x - B.x, q.z - B.z) ? p : q; }); } var dx = A.x - B.x, dz = A.z - B.z, d = Math.hypot(dx, dz), haciaTi = Math.atan2(-dx, -dz), cabY = A.y + 1.52 - 0.5 * (A.ag || 0), pecY = A.y + 1.12 - 0.42 * (A.ag || 0);
   B.alerta = Math.max(0, B.alerta - dt); if (B.ve) { B.veT += dt; B.ult = { x: A.x, z: A.z }; B.ultT = 0; } else { B.veT = Math.max(0, B.veT - dt * 1.5); B.ultT += dt; }
   // Decide qué hacer: pelear, cubrirse o buscar
-  var pelea = B.ve && B.veT > 0.12, huye = !pelea && B.ultT < 3.5 && (B.rec > 0 || B.vida < 38), mx = 0, mz = 0, corre = false, yawQ = B.yaw, piQ = 0, vel = VEL_ANDAR * 1.22 * Q.vel, F = [-Math.sin(haciaTi), -Math.cos(haciaTi)];
+  var pelea = B.ve && B.veT > 0.12, huye = !pelea && (B.rec > 0 && B.ultT < 3.5 || B.vida < 38 && B.ultT < 5.5), quieto = false, mx = 0, mz = 0, corre = false, yawQ = B.yaw, piQ = 0, vel = VEL_ANDAR * 1.22 * Q.vel, F = [-Math.sin(haciaTi), -Math.cos(haciaTi)];
   if (pelea) {
-    var idl = BOT_LEJOS[a.id] || 14, ade = d > idl * 1.35 ? 1 : d < idl * 0.55 ? -0.8 : 0; if (B.rec > 0) ade = -0.7; B.ladoT -= dt; if (B.ladoT <= 0 || B.real < 0.4 && B.ladoT < 0.6 && Q.lado > 0) { B.lado = B.real < 0.4 ? -B.lado : Math.random() < 0.5 ? -1 : 1; B.ladoT = rnd(0.5, 1.4); if (Math.random() < Q.agil) { if (Math.random() < 0.5) { if (B.y <= alturaSuelo(B.x, B.z) + 0.01) B.vy = 4.7; } else B.agT = rnd(0.5, 1.3); } }
+    B.flan = null; var idl = BOT_LEJOS[a.id] || 14, ade = d > idl * 1.35 ? 1 : d < idl * 0.55 ? -0.8 : 0; if (B.rec > 0) ade = -0.7; B.ladoT -= dt; if (B.ladoT <= 0 || B.real < 0.4 && B.ladoT < 0.6 && Q.lado > 0) { B.lado = B.real < 0.4 ? -B.lado : Math.random() < 0.5 ? -1 : 1; B.ladoT = rnd(0.5, 1.4); if (Math.random() < Q.agil) { if (Math.random() < 0.5) { if (B.y <= alturaSuelo(B.x, B.z) + 0.01) B.vy = 4.7; } else B.agT = rnd(0.5, 1.3); } }
     mx = F[0] * ade - F[1] * B.lado * Q.lado; mz = F[1] * ade + F[0] * B.lado * Q.lado; vel *= 0.78;
   } else {
-    if (huye) { if (!B.cub || B.cubT < 0) { var mj = null, mp = -1e9; D.cfg.salidas.forEach(function (s) { var p = Math.hypot(s[0] - A.x, s[1] - A.z) - Math.hypot(s[0] - B.x, s[1] - B.z) * 1.3; if (p > mp) { mp = p; mj = s; } }); B.cub = mj; B.cubT = 2.5; } B.cubT -= dt; if (B.cub) botMeta(B, B.cub[0], B.cub[1]); }
-    else if (B.ult && B.ultT < 9) { botMeta(B, B.ult.x, B.ult.z); if (Math.hypot(B.ult.x - B.x, B.ult.z - B.z) < 1.8) { B.ult = null; B.ultT = 99; B.meta = null; } }
+    if (huye) { B.flan = null; if (!B.cub || B.cubT < 0) { var tap = Q.lado > 0.5 && botCubierta(B, B.ult || A); if (tap) { B.cub = tap; B.cubT = 4; B.tapa = 1; } else { B.tapa = 0; var mj = null, mp = -1e9; D.cfg.salidas.forEach(function (s) { var p = Math.hypot(s[0] - A.x, s[1] - A.z) - Math.hypot(s[0] - B.x, s[1] - B.z) * 1.3; if (p > mp) { mp = p; mj = s; } }); B.cub = mj; B.cubT = 2.5; } } B.cubT -= dt; if (B.cub && B.tapa && Math.hypot(B.cub[0] - B.x, B.cub[1] - B.z) < 0.7) { quieto = true; B.meta = null; } else if (B.cub) botMeta(B, B.cub[0], B.cub[1]); }
+    else if (B.flan) { B.flanT -= dt; botMeta(B, B.flan.x, B.flan.z); if (B.flanT < 0 || Math.hypot(B.flan.x - B.x, B.flan.z - B.z) < 1.5) B.flan = null; }
+    else if (B.ult && B.ultT < 9) { B.cub = null; if (B.fu !== B.ult) { B.fu = B.ult; if (Math.random() < Q.lado * 0.6 && (B.flan = botFlanco(B, B.ult))) B.flanT = 5; } botMeta(B, B.ult.x, B.ult.z); if (Math.hypot(B.ult.x - B.x, B.ult.z - B.z) < 1.8) { B.ult = null; B.ultT = 99; B.meta = null; } }
     else if (!B.meta || Math.hypot(B.meta.x - B.x, B.meta.z - B.z) < 2) { var s = pick(D.cfg.salidas); if (Math.random() < 0.45) D.cfg.salidas.forEach(function (q) { if (Math.hypot(q[0] - A.x, q[1] - A.z) < Math.hypot(s[0] - A.x, s[1] - A.z) && Math.random() < 0.5) s = q; }); B.meta = null; botMeta(B, s[0], s[1]); }
     B.navT -= dt; if (B.navT <= 0 && B.meta) { B.navT = 0.5; navCalcular(2 + B.slot, [B.meta]); B.nav = 1; } if (B.meta && MUNDO.flujo[2 + B.slot]) { navDir(2 + B.slot, B.x, B.z); mx = _nd[0]; mz = _nd[1]; if (!mx && !mz) { mx = B.meta.x - B.x; mz = B.meta.z - B.z; } } corre = huye || B.ultT > 4; if (corre) vel *= 1.42;
-    if (B.real < 0.35) { B.atasco += dt; if (B.atasco > 0.9) { B.atasco = 0; B.meta = null; B.ult = null; B.ultT = 99; } } else B.atasco = 0;
+    if (B.real < 0.35 && !quieto) { B.atasco += dt; if (B.atasco > 0.9) { B.atasco = 0; B.meta = null; B.flan = B.cub = null; B.ult = null; B.ultT = 99; } } else B.atasco = 0;
   }
   // Moverse con el mismo suelo y las mismas paredes que tú
-  var l = Math.hypot(mx, mz); if (l > 0.05) { mx /= Math.max(1, l); mz /= Math.max(1, l); } B.agT = Math.max(0, B.agT - dt); B.ag = lerp(B.ag, B.agT > 0 && pelea ? 1 : 0, Math.min(1, dt * 10)); vel *= 1 - 0.45 * B.ag; var k = 1 - Math.exp(-dt * 11), x0 = B.x, z0 = B.z; B.vx += (mx * vel - B.vx) * k; B.vz += (mz * vel - B.vz) * k; B.x += B.vx * dt; B.z += B.vz * dt; MUNDO.barriles.forEach(function (b) { if (!b.vivo) return; var ex = B.x - b.x, ez = B.z - b.z, q = Math.hypot(ex, ez); if (q < 0.68 && q > 0.001) { B.x = b.x + ex / q * 0.68; B.z = b.z + ez / q * 0.68; } }); R.forEach(function (T) { var ed = Math.hypot(B.x - T.x, B.z - T.z); if (ed < 0.7 && ed > 0.01) { B.x = T.x + (B.x - T.x) / ed * 0.7; B.z = T.z + (B.z - T.z) / ed * 0.7; } }); empujarFuera(B, 0.38); B.real = lerp(B.real, Math.hypot(B.x - x0, B.z - z0) / Math.max(dt, 1e-4), Math.min(1, dt * 8));
+  var l = Math.hypot(mx, mz); if (l > 0.05) { mx /= Math.max(1, l); mz /= Math.max(1, l); } B.agT = Math.max(0, B.agT - dt); B.ag = lerp(B.ag, B.agT > 0 && pelea || quieto ? 1 : 0, Math.min(1, dt * 10)); vel *= 1 - 0.45 * B.ag; var k = 1 - Math.exp(-dt * 11), x0 = B.x, z0 = B.z; B.vx += (mx * vel - B.vx) * k; B.vz += (mz * vel - B.vz) * k; B.x += B.vx * dt; B.z += B.vz * dt; MUNDO.barriles.forEach(function (b) { if (!b.vivo) return; var ex = B.x - b.x, ez = B.z - b.z, q = Math.hypot(ex, ez); if (q < 0.68 && q > 0.001) { B.x = b.x + ex / q * 0.68; B.z = b.z + ez / q * 0.68; } }); R.forEach(function (T) { var ed = Math.hypot(B.x - T.x, B.z - T.z); if (ed < 0.7 && ed > 0.01) { B.x = T.x + (B.x - T.x) / ed * 0.7; B.z = T.z + (B.z - T.z) / ed * 0.7; } }); empujarFuera(B, 0.38); B.real = lerp(B.real, Math.hypot(B.x - x0, B.z - z0) / Math.max(dt, 1e-4), Math.min(1, dt * 8));
   var hs = alturaSuelo(B.x, B.z); if (B.vy || B.y > hs + 0.01) { B.vy -= 13 * dt; B.y += B.vy * dt; if (B.y <= hs && B.vy < 0) { B.y = hs; B.vy = 0; } } else B.y = lerp(B.y, hs, Math.min(1, dt * 14)); B.corre = corre;
   // Apuntar: con un error que va corrigiendo cuanto más rato te ve
   if (pelea) { B.errT -= dt; if (B.errT <= 0) { B.errT = rnd(0.22, 0.45); var g = Q.err * (B.veT < 1 ? 1.7 : 1) * (1 + (A.vel || 0) * 0.09) * (1 + B.real * 0.05); B.tx = rnd(-g, g); B.ty = rnd(-g, g) * 0.6; B.alCab = Math.random() < Q.cab; } B.ex = lerp(B.ex, B.tx, Math.min(1, dt * 7)); B.ey = lerp(B.ey, B.ty, Math.min(1, dt * 7)); yawQ = haciaTi + B.ex; piQ = Math.atan2((B.alCab ? cabY : pecY) - ojoY, Math.max(0.4, d)) + B.ey; }
-  else if (l > 0.05) yawQ = Math.atan2(-mx, -mz); if (!pelea && B.alerta > 0 && B.ult) yawQ = Math.atan2(B.x - B.ult.x, B.z - B.ult.z); var dy = difAng(yawQ, B.yaw), tope = Q.giro * dt * (B.alerta > 0 ? 1.4 : 1); B.yaw += clamp(dy * Math.min(1, dt * 14), -tope, tope); if (B.yaw > Math.PI) B.yaw -= TAU; if (B.yaw < -Math.PI) B.yaw += TAU; B.pitch = lerp(B.pitch, clamp(piQ, -1.3, 1.3), Math.min(1, dt * 10));
+  else if (l > 0.05) yawQ = Math.atan2(-mx, -mz); if (!pelea && (B.alerta > 0 || quieto) && B.ult) yawQ = Math.atan2(B.x - B.ult.x, B.z - B.ult.z); var dy = difAng(yawQ, B.yaw), tope = Q.giro * dt * (B.alerta > 0 ? 1.4 : 1); B.yaw += clamp(dy * Math.min(1, dt * 14), -tope, tope); if (B.yaw > Math.PI) B.yaw -= TAU; if (B.yaw < -Math.PI) B.yaw += TAU; B.pitch = lerp(B.pitch, clamp(piQ, -1.3, 1.3), Math.min(1, dt * 10));
   // Disparar y recargar
   B.cd -= dt; if (B.rec > 0) { B.rec -= dt; if (B.rec <= 0) B.bala = a.cargador; } else if (B.bala <= 0 || !pelea && B.ultT > 1.6 && B.bala < a.cargador * 0.5) B.rec = Math.max(0.8, a.recarga); if (B.rafT > 0) B.rafT -= dt; else B.pauT -= dt;
   if (pelea && B.veT > Q.reac && B.rec <= 0 && B.cd <= 0 && Math.abs(difAng(haciaTi, B.yaw)) < 0.10 + 0.5 / d) { if (B.rafT <= 0 && B.pauT <= 0) { B.rafT = rnd(Q.raf[0], Q.raf[1]); B.pauT = rnd(Q.pau[0], Q.pau[1]); } if (B.rafT > 0) botDispara(B, a, ojoY, Q); }
@@ -8680,7 +8743,7 @@ function redComprobar() { var p = $("cfgRed"); p.textContent = "Buscando servido
 
 /* ---------- Botones ---------- */
 $("btnIrDuelo").addEventListener("click", clicUI(function () { menuIr("ovDuelo"); })); $("btnIrZombis").addEventListener("click", clicUI(function () { menuIr("ovZombis"); })); $("btnIrTaller").addEventListener("click", clicUI(function () { tallerAbrir("ovInicio"); })); $("btnIrConfig").addEventListener("click", clicUI(function () { menuIr("ovConfig"); }));
-$("btnIrMundoAbierto").addEventListener("click", clicUI(function () { if (MP.activo) { toast("Sal de la sala antes de cambiar de juego"); return; } guardar(); cargandoPoner("ABRIENDO LA CIUDAD…"); location.href = "mundo-abierto.html?v=13"; }));
+$("btnIrMundoAbierto").addEventListener("click", clicUI(function () { if (MP.activo) { toast("Sal de la sala antes de cambiar de juego"); return; } guardar(); cargandoPoner("ABRIENDO LA CIUDAD…"); location.href = "mundo-abierto.html?v=15"; }));
 function menuDesdeURL() { // la ciudad enlaza aquí con ?ir=duelo, todos, salaDuelo, salaTodos o zombis
   var m = /[?&]ir=(\w+)/.exec(location.search || ""), v = m && m[1]; if (/[?&](ir|panel)=/.test(location.search || "")) try { history.replaceState(null, "", location.pathname); } catch (e) {} if (!v) return; if (v === "zombis") { menuIr("ovZombis"); return; }
   var q = /^(sala)?(duelo|todos)$/i.exec(v); if (!q) return; duDatos().modo = q[2].toLowerCase(); guardar(); menuIr("ovDuelo"); if (q[1]) salaAbrir(duDatos().modo);
@@ -9942,6 +10005,29 @@ $("mpNombre").addEventListener("keydown", function (e) {
 window.addEventListener("pagehide", function () { if (MP.activo) mpAbandonar(); });
 if (!mpAplicarInvitacionURL()) menuDesdeURL(); // enlace ?sala=CODIGO: directo a unirse, sin registro
 
+/* =====================================================================
+   PANEL DE ZOMBIS: oleada con lo que queda, vida con rayas en vez de
+   dibujos y selector de armas plegado (se abre al cambiar o al tocarlo)
+   ===================================================================== */
+var HUDZ = { ola: -1, tot: 0, txt: "", t: 0, arma: -1, caja: null };
+function hudOla() {
+  if (!J || J.duelo || !HUDZ.caja) return; var v = 0, i; for (i = 0; i < J.zombis.length; i++) if (!J.zombis[i].muerte) v++; var q = Math.max(0, J.porSalir | 0) + v; if (HUDZ.ola !== J.oleada) { HUDZ.ola = J.oleada; HUDZ.tot = q; } HUDZ.tot = Math.max(HUDZ.tot, q, 1);
+  var fin = q === 0, txt = J.oleada + "|" + q; if (txt === HUDZ.txt) return; HUDZ.txt = txt; var c = HUDZ.caja; c.children[0].textContent = J.oleada > 0 ? "OLEADA " + J.oleada : ""; c.children[1].firstChild.style.width = ((1 - q / HUDZ.tot) * 100).toFixed(1) + "%"; c.children[2].textContent = fin ? "Zona despejada" : q === 1 ? "Queda 1" : "Quedan " + q;
+}
+function hudArmas(abre) {
+  if (!J || !slots.length) return; var n = slots.length, a = J.A.arma, bar = $("armasBar"), i, k, p = -1, s = -1; for (k = 1; k < n && (p < 0 || s < 0); k++) { i = (a - k + n) % n; if (p < 0 && !slots[i].b.classList.contains("bloq")) p = i; i = (a + k) % n; if (s < 0 && !slots[i].b.classList.contains("bloq")) s = i; }
+  for (i = 0; i < n; i++) { var c = slots[i].b.classList; c.toggle("vecina", i !== a && (i === p || i === s)); slots[i].b.style.order = i === a ? 0 : 0; }
+  // La anterior a la izquierda y la siguiente a la derecha, también en los extremos
+  if (p > a && p >= 0) slots[p].b.style.order = -1; if (s < a && s >= 0) slots[s].b.style.order = 1;
+  if (abre && HUDZ.arma >= 0 && HUDZ.arma !== a && !esTactil) hudArmasAbre(1500); else if (abre && HUDZ.arma !== a) bar.classList.remove("abierta"); HUDZ.arma = a;
+}
+function hudArmasAbre(ms) { var b = $("armasBar"); slots.forEach(function (s) { s.b.style.order = 0; }); b.classList.add("abierta"); clearTimeout(HUDZ.t); HUDZ.t = setTimeout(function () { b.classList.remove("abierta"); hudArmas(); }, ms); }
+(function () {
+  var d = HUDZ.caja = document.createElement("div"); d.id = "hudOla"; d.setAttribute("aria-live", "off"); d.innerHTML = "<b></b><i><u></u></i><span></span>"; $("hudTop").parentNode.insertBefore(d, $("hudTop").nextSibling);
+  var f = actualizarHud, g = actualizarBarraArmas; actualizarHud = function () { f(); hudOla(); }; actualizarBarraArmas = function () { g(); hudArmas(true); };
+  // Tocar el arma que llevas en la mano despliega todas; elegir una las recoge
+  $("armasBar").addEventListener("click", function (e) { var b = e.target.closest && e.target.closest(".arma-slot"); if (!b || !J || J.duelo) return; if (slots[J.A.arma] && slots[J.A.arma].b === b && !b.dataset.nueva) { if (this.classList.contains("abierta")) { this.classList.remove("abierta"); hudArmas(); } else hudArmasAbre(6000); } }, true);
+})();
 // Punto de acceso para pruebas automáticas
 window.__AZ = {
   estado: function () { return estado; }, J: function () { return J; }, SAVE: function () { return SAVE; }, CAM: function () { return CAM; }, mundo: function () { return MUNDO; },
